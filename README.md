@@ -104,6 +104,18 @@ Check a file, or see what it holds, at https://viridisconservation.com/ecosystem
 in your browser). The Viridis Ecological OS [decision workspace](https://viridisconservation.com/decision-workspace)
 accepts one as starting evidence. The four example runs in `examples/landscapes` each include their package.
 
+## Where this fits
+
+This is the field end of one chain of open tools. The aim of the chain is a connected backbone of old forest through a working landscape, with the fields and woodlots around it still in production ([what Dendritic Forest Management is](https://github.com/jdhart81/hdfm-framework/blob/main/docs/DFM_DEFINITION.md)).
+
+| Tool | Land it fits | Its part |
+| --- | --- | --- |
+| Contour Alley Designer (this repo) | Cropland, hay and pasture | **Alley crops:** tree rows along the slope with crops or hay still grown between them. **Hedges:** shelterbelt and contour rows of native shrubs and trees |
+| [VergeCommon](https://github.com/jdhart81/verge-common) | Any parcel, any owner | Neighbors organize hedge and woodland projects across property lines, with parcel-by-parcel consent |
+| [DFM](https://github.com/jdhart81/hdfm-framework) | A town or a valley | Lays out and tests the branching backbone. It counts a hedgerow or a field margin as a link, so open farmland between two woodlots need not be a gap |
+
+What this tool does not do yet: it designs rows inside a field and has no mode for a hedge along a property line; and its result carries no coordinates, so it cannot be placed on a VergeCommon or DFM map without the field's position being supplied separately.
+
 ## Use it from an AI agent (MCP)
 
 The package includes a local [Model Context Protocol](https://modelcontextprotocol.io) server, so Claude, Cursor or any MCP client can design and check fields directly. It uses the standard library only and runs on your machine.
