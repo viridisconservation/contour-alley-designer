@@ -20,6 +20,7 @@ class Design:
     tangent: tuple      # unit row direction per cell (tx, ty); (0,0) where undefined
     metrics: dict
     strip: tuple = None   # bool per cell: prairie-strip cell (v0.6, LG5); None = no strips
+    hedge: tuple = None   # bool per cell: perimeter-hedge cell (HG1); a subset of row; None = no hedge
 
 
 def _unit(v):
@@ -60,18 +61,21 @@ def _scalar(field, mode, bearing_deg, key_quantile):
 
 
 def layout(field, name, mode, *, alley_m, row_m, tree_cells, bearing_deg=0.0, key_quantile=0.5,
-           machinery_m=None, prevailing='W'):
+           machinery_m=None, prevailing='W', candidates=None):
+    """candidates: the cells rows may occupy (default: every field cell). Band positions are still set on
+    the whole field, so rows inside a hedge sit where they would without one."""
     field.validate()
     if machinery_m is not None:
         k = alley_m / machinery_m
         if abs(k - round(k)) > 1e-9 or round(k) < 1:
             raise ValueError('alley width must be an integer multiple of machinery width (CA1)')
     cells = field.active_cells()
-    if not 0 < tree_cells < len(cells):
+    pool = cells if candidates is None else [i for i in cells if i in candidates]
+    if not 0 < tree_cells < len(pool):
         raise ValueError('tree cell count must be between 0 and the number of field cells')
     g = gradient(field)
     if mode == 'sparing_foot':
-        chosen = set(sorted(cells, key=lambda i: (field.z[i], i))[:tree_cells])
+        chosen = set(sorted(pool, key=lambda i: (field.z[i], i))[:tree_cells])
         tangent = tuple((0.0, 0.0) for _ in range(field.n))
     else:
         d = _scalar(field, mode, bearing_deg, key_quantile)
@@ -84,7 +88,7 @@ def layout(field, name, mode, *, alley_m, row_m, tree_cells, bearing_deg=0.0, ke
         band = {i: round(rel[i] / period) for i in cells}
         # nearest-to-centerline first; a partial final row stays in one band, centred along it
         cx = {i: field.xy(i) for i in cells}
-        chosen = set(sorted(cells, key=lambda i: (round(phase[i], 9), abs(band[i]), band[i] < 0,
+        chosen = set(sorted(pool, key=lambda i: (round(phase[i], 9), abs(band[i]), band[i] < 0,
                                                  abs(cx[i][0] - field.cols * field.cell_m / 2)
                                                  + abs(cx[i][1] - field.rows * field.cell_m / 2), i))[:tree_cells])
         if mode == 'straight':
@@ -99,6 +103,82 @@ def layout(field, name, mode, *, alley_m, row_m, tree_cells, bearing_deg=0.0, ke
     metrics = geometry_metrics(field, row, tangent, g, mode, prevailing)
     metrics.update(alley_m=alley_m, row_m=row_m, bearing_deg=bearing_deg if mode == 'straight' else None)
     return Design(name, mode, row, tangent, metrics)
+
+
+def outer_edge_distance(field):
+    """Distance (m) from each field cell centre to the outer field edge; inf off the field (HG1).
+
+    The edge is where the field meets ground outside it. A gap inside the field (cells with no
+    elevation that the outside cannot reach through other empty cells) is a hole, not edge, so the
+    hedge does not wrap around it. A cell on the edge is half a cell from it.
+    """
+    R, C = field.rows, field.cols
+    def active(r, c):
+        return 0 <= r < R and 0 <= c < C and field.z[r * C + c] is not None
+    # flood the empty ground from a one-cell ring around the grid (4-connected)
+    outside = {(r, c) for r in range(-1, R + 1) for c in (-1, C)} | {(r, c) for c in range(-1, C + 1) for r in (-1, R)}
+    stack = list(outside)
+    while stack:
+        r, c = stack.pop()
+        for rr, cc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
+            if -1 <= rr <= R and -1 <= cc <= C and (rr, cc) not in outside and not active(rr, cc):
+                outside.add((rr, cc))
+                stack.append((rr, cc))
+    rim = [(r, c) for r, c in outside
+           if any(active(r + dr, c + dc) for dr in (-1, 0, 1) for dc in (-1, 0, 1))]
+    out = [math.inf] * field.n
+    for i in field.active_cells():
+        r, c = divmod(i, C)
+        out[i] = (min(math.hypot(r - rr, c - cc) for rr, cc in rim) - 0.5) * field.cell_m
+    return out
+
+
+def perimeter_hedge(field, name, hedge_width_m, *, inner=None, prevailing='W'):
+    """Perimeter hedge: a permanent tree-and-shrub belt on the outer field edge (HG1 to HG3).
+
+    HG1  A cell is hedge when its centre lies within ``hedge_width_m`` of the outer field edge. Holes
+         inside the field are not edge. Hedge area = hedge cells x cell area.
+    HG2  ``inner`` ({'mode', 'alley_m', 'row_m', 'bearing_deg', 'machinery_m'}) adds alley rows on the
+         ground inside the hedge only, so no cell is counted as both hedge and alley row.
+    HG3  Hedge cells are tree-row cells: the model scores them like any other row.
+    """
+    field.validate()
+    if not (isinstance(hedge_width_m, (int, float)) and hedge_width_m > 0):
+        raise ValueError('hedge width must be a positive number (HG1)')
+    cells = field.active_cells()
+    de = outer_edge_distance(field)
+    hedge = {i for i in cells if de[i] < hedge_width_m}
+    interior = [i for i in cells if i not in hedge]
+    if not hedge:
+        raise ValueError('hedge narrower than half a grid cell selects no ground (HG1)')
+    if not interior:
+        raise ValueError('hedge this wide covers the whole field (HG1)')
+    g = gradient(field)
+    ge = _grad_of(field, [de[i] if math.isfinite(de[i]) else 0.0 for i in range(field.n)])
+    tangent = [(0.0, 0.0)] * field.n
+    for i in hedge:                       # the hedge runs along the edge: perpendicular to the way in
+        tangent[i] = _unit((-ge[i][1], ge[i][0]))
+    rows_in = set()
+    if inner:
+        period_share = inner['row_m'] / (inner['alley_m'] + inner['row_m'])
+        k = max(1, round(len(interior) * period_share))
+        d_in = layout(field, name, inner['mode'], alley_m=inner['alley_m'], row_m=inner['row_m'], tree_cells=k,
+                      bearing_deg=inner.get('bearing_deg') or 0.0, machinery_m=inner.get('machinery_m'),
+                      prevailing=prevailing, candidates=set(interior))
+        rows_in = {i for i in cells if d_in.row[i]}
+        for i in rows_in:
+            tangent[i] = d_in.tangent[i]
+    row = tuple(i in hedge or i in rows_in for i in range(field.n))
+    metrics = geometry_metrics(field, row, tangent, g, 'perimeter_hedge', prevailing)
+    metrics.update(
+        alley_m=inner['alley_m'] if inner else None, row_m=inner['row_m'] if inner else None,
+        bearing_deg=inner.get('bearing_deg') if inner and inner['mode'] == 'straight' else None,
+        hedge_width_m=float(hedge_width_m), hedge_cells=len(hedge), hedge_area_ha=len(hedge) * field.cell_ha,
+        alley_row_cells=len(rows_in), alley_row_area_ha=len(rows_in) * field.cell_ha,
+        hedge_and_alley_row_overlap_cells=len(hedge & rows_in),
+        inner_mode=inner['mode'] if inner else None)
+    return Design(name, 'perimeter_hedge', row, tuple(tangent), metrics,
+                  hedge=tuple(i in hedge for i in range(field.n)))
 
 
 def _grad_of(field, d):

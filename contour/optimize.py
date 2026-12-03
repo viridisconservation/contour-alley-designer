@@ -18,7 +18,7 @@ import math
 from .accounting import compare
 from .kernel import simulate, weather
 from .landscape import alley_widths, check_design, habitat_parameters, row_bearing
-from .layout import Design, layout, nearest_row_distance, prairie_strips, upwind_row_distance
+from .layout import Design, layout, nearest_row_distance, perimeter_hedge, prairie_strips, upwind_row_distance
 from .params import merge, validate
 from .terrain import receivers, routing_order
 
@@ -38,8 +38,15 @@ def baseline_design(field):
                    'alley_area_ha': len(cells) * field.cell_ha, 'area_closure_ok': True})
 
 
-def build(field, cls, mode, alley_m, row_m, machinery_m, strip_fraction, name, bearing_deg=None):
+def build(field, cls, mode, alley_m, row_m, machinery_m, strip_fraction, name, bearing_deg=None, hedge=None):
+    """hedge: {'hedge_width_m', 'with_alleys'} for mode perimeter_hedge (owner-set only; HG1 to HG3)."""
     cells = field.active_cells()
+    if mode == 'perimeter_hedge':
+        inner = dict(hedge['with_alleys'], machinery_m=machinery_m) if hedge.get('with_alleys') else None
+        d = perimeter_hedge(field, name, hedge['hedge_width_m'], inner=inner, prevailing=cls['summer_wind_from'])
+        dn = nearest_row_distance(field, d.row)
+        strip = prairie_strips(field, d.row, strip_fraction, dn) if strip_fraction > 0 else None
+        return dataclasses.replace(d, strip=strip), dn
     tree_cells = max(1, round(len(cells) * row_m / (alley_m + row_m)))
     if mode == 'straight':
         # owner-set straight rows at a stated bearing (LO3); the search never produces this mode
@@ -113,6 +120,7 @@ def run_search(field, cls, rule, base_P, portfolios, h_of, *, machinery_m, row_m
     """override (LO3): an owner-set layout {'mode', 'alley_m', 'bearing_deg'}. The geometry search is
     skipped and that one geometry goes through the same mix, habitat and confirm stages (LO4, LO5)."""
     bearing = override.get('bearing_deg') if override else None
+    hedge = override if override and override['mode'] == 'perimeter_hedge' else None
     A = baseline_design(field)
     auxA = _aux(field, A, [math.inf] * field.n)
     # ---- stage 1: staged screen (geometry -> portfolio -> strips) ----
@@ -127,7 +135,7 @@ def run_search(field, cls, rule, base_P, portfolios, h_of, *, machinery_m, row_m
             return None
         seen.add(key)
         name = f"X{len(screen):02d}"
-        d, dn = build(field, cls, c['mode'], c['alley_m'], row_m, machinery_m, c['strip_fraction'], name, bearing)
+        d, dn = build(field, cls, c['mode'], c['alley_m'], row_m, machinery_m, c['strip_fraction'], name, bearing, hedge)
         pf = portfolios[c['portfolio']]
         P = params_for(base_P, 'central', 'assumed_effects', assumed, pf, h_of(pf), c['habitat'])
         viol = check_design(rule, d.metrics['tree_cells'] / d.metrics['field_cells'], c['mode'], c['strip_fraction'], P)
@@ -140,7 +148,7 @@ def run_search(field, cls, rule, base_P, portfolios, h_of, *, machinery_m, row_m
                            score=score(row, carbon_price), npv_vs_A=row['npv_vs_A_usd2026'],
                            carbon=row['reversal_adjusted_net_tCO2e'],
                            mean_along_row_grade=d.metrics.get('mean_along_row_grade')))
-        log(f"  screen {name} {c['mode']:<17} alley {c['alley_m']:>5.0f} m {c['habitat']:<22} "
+        log(f"  screen {name} {c['mode']:<17} alley {c['alley_m'] or 0:>5.0f} m {c['habitat']:<22} "
             f"{c['portfolio']:<18} score {screen[-1]['score']:>10.0f}")
         return screen[-1]
 
@@ -149,7 +157,9 @@ def run_search(field, cls, rule, base_P, portfolios, h_of, *, machinery_m, row_m
     first = next(iter(portfolios))
     if override:
         geo = [evaluate({'mode': override['mode'], 'alley_m': override['alley_m'],
-                         'tree_fraction_nominal': row_m / (override['alley_m'] + row_m), 'strip_fraction': 0.0,
+                         'tree_fraction_nominal': (row_m / (override['alley_m'] + row_m)
+                                                   if override['alley_m'] and not hedge else None),
+                         'strip_fraction': 0.0,
                          'portfolio': first, 'habitat': 'none'})]
     else:
         geo = [evaluate(c) for c in candidate_space(cls, rule, {first: portfolios[first]}, machinery_m, row_m, h_of)
@@ -192,7 +202,7 @@ def run_search(field, cls, rule, base_P, portfolios, h_of, *, machinery_m, row_m
         base_runs[draw] = (weather(P, confirm_years), simulate(field, A, P, weather(P, confirm_years), years, aux=auxA,
                                                                  record_monthly=True))
     for s in finalists:
-        d, dn = build(field, cls, s['mode'], s['alley_m'], row_m, machinery_m, s['strip_fraction'], s['name'], bearing)
+        d, dn = build(field, cls, s['mode'], s['alley_m'], row_m, machinery_m, s['strip_fraction'], s['name'], bearing, hedge)
         aux = _aux(field, d, dn)
         pf = portfolios[s['portfolio']]
         res = {}

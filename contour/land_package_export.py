@@ -12,6 +12,8 @@ Invariants
   LE4  Each figure equals the figure in the run's own files.
   LE5  The package validates, and the same run and date give the same package.
   LE6  The run's limitations and verdict travel with the package.
+  LE7  A perimeter hedge is exported as a hedgerow link (extensions.contour.links) with its width and
+       area and no geometry, plus hedge-area and hedge-width claims. A run without a hedge has no links key.
 
 Standard library only. The format and its validator are vendored from
 https://github.com/viridisconservation/land-package (Apache-2.0) as ``_land_package.py``.
@@ -80,11 +82,24 @@ def build(run, name, created=None):
          'method': 'Cell count times cell area'},
         {'id': 'tree-row-area', 'statement': 'Area planted to tree rows in the best design', 'kind': 'modelled',
          'value': round(m['tree_area_ha'] * 10000, 1), 'unit': 'm2', 'sources': ['contour-alley-designer']},
-        {'id': 'alley-width', 'statement': 'Alley width between tree rows in the best design', 'kind': 'modelled',
-         'value': m['alley_m'], 'unit': 'm', 'sources': ['contour-alley-designer']},
         {'id': 'plants-total', 'statement': 'Plants needed for the tree rows (central draw)', 'kind': 'modelled',
          'value': impl['plants_total'], 'unit': 'plants', 'sources': ['contour-alley-designer']},
     ]
+    if m.get('alley_m') is not None:
+        claims.insert(2, {'id': 'alley-width', 'statement': 'Alley width between tree rows in the best design',
+                          'kind': 'modelled', 'value': m['alley_m'], 'unit': 'm', 'sources': ['contour-alley-designer']})
+    hedgerow = None
+    if m.get('hedge_cells'):
+        # LE7: a perimeter hedge travels as a hedgerow link other tools can count in a network. Under LE2
+        # it has no geometry: a tool that holds the field boundary places it on the outer edge at this width.
+        claims.append({'id': 'hedge-area', 'statement': 'Area of the permanent perimeter hedge on the outer field edge',
+                       'kind': 'modelled', 'value': round(m['hedge_area_ha'] * 10000, 1), 'unit': 'm2',
+                       'sources': ['contour-alley-designer'], 'method': 'Hedge cell count times cell area'})
+        claims.append({'id': 'hedge-width', 'statement': 'Width of the perimeter hedge, set by the owner',
+                       'kind': 'modelled', 'value': m['hedge_width_m'], 'unit': 'm', 'sources': ['contour-alley-designer']})
+        hedgerow = {'type': 'hedgerow', 'placement': 'outer_field_edge', 'width_m': m['hedge_width_m'],
+                    'area_m2': round(m['hedge_area_ha'] * 10000, 1), 'permanent': True, 'geometry': None,
+                    'note': 'No coordinates are held (LE2). Place the link on the outer edge of the field boundary.'}
     support = (success.get('detail') or {}).get('upfront_support_for_year25_breakeven_usd')
     if isinstance(support, (int, float)) and not isinstance(support, bool):
         claims.append({'id': 'upfront-support-year25',
@@ -125,6 +140,7 @@ def build(run, name, created=None):
             'design': {k: best[k] for k in ('name', 'mode', 'alley_m', 'strip_fraction', 'habitat', 'fixers',
                                            'layout_source') if k in best},
             'bearing_deg': m.get('bearing_deg'), 'row_m': m.get('row_m'),
+            **({'links': [hedgerow]} if hedgerow else {}),
             'classification': {k: cls[k] for k in ('design_family', 'slope_class', 'land_cover', 'region') if k in cls},
             'verdict': success.get('verdict'), 'failing': success.get('failing', []),
             'limitations': list(manifest.get('limitations', [])),
