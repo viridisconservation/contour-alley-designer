@@ -16,7 +16,7 @@ from pathlib import Path
 
 from . import __version__
 from .accounting import compare, cost_share_estimate, vmd0054_leakage
-from .landscape import (check_design, classify, load_species_v2, matrix_parameters, pick_fixers,
+from .landscape import (check_design, classify, hedge_width_range, load_species_v2, matrix_parameters, pick_fixers,
                         portfolio_options, rules, suitability)
 from .monitoring import (implementation, predictions, sampling_plan, schedule, success, write_predictions_csv)
 from .optimize import DRAWS, build as build_layout, run_search
@@ -92,15 +92,15 @@ def _parse_hedge(site, ov):
     extra = set(ov) - {'mode', 'hedge_width_m', 'with_alleys'}
     if extra:
         raise ValueError(f'layout_override has unknown keys {sorted(extra)} for a perimeter hedge (HG6)')
-    width = ov.get('hedge_width_m')
-    if not _num(width) or width <= 0:
+    width = ov.get('hedge_width_m')       # None: take the default for the field's size (HW3)
+    if width is not None and (not _num(width) or width <= 0):
         raise ValueError('layout_override.hedge_width_m must be a positive number (HG6)')
     inner = None
     if ov.get('with_alleys') is not None:
         if not isinstance(ov['with_alleys'], dict):
             raise ValueError('layout_override.with_alleys must be an object (HG6)')
         inner = _parse_rows(site, ov['with_alleys'])
-    return {'mode': HEDGE_MODE, 'hedge_width_m': float(width), 'with_alleys': inner,
+    return {'mode': HEDGE_MODE, 'hedge_width_m': float(width) if width is not None else None, 'with_alleys': inner,
             'alley_m': inner['alley_m'] if inner else None,
             'row_m': inner['row_m'] if inner else float(site.get('row_m', 5.0)),
             'bearing_deg': inner['bearing_deg'] if inner else None}
@@ -271,6 +271,13 @@ def design(site_path, output, log=print):
                    site['land_cover'], site['region'])
     rule = rules(cls)
     pinned = None
+    hedge_range = None
+    if override and override['mode'] == HEDGE_MODE:
+        hedge_range = hedge_width_range(len(field.active_cells()) * field.cell_ha)
+        if override['hedge_width_m'] is None:
+            override = dict(override, hedge_width_m=hedge_range['default_m'], hedge_width_source='default_for_field_area')
+        else:
+            override = dict(override, hedge_width_source='owner_set')
     if override:
         # build the owner's layout once, so the rule sees its real tree cover (a hedge has no nominal share)
         try:
@@ -281,6 +288,12 @@ def design(site_path, output, log=print):
             out.rmdir()
             raise
         rule = override_rule(rule, override, cls, pinned.metrics['tree_cells'] / pinned.metrics['field_cells'])
+        if hedge_range:
+            rule['hedge_width_range'] = hedge_range
+            if not hedge_range['min_m'] <= override['hedge_width_m'] <= hedge_range['max_m']:
+                rule['owner_set_exceptions'].append(
+                    f"hedge width {override['hedge_width_m']:g} m is outside the default range for a field this size "
+                    f"({hedge_range['min_m']:g} to {hedge_range['max_m']:g} m)")
     log(f"[{site['name']}] {cls['design_family']} | grade {cls['smoothed_grade']:.3f} | P/PET {cls['aridity_p_over_pet']:.2f} "
         f"| zone~{cls['hardiness_zone_proxy']} | snow months {cls['snow_months']}")
     table = load_species_v2(base / site['species_file'])
@@ -423,6 +436,8 @@ def write_report(out, site, cls, rule, suit, res, best, d, pf, fixers, verdict, 
                      else o['mode'].replace('_', ' ') + ' rows') + f", alley {o['alley_m']:g} m, row {o['row_m']:g} m")
         if override['mode'] == HEDGE_MODE:
             how = (f"permanent perimeter hedge {override['hedge_width_m']:g} m wide on the outer field edge"
+                   + (' (the default width for a field this size)' if override.get('hedge_width_source') == 'default_for_field_area' else '')
+                   + f" (default range for this field {rule['hedge_width_range']['min_m']:g} to {rule['hedge_width_range']['max_m']:g} m)"
                    + (', with ' + rows_text(override['with_alleys']) + ' inside it' if override['with_alleys'] else ''))
         else:
             how = rows_text(override)

@@ -128,7 +128,7 @@ class Shape(unittest.TestCase):
                                           'with_alleys': {'mode': 'straight', 'alley_m': 30, 'bearing_deg': 20}}))
         self.assertEqual((got['alley_m'], got['row_m'], got['bearing_deg'], got['with_alleys']['mode']),
                          (30.0, 5.0, 20.0, 'straight'))
-        for bad in ({'mode': 'perimeter_hedge'}, {'mode': 'perimeter_hedge', 'hedge_width_m': 0},
+        for bad in ({'mode': 'perimeter_hedge', 'hedge_width_m': '10'}, {'mode': 'perimeter_hedge', 'hedge_width_m': 0},
                     {'mode': 'perimeter_hedge', 'hedge_width_m': 10, 'alley_m': 30},
                     {'mode': 'perimeter_hedge', 'hedge_width_m': 10, 'with_alleys': []},
                     {'mode': 'perimeter_hedge', 'hedge_width_m': 10, 'with_alleys': {'mode': 'parallel_contour', 'alley_m': 12}},

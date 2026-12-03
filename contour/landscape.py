@@ -290,6 +290,36 @@ def matrix_parameters(land_cover):
             'leakage': {'crop_tco2e_per_t': 0.3}}
 
 
+HEDGE_SHARE_RANGE = (0.05, 0.125, 0.30)   # least, default and most of the land a default hedge may take
+HEDGE_WIDTH_STEP_M = 5.0                  # widths are offered in whole 5 m steps
+HEDGE_WIDTH_FLOOR_M = 5.0                 # a double row of shrubs
+HEDGE_WIDTH_CEIL_M = 200.0                # the widest whole-property strip
+
+
+def hedge_width_range(area_ha):
+    """Default perimeter-hedge widths (m) for a field or parcel of ``area_ha`` (HW1 to HW3).
+
+    HW1  The range scales with the land. On a square of the same area a ring of width w takes
+         1 - (1 - 2w/L)^2 of it, L = sqrt(area); the least, default and widest widths are the ones
+         that take 5%, 12.5% and 30%, in whole 5 m steps.
+    HW2  Bounds: never below 5 m or above 200 m, and least <= default <= widest. A 10 ha field gets
+         5 to 25 m; only land of roughly 400 ha or more is offered 25 m as its least width.
+    HW3  The function is a default, not a limit: an owner may set any width, and the designer records
+         when it lies outside this range.
+    """
+    if not (isinstance(area_ha, (int, float)) and not isinstance(area_ha, bool) and area_ha > 0):
+        raise ValueError('area must be a positive number of hectares (HW1)')
+    side = math.sqrt(area_ha * 1e4)
+
+    def width(share):
+        w = side / 2 * (1 - math.sqrt(1 - share))
+        w = HEDGE_WIDTH_STEP_M * math.floor(w / HEDGE_WIDTH_STEP_M + 0.5)
+        return min(HEDGE_WIDTH_CEIL_M, max(HEDGE_WIDTH_FLOOR_M, w))
+    lo, default, hi = (width(s) for s in HEDGE_SHARE_RANGE)
+    return {'min_m': lo, 'default_m': default, 'max_m': hi, 'area_ha': float(area_ha),
+            'basis': 'ring on a square of equal area taking 5%, 12.5% and 30% of the land, in 5 m steps, 5 to 200 m'}
+
+
 def row_bearing(mode, cls):
     if mode == 'windbreak':
         return SECTOR_BEARING[cls['summer_wind_from']]
