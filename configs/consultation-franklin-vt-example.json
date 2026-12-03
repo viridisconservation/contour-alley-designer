@@ -1,0 +1,82 @@
+{
+ "schema": "ViridisConsultationRun-1",
+ "name": "Franklin County VT cropland: layout options",
+ "date": "2026-12-03",
+ "engine": {
+  "name": "contour-alley-designer",
+  "version": "0.6.4"
+ },
+ "site": "site-franklin-vt-cropland.json",
+ "notes": "The shipped public example field. Four alley layouts and four perimeter-hedge layouts, each scored by the same 40-year confirmation.",
+ "layouts": [
+  {
+   "id": "contour-20",
+   "label": "Contour rows, 20 m alleys",
+   "layout_override": {
+    "mode": "parallel_contour",
+    "alley_m": 20
+   }
+  },
+  {
+   "id": "contour-30",
+   "label": "Contour rows, 30 m alleys",
+   "layout_override": {
+    "mode": "parallel_contour",
+    "alley_m": 30
+   }
+  },
+  {
+   "id": "contour-40",
+   "label": "Contour rows, 40 m alleys",
+   "layout_override": {
+    "mode": "parallel_contour",
+    "alley_m": 40
+   }
+  },
+  {
+   "id": "straight-20",
+   "label": "Straight rows at 20 degrees, 20 m alleys",
+   "layout_override": {
+    "mode": "straight",
+    "alley_m": 20,
+    "bearing_deg": 20
+   }
+  },
+  {
+   "id": "hedge-10",
+   "label": "Perimeter hedge, 10 m",
+   "layout_override": {
+    "mode": "perimeter_hedge",
+    "hedge_width_m": 10
+   }
+  },
+  {
+   "id": "hedge-15",
+   "label": "Perimeter hedge, 15 m",
+   "layout_override": {
+    "mode": "perimeter_hedge",
+    "hedge_width_m": 15
+   }
+  },
+  {
+   "id": "hedge-25",
+   "label": "Perimeter hedge, 25 m",
+   "layout_override": {
+    "mode": "perimeter_hedge",
+    "hedge_width_m": 25
+   }
+  },
+  {
+   "id": "hedge-10-contour-30",
+   "label": "10 m hedge with 30 m contour alleys",
+   "layout_override": {
+    "mode": "perimeter_hedge",
+    "hedge_width_m": 10,
+    "with_alleys": {
+     "mode": "parallel_contour",
+     "alley_m": 30
+    }
+   }
+  }
+ ]
+}

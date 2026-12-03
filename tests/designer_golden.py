@@ -15,6 +15,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.append(str(ROOT))      # after PYTHONPATH, so the golden can be written from another checkout
 SPECIES = ROOT / 'fixtures' / 'landscapes' / 'species-v2.json'
 KAL = {'monthly_precip_mm': [36, 24, 28, 34, 47, 72, 29, 19, 30, 34, 34, 38],
        'monthly_pet_mm': [10, 20, 45, 80, 115, 135, 160, 140, 90, 50, 18, 8],
