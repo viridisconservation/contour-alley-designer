@@ -16,7 +16,7 @@ from pathlib import Path
 
 from . import __version__
 from .accounting import compare, cost_share_estimate, vmd0054_leakage
-from .landscape import (check_design, classify, hedge_width_range, load_species_v2, matrix_parameters, pick_fixers,
+from .landscape import (check_design, classify, hedge_width_range, load_species_v2, native_label, matrix_parameters, pick_fixers,
                         portfolio_options, rules, suitability)
 from .monitoring import (implementation, predictions, sampling_plan, schedule, success, write_predictions_csv)
 from .optimize import DRAWS, build as build_layout, run_search
@@ -557,11 +557,13 @@ def write_report(out, site, cls, rule, suit, res, best, d, pf, fixers, verdict, 
     L.append('## Implementation\n')
     L.append(f"- Row area {impl['row_area_ha']:.2f} ha, {impl['plants_total']:,} plants, replanting allowance "
              f"{impl['replanting_allowance_plants']:,} (central draw)")
-    L.append('\n| Species | Share of row | Plants | First harvest yr | Full bearing yr |')
-    L.append('|---|---|---|---|---|')
+    L.append('\n| Species | Native to this region | Share of row | Plants | First harvest yr | Full bearing yr |')
+    L.append('|---|---|---|---|---|---|')
     for s in impl['nursery_stock']:
-        L.append(f"| {s['common']} | {s['share_of_row']:.2f} | {s['plants']:,} | {_fmt(s['first_harvest_year'])} | {_fmt(s['full_bearing_year'])} |")
-    L.append('')
+        L.append(f"| {s['common']} | {native_label(s['native_to_region'])} | {s['share_of_row']:.2f} | {s['plants']:,} | "
+                 f"{_fmt(s['first_harvest_year'])} | {_fmt(s['full_bearing_year'])} |")
+    L.append(f"\nNative means native to the {cls['region'].replace('_', ' ')} region as the species file states it. The file is "
+             'an analyst draft: check a state flora or extension list before describing a planting as native.\n')
     for c in impl['calendar']:
         L.append(f'- {c}')
     L.append('\n## Monitoring\n')

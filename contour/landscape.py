@@ -148,7 +148,29 @@ def load_species_v2(path):
     d = json.loads(Path(path).read_text())
     if d.get('schema') != 'ViridisSpecies-2':
         raise ValueError('unsupported species schema (need ViridisSpecies-2)')
+    for s in d['species']:                      # SN1: a stated native flag is complete and agrees with native_regions
+        if 'native' not in s:
+            continue
+        flags = s['native']
+        if not isinstance(flags, dict) or set(flags) != set(d.get('regions', [])) or \
+                not all(isinstance(v, bool) for v in flags.values()):
+            raise ValueError(f"species {s['id']}: native must give true or false for every region in the file (SN1)")
+        if {r for r, v in flags.items() if v} != set(s['native_regions']) & set(flags):
+            raise ValueError(f"species {s['id']}: native disagrees with native_regions (SN1)")
     return d
+
+
+def is_native(species, region):
+    """True or False when the species file states it for this region, else None (SN2). A file without
+    the ``native`` map falls back to ``native_regions``, which can only say yes; absence is then unknown."""
+    flags = species.get('native')
+    if isinstance(flags, dict) and region in flags:
+        return flags[region]
+    return True if region in species.get('native_regions', []) else None
+
+
+def native_label(flag):
+    return {True: 'native', False: 'not native', None: 'not stated'}[flag]
 
 
 def suitability(table, cls, role):

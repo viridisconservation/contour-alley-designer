@@ -26,6 +26,11 @@
    ],
    "fixation": "none",
    "native_regions": [],
+   "native": {
+    "northeast": false,
+    "northern_rockies_valleys": false,
+    "central_plains": false
+   },
    "invasive_status": {
     "northeast": "not_listed",
     "northern_rockies_valleys": "not_listed",
@@ -70,6 +75,11 @@
     "northeast",
     "central_plains"
    ],
+   "native": {
+    "northeast": true,
+    "northern_rockies_valleys": false,
+    "central_plains": true
+   },
    "invasive_status": {
     "northeast": "not_listed",
     "northern_rockies_valleys": "not_listed",
@@ -114,6 +124,11 @@
     "northeast",
     "central_plains"
    ],
+   "native": {
+    "northeast": true,
+    "northern_rockies_valleys": false,
+    "central_plains": true
+   },
    "invasive_status": {
     "northeast": "not_listed",
     "northern_rockies_valleys": "unknown",
@@ -155,6 +170,11 @@
    "native_regions": [
     "central_plains"
    ],
+   "native": {
+    "northeast": false,
+    "northern_rockies_valleys": false,
+    "central_plains": true
+   },
    "invasive_status": {
     "northeast": "unknown",
     "northern_rockies_valleys": "unknown",
@@ -193,6 +213,11 @@
     "central_plains",
     "northeast"
    ],
+   "native": {
+    "northeast": true,
+    "northern_rockies_valleys": false,
+    "central_plains": true
+   },
    "invasive_status": {
     "northeast": "not_listed",
     "northern_rockies_valleys": "not_listed",
@@ -229,6 +254,11 @@
    "native_regions": [
     "central_plains"
    ],
+   "native": {
+    "northeast": false,
+    "northern_rockies_valleys": false,
+    "central_plains": true
+   },
    "invasive_status": {
     "northeast": "unknown",
     "northern_rockies_valleys": "unknown",
@@ -266,6 +296,11 @@
     "northeast",
     "central_plains"
    ],
+   "native": {
+    "northeast": true,
+    "northern_rockies_valleys": false,
+    "central_plains": true
+   },
    "invasive_status": {
     "northeast": "not_listed",
     "northern_rockies_valleys": "unknown",
@@ -300,6 +335,11 @@
    ],
    "fixation": "none",
    "native_regions": [],
+   "native": {
+    "northeast": false,
+    "northern_rockies_valleys": false,
+    "central_plains": false
+   },
    "invasive_status": {
     "northeast": "listed_some_jurisdictions",
     "northern_rockies_valleys": "unknown",
@@ -336,6 +376,11 @@
    "native_regions": [
     "central_plains"
    ],
+   "native": {
+    "northeast": false,
+    "northern_rockies_valleys": false,
+    "central_plains": true
+   },
    "invasive_status": {
     "northeast": "unknown",
     "northern_rockies_valleys": "unknown",
@@ -370,6 +415,11 @@
    ],
    "fixation": "none",
    "native_regions": [],
+   "native": {
+    "northeast": false,
+    "northern_rockies_valleys": false,
+    "central_plains": false
+   },
    "invasive_status": {
     "northeast": "not_listed",
     "northern_rockies_valleys": "not_listed",
@@ -407,6 +457,11 @@
     "northern_rockies_valleys",
     "central_plains"
    ],
+   "native": {
+    "northeast": false,
+    "northern_rockies_valleys": true,
+    "central_plains": true
+   },
    "invasive_status": {
     "northeast": "unknown",
     "northern_rockies_valleys": "not_listed",
@@ -450,6 +505,11 @@
     "northeast",
     "central_plains"
    ],
+   "native": {
+    "northeast": true,
+    "northern_rockies_valleys": false,
+    "central_plains": true
+   },
    "invasive_status": {
     "northeast": "not_listed",
     "northern_rockies_valleys": "unknown",
@@ -495,6 +555,11 @@
     "northern_rockies_valleys",
     "central_plains"
    ],
+   "native": {
+    "northeast": true,
+    "northern_rockies_valleys": true,
+    "central_plains": true
+   },
    "invasive_status": {
     "northeast": "not_listed",
     "northern_rockies_valleys": "not_listed",
@@ -531,6 +596,11 @@
    "native_regions": [
     "northeast"
    ],
+   "native": {
+    "northeast": true,
+    "northern_rockies_valleys": false,
+    "central_plains": false
+   },
    "invasive_status": {
     "northeast": "not_listed",
     "northern_rockies_valleys": "unknown",
@@ -555,6 +625,11 @@
     "northern_rockies_valleys",
     "central_plains"
    ],
+   "native": {
+    "northeast": false,
+    "northern_rockies_valleys": true,
+    "central_plains": true
+   },
    "invasive_status": {
     "northeast": "unknown",
     "northern_rockies_valleys": "not_listed",
@@ -579,6 +654,11 @@
     "northeast",
     "central_plains"
    ],
+   "native": {
+    "northeast": true,
+    "northern_rockies_valleys": false,
+    "central_plains": true
+   },
    "invasive_status": {
     "northeast": "not_listed",
     "northern_rockies_valleys": "unknown",
@@ -602,6 +682,11 @@
    "native_regions": [
     "northern_rockies_valleys"
    ],
+   "native": {
+    "northeast": false,
+    "northern_rockies_valleys": true,
+    "central_plains": false
+   },
    "invasive_status": {
     "northeast": "unknown",
     "northern_rockies_valleys": "not_listed",
@@ -625,6 +710,11 @@
    "native_regions": [
     "central_plains"
    ],
+   "native": {
+    "northeast": false,
+    "northern_rockies_valleys": false,
+    "central_plains": true
+   },
    "invasive_status": {
     "northeast": "unknown",
     "northern_rockies_valleys": "unknown",
@@ -648,6 +738,11 @@
    "native_regions": [
     "central_plains"
    ],
+   "native": {
+    "northeast": false,
+    "northern_rockies_valleys": false,
+    "central_plains": true
+   },
    "invasive_status": {
     "northeast": "listed_some_jurisdictions",
     "northern_rockies_valleys": "unknown",
@@ -669,6 +764,11 @@
    ],
    "fixation": "rhizobial",
    "native_regions": [],
+   "native": {
+    "northeast": false,
+    "northern_rockies_valleys": false,
+    "central_plains": false
+   },
    "invasive_status": {
     "northeast": "unknown",
     "northern_rockies_valleys": "listed_some_jurisdictions",
@@ -691,6 +791,11 @@
    ],
    "fixation": "rhizobial",
    "native_regions": [],
+   "native": {
+    "northeast": false,
+    "northern_rockies_valleys": false,
+    "central_plains": false
+   },
    "invasive_status": {
     "northeast": "listed_some_jurisdictions",
     "northern_rockies_valleys": "listed_some_jurisdictions",
@@ -712,6 +817,11 @@
    ],
    "fixation": "rhizobial",
    "native_regions": [],
+   "native": {
+    "northeast": false,
+    "northern_rockies_valleys": false,
+    "central_plains": false
+   },
    "invasive_status": {
     "northeast": "not_listed",
     "northern_rockies_valleys": "not_listed",
@@ -733,6 +843,11 @@
    ],
    "fixation": "rhizobial",
    "native_regions": [],
+   "native": {
+    "northeast": false,
+    "northern_rockies_valleys": false,
+    "central_plains": false
+   },
    "invasive_status": {
     "northeast": "not_listed",
     "northern_rockies_valleys": "unknown",
@@ -757,6 +872,11 @@
     "central_plains",
     "northern_rockies_valleys"
    ],
+   "native": {
+    "northeast": false,
+    "northern_rockies_valleys": true,
+    "central_plains": true
+   },
    "invasive_status": {
     "northeast": "unknown",
     "northern_rockies_valleys": "not_listed",
@@ -781,6 +901,11 @@
     "northeast",
     "central_plains"
    ],
+   "native": {
+    "northeast": true,
+    "northern_rockies_valleys": false,
+    "central_plains": true
+   },
    "invasive_status": {
     "northeast": "not_listed",
     "northern_rockies_valleys": "unknown",
@@ -823,6 +948,11 @@
     "central_plains",
     "northern_rockies_valleys"
    ],
+   "native": {
+    "northeast": false,
+    "northern_rockies_valleys": true,
+    "central_plains": true
+   },
    "invasive_status": {
     "northeast": "unknown",
     "northern_rockies_valleys": "not_listed",
@@ -860,6 +990,11 @@
     "central_plains",
     "northern_rockies_valleys"
    ],
+   "native": {
+    "northeast": true,
+    "northern_rockies_valleys": true,
+    "central_plains": true
+   },
    "invasive_status": {
     "northeast": "not_listed",
     "northern_rockies_valleys": "not_listed",
@@ -896,6 +1031,11 @@
     "northeast",
     "central_plains"
    ],
+   "native": {
+    "northeast": true,
+    "northern_rockies_valleys": false,
+    "central_plains": true
+   },
    "invasive_status": {
     "northeast": "not_listed",
     "northern_rockies_valleys": "unknown",
@@ -931,5 +1071,6 @@
   ]
  },
  "planting_density_note": "plants_per_ha_row = plants per hectare of a 5 m-wide row at species in-row spacing: shrubs ~1.2 m (1,640), apple 1.5-1.8 m (~1,200), mulberry 3 m (670), persimmon/chestnut 6 m (330), large nut and pod trees 9 m (220). Calculated from Savanna Institute, Manitoba, UK CCD and On Pasture spacings.",
- "fruit_composition_note": "crop.c_frac and crop.n_kg_t are per tonne of FRESH product: c_frac = dry-matter fraction x 0.45 (fleshy fruit 15-30% DM, chestnut/acorn ~50-55%, nuts in shell and dry pods 85-95%). Approximate composition values; REVIEW."
+ "fruit_composition_note": "crop.c_frac and crop.n_kg_t are per tonne of FRESH product: c_frac = dry-matter fraction x 0.45 (fleshy fruit 15-30% DM, chestnut/acorn ~50-55%, nuts in shell and dry pods 85-95%). Approximate composition values; REVIEW.",
+ "native_note": "native[region] states whether the species is native to that region (true or false for every region in \"regions\"); it must agree with native_regions. Hybrids and introduced species are false everywhere. Analyst draft: check a state flora or extension list before describing a planting as native."
 }

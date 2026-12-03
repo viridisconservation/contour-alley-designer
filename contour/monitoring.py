@@ -9,6 +9,7 @@ import math
 import random
 
 from .accounting import compare
+from .landscape import is_native
 
 CRITERIA = {
     'S1_carbon_positive_all_draws': 'reversal-adjusted, leakage-net removal > 0 at the final horizon in every draw',
@@ -211,12 +212,14 @@ def implementation(cls, rule, design, P, pf, fixers, r_central, field, table):
     replant_trees = r_central[T]['replanted_row_ha'] * mean_d
     stock = [{'species': sp['id'], 'common': by[sp['id']]['common'], 'share_of_row': round(sp['share'], 3),
               'plants': round(row_ha * sp['share'] * dens(sp['id'])),
+              'native_to_region': is_native(by[sp['id']], cls['region']),
               'first_harvest_year': sp.get('bearing_start_yr', sp.get('start_yr')),
               'full_bearing_year': sp.get('full_bearing_yr'),
               'coppice_interval_yr': sp.get('interval_yr')} for sp in pf]
     for fid in fixers:
         stock.append({'species': fid, 'common': by[fid]['common'], 'share_of_row': round(fx['share'] / len(fixers), 3),
-                      'plants': round(row_ha * fx['share'] / len(fixers) * dens(fid)), 'first_harvest_year': None,
+                      'plants': round(row_ha * fx['share'] / len(fixers) * dens(fid)),
+                      'native_to_region': is_native(by[fid], cls['region']), 'first_harvest_year': None,
                       'full_bearing_year': None})
     cal = []
     if rule['cover_sowing'] and P['cover']['enabled']:
