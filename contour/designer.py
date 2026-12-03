@@ -26,7 +26,7 @@ from .terrain import load_json
 
 SITE_KEYS = {'name', 'field', 'land_cover', 'region', 'climate_normals', 'wind', 'soil', 'machinery_m', 'row_m',
              'species_file', 'parameters', 'assumed_effects', 'carbon_price_usd_t', 'screen_years', 'confirm_years',
-             'top_k', 'notes', 'cost_share_reference', 'vmd0054'}
+             'top_k', 'notes', 'cost_share_reference', 'vmd0054', 'layout_override'}
 REQUIRED = {'name', 'field', 'land_cover', 'region', 'climate_normals', 'wind', 'soil', 'machinery_m', 'species_file'}
 # Assumed effects by aridity class (LG16, grounded 2026-11-01; see docs/research/AGROFORESTRY_PARAMETER_GROUNDING.md).
 # Shelter saves water mainly in dry, windy climates (CSIRO EA02006), so et_beta falls toward humid sites. Edge
@@ -56,6 +56,75 @@ def n2o_factors(cls):
     if cls['aridity_p_over_pet'] > 1.0:
         return {'ef1': 0.016, 'ef1_organic': 0.006, 'ef4': 0.014}
     return {'ef1': 0.005, 'ef1_organic': 0.005, 'ef4': 0.005}
+
+
+OVERRIDE_MODES = ('parallel_contour', 'true_contour', 'straight')
+
+
+def _num(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+
+
+def parse_layout_override(site):
+    """Owner-set layout (LO1, LO2). Returns None when the site has no ``layout_override``, otherwise the
+    override with defaults filled: {'mode', 'alley_m', 'row_m', 'bearing_deg'}. Raises ValueError on any
+    other shape, so a bad override stops the run before an output directory exists.
+
+    LO1  mode is parallel_contour, true_contour or straight; alley_m and row_m are positive; bearing_deg
+         (row direction, degrees clockwise from north, 0 <= b < 180) is required for straight rows and
+         refused for contour rows; no other keys.
+    LO2  alley_m is a whole multiple of machinery_m (CA1).
+    """
+    if 'layout_override' not in site:
+        return None
+    ov = site['layout_override']
+    if not isinstance(ov, dict):
+        raise ValueError('layout_override must be an object (LO1)')
+    extra = set(ov) - {'mode', 'alley_m', 'row_m', 'bearing_deg'}
+    if extra:
+        raise ValueError(f'layout_override has unknown keys {sorted(extra)} (LO1)')
+    mode = ov.get('mode')
+    if mode not in OVERRIDE_MODES:
+        raise ValueError(f'layout_override.mode must be one of {list(OVERRIDE_MODES)} (LO1)')
+    alley = ov.get('alley_m')
+    row = ov.get('row_m', site.get('row_m', 5.0))
+    if not _num(alley) or alley <= 0 or not _num(row) or row <= 0:
+        raise ValueError('layout_override.alley_m and row_m must be positive numbers (LO1)')
+    bearing = ov.get('bearing_deg')
+    if mode == 'straight':
+        if not _num(bearing) or not 0 <= bearing < 180:
+            raise ValueError('layout_override.bearing_deg must be in [0, 180) for straight rows (LO1)')
+    elif bearing is not None:
+        raise ValueError('layout_override.bearing_deg applies to straight rows only (LO1)')
+    machinery = site.get('machinery_m')
+    if not _num(machinery) or machinery <= 0:
+        raise ValueError('machinery_m must be a positive number')
+    k = alley / machinery
+    if abs(k - round(k)) > 1e-9 or round(k) < 1:
+        raise ValueError('layout_override.alley_m must be an integer multiple of machinery width (CA1, LO2)')
+    return {'mode': mode, 'alley_m': float(alley), 'row_m': float(row),
+            'bearing_deg': float(bearing) if mode == 'straight' else None}
+
+
+def override_rule(rule, override, cls):
+    """The landscape rule as it applies to an owner-set layout (LO8).
+
+    The mode list and, off native grassland, the tree-cover cap bound what the search may propose. An
+    owner may set a layout outside them, and each exception is recorded. Native grassland keeps every
+    integrity rule (NG1): its cap is not lifted.
+    """
+    r = dict(rule)
+    exceptions = []
+    if override['mode'] not in rule['modes']:
+        r['modes'] = list(rule['modes']) + [override['mode']]
+        exceptions.append(f"layout {override['mode']} is outside the searched layouts for this landscape "
+                          f"({', '.join(rule['modes'])})")
+    nominal = override['row_m'] / (override['alley_m'] + override['row_m'])
+    if cls['land_cover'] != 'native_grassland' and nominal > rule['tree_fraction_cap'] + 1e-9:
+        r['tree_fraction_cap'] = 1.0
+        exceptions.append(f"tree cover {nominal:.3f} is above the search cap {rule['tree_fraction_cap']}")
+    r['owner_set_exceptions'] = exceptions
+    return r
 
 
 def _j(o):
@@ -121,6 +190,7 @@ def design(site_path, output, log=print):
     site = json.loads(site_path.read_text())
     if set(site) - SITE_KEYS or not REQUIRED <= set(site):
         raise ValueError(f'site keys must be within {sorted(SITE_KEYS)} and include {sorted(REQUIRED)}')
+    override = parse_layout_override(site)
     base = site_path.parent.parent if site_path.parent.name == 'configs' else site_path.parent
     site['_base'] = base
     out = Path(output)
@@ -133,6 +203,8 @@ def design(site_path, output, log=print):
                            'monthly_tmean_c': clim['tmean_c'], 'wind_summer': wind['summer'], 'wind_winter': wind['winter']},
                    site['land_cover'], site['region'])
     rule = rules(cls)
+    if override:
+        rule = override_rule(rule, override, cls)
     log(f"[{site['name']}] {cls['design_family']} | grade {cls['smoothed_grade']:.3f} | P/PET {cls['aridity_p_over_pet']:.2f} "
         f"| zone~{cls['hardiness_zone_proxy']} | snow months {cls['snow_months']}")
     table = load_species_v2(base / site['species_file'])
@@ -151,9 +223,21 @@ def design(site_path, output, log=print):
             for role in ('tree_crop', 'coppice_crop', 'fixer_tree', 'cover_legume')}
     assumed = site.get('assumed_effects', ASSUMED_BY_CLASS[cls['aridity_class']])
     T = site.get('confirm_years', 40)
-    res = run_search(field, cls, rule, P0, portfolios, h_of, machinery_m=site['machinery_m'], row_m=site.get('row_m', 5.0),
+    search_kw = {}
+    if override:
+        search_kw['override'] = override
+        # LO8: an owner-set layout that breaks a rule the override cannot lift is refused, not adjusted
+        n_act = len(field.active_cells())
+        tf = max(1, round(n_act * override['row_m'] / (override['alley_m'] + override['row_m']))) / n_act
+        bad = check_design(rule, tf, override['mode'], 0.0, P0)
+        if bad:
+            out.rmdir()
+            raise ValueError('layout_override breaks a landscape rule (LO8): ' + '; '.join(bad))
+    res = run_search(field, cls, rule, P0, portfolios, h_of, machinery_m=site['machinery_m'],
+                     row_m=override['row_m'] if override else site.get('row_m', 5.0),
                      assumed=assumed, carbon_price=site.get('carbon_price_usd_t', 50.0),
-                     screen_years=site.get('screen_years', 15), confirm_years=T, top_k=site.get('top_k', 3), log=log)
+                     screen_years=site.get('screen_years', 15), confirm_years=T, top_k=site.get('top_k', 3), log=log,
+                     **search_kw)
     best = res['best']
     conf = res['confirm'][best['name']]
     d = conf['design']
@@ -200,7 +284,8 @@ def design(site_path, output, log=print):
     write_predictions_csv(out / 'predictions.csv', pred)
     dump(out / 'parameters_best_central_zero_effect.json', export(Pc))
     dump(out / 'water_july_alley_soil_mm.json', {'design': jul, 'A': julA})
-    dump(out / 'best_design.json', {'name': best['name'], 'mode': best['mode'], 'alley_m': best['alley_m'],
+    best_out = {'layout_source': 'owner_set'} if override else {}     # LO6; absent on a searched run (LO7)
+    dump(out / 'best_design.json', {**best_out, 'name': best['name'], 'mode': best['mode'], 'alley_m': best['alley_m'],
                                     'strip_fraction': best['strip_fraction'], 'habitat': best['habitat'],
                                     'pollinator_habitat_ha': rc[T]['pollinator_habitat_ha'],
                                     'field_share_within_forage_range': rc[T]['field_share_within_forage_range'],
@@ -208,8 +293,11 @@ def design(site_path, output, log=print):
                                     'metrics': d.metrics, 'tree_cells': [i for i in range(field.n) if d.row[i]],
                                     'strip_cells': [i for i in range(field.n) if d.strip and d.strip[i]]})
     dump(out / 'verification.json', checks)
-    write_report(out, site, cls, rule, suit, res, best, d, pf, fixers, verdict, impl, table_rows, jul, julA, field, T)
+    write_report(out, site, cls, rule, suit, res, best, d, pf, fixers, verdict, impl, table_rows, jul, julA, field, T,
+                 override=override)
+    manifest_extra = {'layout_override': dict(override, exceptions=rule['owner_set_exceptions'])} if override else {}
     dump(out / 'manifest.json', {
+        **manifest_extra,
         'model': 'contour.designer', 'version': __version__, 'python': platform.python_version(),
         'claim_class': 'simulated', 'data_kind': field.data_kind,
         'source_sha256': {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
@@ -232,7 +320,8 @@ def design(site_path, output, log=print):
     return verdict, checks
 
 
-def write_report(out, site, cls, rule, suit, res, best, d, pf, fixers, verdict, impl, rows, jul, julA, field, T):
+def write_report(out, site, cls, rule, suit, res, best, d, pf, fixers, verdict, impl, rows, jul, julA, field, T,
+                 override=None):
     L = []
     L.append(f"# {site['name']}: landscape design report (simulated)\n")
     L.append('Research software output. Terrain, soils, land cover and climate normals are public data; process '
@@ -250,6 +339,14 @@ def write_report(out, site, cls, rule, suit, res, best, d, pf, fixers, verdict, 
     L.append('Rejected: ' + '; '.join(f'{i}: {why}' for i, why in suit['tree_crop']['rejected']) + '\n')
     L.append(f"Nitrogen fixers in the row: {', '.join(fixers) or 'none'}\n")
     L.append('## Search\n')
+    if override:
+        how = (f"straight rows at bearing {override['bearing_deg']:g} degrees" if override['mode'] == 'straight'
+               else override['mode'].replace('_', ' ') + ' rows')
+        L.append(f"**Layout set by the owner** (`layout_override` in the site file): {how}, alley {override['alley_m']:g} m, "
+                 f"row {override['row_m']:g} m. The geometry search was skipped. The tree-crop mix and the native "
+                 'habitat were still searched on this layout, and it was confirmed and scored like any other design.'
+                 + (' Outside the range the search would propose: ' + '; '.join(rule['owner_set_exceptions']) + '.'
+                    if rule['owner_set_exceptions'] else '') + '\n')
     ok = [s for s in res['screen'] if not s['violations']]
     L.append(f"{len(res['screen'])} candidates (staged: geometry, then tree-crop mix, then strips), {len(ok)} admissible, screened {site.get('screen_years', 15)} years "
              f"(central climate, assumed effects). Finalists re-run {T} years under dry/central/wet climate x zero/assumed "

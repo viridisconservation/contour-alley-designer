@@ -38,10 +38,16 @@ def baseline_design(field):
                    'alley_area_ha': len(cells) * field.cell_ha, 'area_closure_ok': True})
 
 
-def build(field, cls, mode, alley_m, row_m, machinery_m, strip_fraction, name):
+def build(field, cls, mode, alley_m, row_m, machinery_m, strip_fraction, name, bearing_deg=None):
     cells = field.active_cells()
     tree_cells = max(1, round(len(cells) * row_m / (alley_m + row_m)))
-    if mode in ('parallel_contour', 'true_contour'):
+    if mode == 'straight':
+        # owner-set straight rows at a stated bearing (LO3); the search never produces this mode
+        if bearing_deg is None:
+            raise ValueError('straight rows need bearing_deg (LO1)')
+        d = layout(field, name, 'straight', alley_m=alley_m, row_m=row_m, tree_cells=tree_cells,
+                   bearing_deg=bearing_deg, machinery_m=machinery_m, prevailing=cls['summer_wind_from'])
+    elif mode in ('parallel_contour', 'true_contour'):
         d = layout(field, name, mode, alley_m=alley_m, row_m=row_m, tree_cells=tree_cells,
                    machinery_m=machinery_m, prevailing=cls['summer_wind_from'])
     else:
@@ -103,7 +109,10 @@ def params_for(base, draw, effects_mode, assumed, pf, h_max, habitat='none'):
 
 
 def run_search(field, cls, rule, base_P, portfolios, h_of, *, machinery_m, row_m, assumed, carbon_price,
-               screen_years, confirm_years, top_k, log=print, pool=None):
+               screen_years, confirm_years, top_k, log=print, pool=None, override=None):
+    """override (LO3): an owner-set layout {'mode', 'alley_m', 'bearing_deg'}. The geometry search is
+    skipped and that one geometry goes through the same mix, habitat and confirm stages (LO4, LO5)."""
+    bearing = override.get('bearing_deg') if override else None
     A = baseline_design(field)
     auxA = _aux(field, A, [math.inf] * field.n)
     # ---- stage 1: staged screen (geometry -> portfolio -> strips) ----
@@ -118,7 +127,7 @@ def run_search(field, cls, rule, base_P, portfolios, h_of, *, machinery_m, row_m
             return None
         seen.add(key)
         name = f"X{len(screen):02d}"
-        d, dn = build(field, cls, c['mode'], c['alley_m'], row_m, machinery_m, c['strip_fraction'], name)
+        d, dn = build(field, cls, c['mode'], c['alley_m'], row_m, machinery_m, c['strip_fraction'], name, bearing)
         pf = portfolios[c['portfolio']]
         P = params_for(base_P, 'central', 'assumed_effects', assumed, pf, h_of(pf), c['habitat'])
         viol = check_design(rule, d.metrics['tree_cells'] / d.metrics['field_cells'], c['mode'], c['strip_fraction'], P)
@@ -138,8 +147,13 @@ def run_search(field, cls, rule, base_P, portfolios, h_of, *, machinery_m, row_m
     def best_of(rows, k):
         return sorted((r for r in rows if r and not r['violations']), key=lambda r: -r['score'])[:k]
     first = next(iter(portfolios))
-    geo = [evaluate(c) for c in candidate_space(cls, rule, {first: portfolios[first]}, machinery_m, row_m, h_of)
-           if c['strip_fraction'] == 0.0]
+    if override:
+        geo = [evaluate({'mode': override['mode'], 'alley_m': override['alley_m'],
+                         'tree_fraction_nominal': row_m / (override['alley_m'] + row_m), 'strip_fraction': 0.0,
+                         'portfolio': first, 'habitat': 'none'})]
+    else:
+        geo = [evaluate(c) for c in candidate_space(cls, rule, {first: portfolios[first]}, machinery_m, row_m, h_of)
+               if c['strip_fraction'] == 0.0]
     # top geometry per mode plus the next best overall, so every layout family reaches stage B
     top_geo, modes_done = [], set()
     for g in best_of(geo, len(geo)):
@@ -160,7 +174,7 @@ def run_search(field, cls, rule, base_P, portfolios, h_of, *, machinery_m, row_m
     # keep geometric diversity: at most two finalists per layout mode
     finalists, per_mode = [], {}
     for s in ok:
-        if per_mode.get(s['mode'], 0) < 2:
+        if override or per_mode.get(s['mode'], 0) < 2:
             finalists.append(s); per_mode[s['mode']] = per_mode.get(s['mode'], 0) + 1
         if len(finalists) == top_k:
             break
@@ -178,7 +192,7 @@ def run_search(field, cls, rule, base_P, portfolios, h_of, *, machinery_m, row_m
         base_runs[draw] = (weather(P, confirm_years), simulate(field, A, P, weather(P, confirm_years), years, aux=auxA,
                                                                  record_monthly=True))
     for s in finalists:
-        d, dn = build(field, cls, s['mode'], s['alley_m'], row_m, machinery_m, s['strip_fraction'], s['name'])
+        d, dn = build(field, cls, s['mode'], s['alley_m'], row_m, machinery_m, s['strip_fraction'], s['name'], bearing)
         aux = _aux(field, d, dn)
         pf = portfolios[s['portfolio']]
         res = {}

@@ -38,6 +38,14 @@ The tree crops follow J. R. Smith's *Tree Crops* (1929): nuts and fruit for peop
 | LG18 | Tree rows return annual leaf and fine-root litter as extra NPP, scaled by canopy development and stand density. The designer default is 0.8 / 0.6 to 1.5 / 1.0 tC per ha of row per year (leaf / fine root), rising from semi-arid to humid. Litter N comes from plant N first, then soil N. 30% of root-litter C goes directly to SOC, since root carbon persists about 2.4× longer than shoot litter (Rasse et al. 2005). SOC under untilled rows and strips decomposes at 0.7× the tilled rate. Row-zone SOC gain comes to about 0.2–0.25 tC per ha of row per year, below the Cardinael et al. 2018 hedgerow figure of about 0.45, so the model is conservative here. | `test_litter_and_untilled_rows_build_soil_carbon` |
 | LG19 | Reports show leakage under Verra VMD0054 v1.1 next to the per-tonne factor. VMD0054 treats displacement as a one-time land conversion: area = peak mean annual displaced output × IS 75% × NL 40% / regional yield (A's modeled yield); leakage = area × ΔCS × 44/12, with new land assumed to be forest. ΔCS defaults to 90 tC/ha (ASSUMED: US national non-soil forest carbon of ~73 tC/ha, plus soil loss). Land sparing earns no credit. Cross-commodity netting of new tree crops is allowed by v1.1 but not computed. Reports also give an indicative NRCS EQIP payment from each site's published schedule rows (VT FY2023, MT and NE FY2025), set against the upfront support needed. | `test_vmd0054_leakage_and_cost_share`; designer reports |
 | NG1 | On native grassland: tree cover is capped at 5%; there is no fertilizer, no sown cover and no tillage establishment; ecological review (remnant prairie, grassland birds) is required. A violating design is rejected, not penalized. | `check_design`; `test_native_grassland_integrity` |
+| LO1 | Owner-set layout: the optional site key `layout_override` holds `mode` (`parallel_contour`, `true_contour` or `straight`), `alley_m`, optional `row_m` (default: the site's `row_m`, else 5) and, for straight rows only, `bearing_deg` (row direction, degrees clockwise from north, 0 ≤ b < 180). Any other shape is refused before an output directory exists. | `test_LO1_*` |
+| LO2 | CA1 holds for an owner-set layout: `alley_m` is a whole multiple of `machinery_m`. | `test_LO2_alley_is_machinery_multiple` |
+| LO3 | With an override the geometry search is skipped: every screened and confirmed candidate carries the owner's mode, alley width, row width and bearing. The tree-crop mix and native habitat are still searched on that layout. | `test_LO3_every_candidate_carries_the_owner_layout` |
+| LO4 | An owner-set layout runs the full confirm stage (every climate draw × both effect modes, full horizon) and writes the same files as a searched run. | `test_LO4_full_confirm_and_same_files` |
+| LO5 | One scoring path: a pinned layout scores exactly as the search scores that same layout. | `test_LO5_pinned_layout_scores_as_the_search_scores_it` |
+| LO6 | The override, with defaults filled and its exceptions, is recorded in `manifest.json`; `best_design.json` and the Land Package carry `layout_source: owner_set`; the report says the layout was set by the owner. | `test_LO6_override_recorded` |
+| LO7 | Without an override a run is unchanged: the small-site golden frozen before the key existed still matches, and `tools/golden_compare.py` checks full runs file by file on one machine. | `test_LO7_run_without_override_is_unchanged` |
+| LO8 | The override lifts only two bounds on what the search proposes: the layout list for the landscape class and, off native grassland, the tree-cover cap. Each exception is recorded in `rules.json` and the manifest. Native grassland keeps every NG1 rule, and the species gate (LG12) always applies; a layout that breaks one is refused, never adjusted. | `test_LO8_*` |
 
 ## Long-term success criteria (model sense)
 
@@ -72,6 +80,16 @@ The search runs in two stages:
 2. **Confirm.** The top three candidates, with at most two per layout mode, plus A run 40 years in 3 climate draws × 2 effect modes. They are ranked by their worst-case score.
 
 Score = NPV vs A + carbon price × reversal-adjusted net removal. The default carbon price is $50/t, a weighting rather than a forecast.
+
+### Owner-set layout
+
+The search proposes; the owner decides. A site file may pin the layout:
+
+```json
+"layout_override": {"mode": "straight", "alley_m": 20, "row_m": 5, "bearing_deg": 20}
+```
+
+The designer then skips stage 1(a), builds that one geometry, and carries it through stages 1(b), 1(c) and 2 unchanged, so its numbers are comparable with any searched design (LO1 to LO8). Up to `top_k` finalists are confirmed, since the per-mode limit has nothing to diversify. A layout the search would not have proposed for this landscape (for example straight rows on a hill, or tree cover above the cap) is allowed off native grassland and listed under `owner_set_exceptions`.
 
 ## Known deviations and limits
 
