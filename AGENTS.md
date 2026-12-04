@@ -36,7 +36,7 @@ This file is for two kinds of agent: one helping a person design agroforestry fo
 - Runs write to new output directories only; never overwrite an existing run.
 - `contour/_land_package.py` is the Land Package validator vendored unchanged from [viridisconservation/land-package](https://github.com/viridisconservation/land-package); its hash is pinned in `tests/test_land_package_export.py`. Change the format there. The export's invariants LE1 to LE7 are in `contour/land_package_export.py`; never add coordinates or a map layer to the package.
 - The MCP server lives in `contour/mcp_server.py` (tools) and `contour/_mcp_stdio.py` (protocol, standard library only). Its invariants I1 to I6 are tested in `tests/test_mcp_server.py`; keep every tool read-only except `start_design`, and never add a tool that takes coordinates.
-- Species data changes go in `fixtures/landscapes/species-v2.json` with a citation in the species' `source` field. The two starter issues labeled "good first issue" are data tasks of this kind.
+- Species data changes go in `fixtures/landscapes/species-v2.json` with a citation in the species' `source` field. Keep each species' `native` map in step with `native_regions` (SN1); the loader refuses a file where they disagree. The two starter issues labeled "good first issue" are data tasks of this kind.
 - Contributions are Apache-2.0. When bumping the version, update `pyproject.toml`, `contour/__init__.py`, `CITATION.cff` and both versions in `server.json` together.
 
 ## Related open projects
