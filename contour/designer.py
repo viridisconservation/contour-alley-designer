@@ -21,7 +21,8 @@ from .landscape import (check_design, classify, hedge_width_range, load_species_
 from .monitoring import (implementation, predictions, sampling_plan, schedule, success, write_predictions_csv)
 from .optimize import DRAWS, build as build_layout, run_search
 from .params import export, merge, validate, equilibrium_soc_decay
-from .report import share_html, share_lines, svg_map, _fmt
+from .render import design_map
+from .report import share_html, share_lines, _fmt
 from .terrain import load_json
 
 SITE_KEYS = {'name', 'field', 'land_cover', 'region', 'climate_normals', 'wind', 'soil', 'machinery_m', 'row_m',
@@ -486,7 +487,7 @@ def write_report(out, site, cls, rule, suit, res, best, d, pf, fixers, verdict, 
                  + ', '.join(f'{k} {v:.1f} t' for k, v in rc[T]['coppice_product_by_species_t'].items()))
     L.append('- Row mix: ' + ', '.join(f"{sp['id']} {sp['share'] * 100:.0f}%" for sp in pf)
              + (f", fixers {', '.join(fixers)}" if fixers else ''))
-    L.append(f"\n{svg_map(field, d, 'Chosen design (green rows, gold prairie strips)', px=6)}\n")
+    L.append(f"\n{design_map(field, d, 'Chosen design: tree rows in green at true width, native strips in gold, elevation lines every 2 m')}\n")
     L.append(f"## Long-term success test: **{verdict['verdict']}**\n")
     for k, v in verdict['criteria'].items():
         L.append(f"- {'PASS' if v else 'FAIL'} {k}: {verdict['definitions'][k]}")
