@@ -177,7 +177,8 @@ def suitability(table, cls, role):
     """Screen species for one role. Returns (eligible, rejected) lists of (id, reason)."""
     ok, bad = [], []
     region, zone, ar = cls['region'], cls['hardiness_zone_proxy'], cls['aridity_p_over_pet']
-    native_only = cls['land_cover'] == 'native_grassland'
+    grassland = cls['land_cover'] == 'native_grassland'
+    native_only = grassland or bool(cls.get('native_species_only'))     # NH2: an owner-chosen native planting
     for s in table['species']:
         if role not in s['roles']:
             continue
@@ -192,7 +193,8 @@ def suitability(table, cls, role):
         elif inv == 'unknown' and any(v in ('listed', 'listed_some_jurisdictions') for v in s['invasive_status'].values()):
             reasons.append(f'listed invasive elsewhere and unassessed in {region}: precautionary exclusion')
         if native_only and region not in s['native_regions']:
-            reasons.append('not native to region (native grassland rule)')
+            reasons.append('not native to region (native grassland rule)' if grassland
+                           else 'not native to region (native planting chosen)')
         if reasons:
             bad.append((s['id'], '; '.join(reasons)))
         else:

@@ -98,6 +98,7 @@ def build(run, name, created=None):
         claims.append({'id': 'hedge-width', 'statement': 'Width of the perimeter hedge, set by the owner',
                        'kind': 'modelled', 'value': m['hedge_width_m'], 'unit': 'm', 'sources': ['contour-alley-designer']})
         hedgerow = {'type': 'hedgerow', 'placement': 'outer_field_edge', 'width_m': m['hedge_width_m'],
+                    'planting': best.get('hedge_planting', 'tree_crops'),
                     'area_m2': round(m['hedge_area_ha'] * 10000, 1), 'permanent': True, 'geometry': None,
                     'note': 'No coordinates are held (LE2). Place the link on the outer edge of the field boundary.'}
     support = (success.get('detail') or {}).get('upfront_support_for_year25_breakeven_usd')
