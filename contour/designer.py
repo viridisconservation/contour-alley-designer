@@ -19,7 +19,7 @@ from .accounting import compare, cost_share_estimate, vmd0054_leakage
 from .landscape import (check_design, classify, load_species_v2, matrix_parameters, pick_fixers,
                         portfolio_options, rules, suitability)
 from .monitoring import (implementation, predictions, sampling_plan, schedule, success, write_predictions_csv)
-from .optimize import DRAWS, run_search
+from .optimize import DRAWS, build as build_layout, run_search
 from .params import export, merge, validate, equilibrium_soc_decay
 from .report import share_html, share_lines, svg_map, _fmt
 from .terrain import load_json
@@ -59,6 +59,7 @@ def n2o_factors(cls):
 
 
 OVERRIDE_MODES = ('parallel_contour', 'true_contour', 'straight')
+HEDGE_MODE = 'perimeter_hedge'
 
 
 def _num(v):
@@ -78,6 +79,34 @@ def parse_layout_override(site):
     if 'layout_override' not in site:
         return None
     ov = site['layout_override']
+    if not isinstance(ov, dict):
+        raise ValueError('layout_override must be an object (LO1)')
+    if ov.get('mode') == HEDGE_MODE:
+        return _parse_hedge(site, ov)
+    return _parse_rows(site, ov)
+
+
+def _parse_hedge(site, ov):
+    """HG6  perimeter_hedge takes hedge_width_m (positive) and optionally with_alleys, an alley layout in
+    the LO1 shape that must itself satisfy CA1. Row keys at the top level are refused."""
+    extra = set(ov) - {'mode', 'hedge_width_m', 'with_alleys'}
+    if extra:
+        raise ValueError(f'layout_override has unknown keys {sorted(extra)} for a perimeter hedge (HG6)')
+    width = ov.get('hedge_width_m')
+    if not _num(width) or width <= 0:
+        raise ValueError('layout_override.hedge_width_m must be a positive number (HG6)')
+    inner = None
+    if ov.get('with_alleys') is not None:
+        if not isinstance(ov['with_alleys'], dict):
+            raise ValueError('layout_override.with_alleys must be an object (HG6)')
+        inner = _parse_rows(site, ov['with_alleys'])
+    return {'mode': HEDGE_MODE, 'hedge_width_m': float(width), 'with_alleys': inner,
+            'alley_m': inner['alley_m'] if inner else None,
+            'row_m': inner['row_m'] if inner else float(site.get('row_m', 5.0)),
+            'bearing_deg': inner['bearing_deg'] if inner else None}
+
+
+def _parse_rows(site, ov):
     if not isinstance(ov, dict):
         raise ValueError('layout_override must be an object (LO1)')
     extra = set(ov) - {'mode', 'alley_m', 'row_m', 'bearing_deg'}
@@ -106,7 +135,7 @@ def parse_layout_override(site):
             'bearing_deg': float(bearing) if mode == 'straight' else None}
 
 
-def override_rule(rule, override, cls):
+def override_rule(rule, override, cls, tree_fraction=None):
     """The landscape rule as it applies to an owner-set layout (LO8).
 
     The mode list and, off native grassland, the tree-cover cap bound what the search may propose. An
@@ -119,12 +148,50 @@ def override_rule(rule, override, cls):
         r['modes'] = list(rule['modes']) + [override['mode']]
         exceptions.append(f"layout {override['mode']} is outside the searched layouts for this landscape "
                           f"({', '.join(rule['modes'])})")
-    nominal = override['row_m'] / (override['alley_m'] + override['row_m'])
+    nominal = (tree_fraction if tree_fraction is not None
+               else override['row_m'] / (override['alley_m'] + override['row_m']))
     if cls['land_cover'] != 'native_grassland' and nominal > rule['tree_fraction_cap'] + 1e-9:
         r['tree_fraction_cap'] = 1.0
         exceptions.append(f"tree cover {nominal:.3f} is above the search cap {rule['tree_fraction_cap']}")
     r['owner_set_exceptions'] = exceptions
     return r
+
+
+def max_cut_fraction(P):
+    """Largest share of a row cell's above-ground wood that one cutting event can remove (HG4): fixer
+    coppice plus every coppice crop falling in the same month. Roots and stools are never removed."""
+    return (P['coppice']['cut_frac'] * P['fixer']['share']
+            + sum(cs['cut_frac'] * cs['share'] for cs in P['coppice_crops']['species']))
+
+
+def max_cutfrac_pct(P):
+    return 100.0 * max_cut_fraction(P)
+
+
+def Pc_of(res, best):
+    return res['confirm'][best['name']]['runs'][('central', 'zero_effect')][1]
+
+
+def hedge_verification(d, P, field):
+    """Run-time checks for a perimeter hedge (HG1, HG2, HG4)."""
+    m = d.metrics
+    return {
+        'HG1_hedge_area_is_cells_times_cell_area': (m['hedge_cells'] == sum(d.hedge)
+                                                    and abs(m['hedge_area_ha'] - sum(d.hedge) * field.cell_ha) < 1e-12),
+        'HG2_no_cell_counted_twice': (m['hedge_and_alley_row_overlap_cells'] == 0
+                                      and m['hedge_cells'] + m['alley_row_cells'] == m['tree_cells']
+                                      and all(d.row[i] for i in range(field.n) if d.hedge[i])),
+        'HG4_hedge_permanent': max_cut_fraction(P) < 1.0,
+    }
+
+
+def effective_row_m(d):
+    """Row width for the cost-share row length. A hedge counts once along the edge at its own width."""
+    m = d.metrics
+    if not d.hedge:
+        return m['row_m']
+    length = m['hedge_area_ha'] / m['hedge_width_m'] + (m['alley_row_area_ha'] / m['row_m'] if m['alley_row_cells'] else 0.0)
+    return m['tree_area_ha'] / length
 
 
 def _j(o):
@@ -203,8 +270,17 @@ def design(site_path, output, log=print):
                            'monthly_tmean_c': clim['tmean_c'], 'wind_summer': wind['summer'], 'wind_winter': wind['winter']},
                    site['land_cover'], site['region'])
     rule = rules(cls)
+    pinned = None
     if override:
-        rule = override_rule(rule, override, cls)
+        # build the owner's layout once, so the rule sees its real tree cover (a hedge has no nominal share)
+        try:
+            pinned, _ = build_layout(field, cls, override['mode'], override['alley_m'], override['row_m'],
+                                     site['machinery_m'], 0.0, 'X', override['bearing_deg'],
+                                     override if override['mode'] == HEDGE_MODE else None)
+        except ValueError:
+            out.rmdir()
+            raise
+        rule = override_rule(rule, override, cls, pinned.metrics['tree_cells'] / pinned.metrics['field_cells'])
     log(f"[{site['name']}] {cls['design_family']} | grade {cls['smoothed_grade']:.3f} | P/PET {cls['aridity_p_over_pet']:.2f} "
         f"| zone~{cls['hardiness_zone_proxy']} | snow months {cls['snow_months']}")
     table = load_species_v2(base / site['species_file'])
@@ -227,9 +303,7 @@ def design(site_path, output, log=print):
     if override:
         search_kw['override'] = override
         # LO8: an owner-set layout that breaks a rule the override cannot lift is refused, not adjusted
-        n_act = len(field.active_cells())
-        tf = max(1, round(n_act * override['row_m'] / (override['alley_m'] + override['row_m']))) / n_act
-        bad = check_design(rule, tf, override['mode'], 0.0, P0)
+        bad = check_design(rule, pinned.metrics['tree_cells'] / pinned.metrics['field_cells'], override['mode'], 0.0, P0)
         if bad:
             out.rmdir()
             raise ValueError('layout_override breaks a landscape rule (LO8): ' + '; '.join(bad))
@@ -264,7 +338,9 @@ def design(site_path, output, log=print):
     for (draw, em), (r, P) in conf['runs'].items():
         jul[f'{draw}/{em}'] = r['monthly_alley_soil_water_mm'].get(7)
     julA = {draw: res['baseline'][draw][1]['monthly_alley_soil_water_mm'].get(7) for draw in DRAWS}
+    hedge_checks = hedge_verification(d, Pc, field) if d.hedge else {}
     checks = {
+        **hedge_checks,
         'LG1_regression_hook': 'see tests/test_landscape.py::test_v050_golden',
         'S_all_balances_close': verdict['criteria']['S6_balances_close'],
         'NG1_integrity_rules_pass': not viol,
@@ -291,7 +367,9 @@ def design(site_path, output, log=print):
                                     'field_share_within_forage_range': rc[T]['field_share_within_forage_range'],
                                     'portfolio': pf, 'fixers': fixers,
                                     'metrics': d.metrics, 'tree_cells': [i for i in range(field.n) if d.row[i]],
-                                    'strip_cells': [i for i in range(field.n) if d.strip and d.strip[i]]})
+                                    'strip_cells': [i for i in range(field.n) if d.strip and d.strip[i]],
+                                    **({'hedge_cells': [i for i in range(field.n) if d.hedge[i]],
+                                        'hedge_max_cut_fraction': max_cut_fraction(Pc)} if d.hedge else {})})
     dump(out / 'verification.json', checks)
     write_report(out, site, cls, rule, suit, res, best, d, pf, fixers, verdict, impl, table_rows, jul, julA, field, T,
                  override=override)
@@ -340,10 +418,16 @@ def write_report(out, site, cls, rule, suit, res, best, d, pf, fixers, verdict, 
     L.append(f"Nitrogen fixers in the row: {', '.join(fixers) or 'none'}\n")
     L.append('## Search\n')
     if override:
-        how = (f"straight rows at bearing {override['bearing_deg']:g} degrees" if override['mode'] == 'straight'
-               else override['mode'].replace('_', ' ') + ' rows')
-        L.append(f"**Layout set by the owner** (`layout_override` in the site file): {how}, alley {override['alley_m']:g} m, "
-                 f"row {override['row_m']:g} m. The geometry search was skipped. The tree-crop mix and the native "
+        def rows_text(o):
+            return ((f"straight rows at bearing {o['bearing_deg']:g} degrees" if o['mode'] == 'straight'
+                     else o['mode'].replace('_', ' ') + ' rows') + f", alley {o['alley_m']:g} m, row {o['row_m']:g} m")
+        if override['mode'] == HEDGE_MODE:
+            how = (f"permanent perimeter hedge {override['hedge_width_m']:g} m wide on the outer field edge"
+                   + (', with ' + rows_text(override['with_alleys']) + ' inside it' if override['with_alleys'] else ''))
+        else:
+            how = rows_text(override)
+        L.append(f"**Layout set by the owner** (`layout_override` in the site file): {how}. "
+                 f"The geometry search was skipped. The tree-crop mix and the native "
                  'habitat were still searched on this layout, and it was confirmed and scored like any other design.'
                  + (' Outside the range the search would propose: ' + '; '.join(rule['owner_set_exceptions']) + '.'
                     if rule['owner_set_exceptions'] else '') + '\n')
@@ -354,7 +438,7 @@ def write_report(out, site, cls, rule, suit, res, best, d, pf, fixers, verdict, 
     L.append('| Candidate | Layout | Alley m | Native habitat | Row mix | Screen score | Worst-case score |')
     L.append('|---|---|---|---|---|---|---|')
     for s in sorted(ok, key=lambda s: -s['score'])[:10]:
-        L.append(f"| {s['name']} | {s['mode']} | {s['alley_m']:.0f} | {s['habitat'].replace('_', ' ')} | {s['portfolio']} | "
+        L.append(f"| {s['name']} | {s['mode']} | {_fmt(s['alley_m'], 0)} | {s['habitat'].replace('_', ' ')} | {s['portfolio']} | "
                  f"{_fmt(s['score'], 0)} | {_fmt(s.get('robust_score'), 0)} |")
     L.append('\nScore = NPV vs conventional (2026 USD) + carbon at '
              f"${site.get('carbon_price_usd_t', 50.0):.0f}/t on the reversal-adjusted, leakage-net removal (field total).\n")
@@ -366,7 +450,16 @@ def write_report(out, site, cls, rule, suit, res, best, d, pf, fixers, verdict, 
                  f"${bn['robust_score'] - bh['robust_score']:,.0f} over {T} years for {bh['pollinator_habitat_ha']:.2f} ha "
                  f"({bh['habitat'].replace('_', ' ')}). Pollination gains count only in the assumed-effects runs until measured.\n")
     L.append(f"## Chosen design: {best['name']}\n")
-    L.append(f"- Layout {best['mode']}, alley {best['alley_m']:.0f} m ({best['alley_m'] / site['machinery_m']:.0f} machinery passes), "
+    if d.hedge:
+        m = d.metrics
+        L.append(f"- Perimeter hedge {m['hedge_width_m']:g} m wide: {m['hedge_area_ha']:.2f} ha "
+                 f"({m['hedge_cells'] / m['field_cells'] * 100:.1f}% of the field), permanent: planted once, never cleared; "
+                 f"the largest single cut takes {max_cutfrac_pct(Pc_of(res, best)):.0f}% of the standing wood above ground"
+                 + (f". Alley rows inside the hedge: {m['inner_mode'].replace('_', ' ')}, alley {m['alley_m']:g} m, "
+                    f"{m['alley_row_area_ha']:.2f} ha" if m['alley_row_cells'] else ''))
+    alley_text = (f"alley {best['alley_m']:.0f} m ({best['alley_m'] / site['machinery_m']:.0f} machinery passes), "
+                  if best['alley_m'] else '')
+    L.append(f"- Layout {best['mode']}, {alley_text}"
              f"tree rows {d.metrics['tree_area_ha']:.2f} ha of {d.metrics['field_area_ha']:.2f} ha; native habitat: "
              f"{best['habitat'].replace('_', ' ')}"
              + (f" ({best['strip_fraction'] * 100:.0f}% of field)" if best['strip_fraction'] else ''))
@@ -433,7 +526,7 @@ def write_report(out, site, cls, rule, suit, res, best, d, pf, fixers, verdict, 
              f"{'holds' if worst_v > 0 else 'fails'}. Cross-commodity netting of the new tree crops (v1.1) is "
              'allowed but not computed here.\n')
     dump(out / 'leakage_vmd0054.json', vmd)
-    cs = cost_share_estimate(site.get('cost_share_reference'), d.metrics['tree_area_ha'], d.metrics['row_m'],
+    cs = cost_share_estimate(site.get('cost_share_reference'), d.metrics['tree_area_ha'], effective_row_m(d),
                              impl['plants_total'], best['strip_fraction'] * fha)
     if cs['items']:
         need = dd['upfront_support_for_year25_breakeven_usd'] or 0.0

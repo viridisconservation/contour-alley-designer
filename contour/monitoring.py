@@ -236,6 +236,9 @@ def implementation(cls, rule, design, P, pf, fixers, r_central, field, table):
         if 'interval_yr' in sp:
             cal.append(f"From year {sp['start_yr']}: cut {by[sp['id']]['common']} to the stool every {sp['interval_yr']} years "
                        f"in the dormant season ({'half to biochar, half sold' if sp['to_biochar_frac'] else 'sold as ' + sp['use']}).")
+    if getattr(design, 'hedge', None):
+        cal.append(f"Year 1, spring: plant the perimeter hedge {design.metrics['hedge_width_m']:g} m wide along the outer "
+                   'field edge. It is permanent: never cleared, and every cut leaves the stools and roots to regrow.')
     if design.strip:
         mix = 'forb-rich native pollinator mix' if P['strip']['pollinator'] else 'native grass mix'
         cal.append(f'Year 1: seed native strips with a local {mix}; mow once in year 1 to control weeds, '

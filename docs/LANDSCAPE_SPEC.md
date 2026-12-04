@@ -37,6 +37,12 @@ The tree crops follow J. R. Smith's *Tree Crops* (1929): nuts and fruit for peop
 | LG17 | Fruit and nut carbon is reproductive NPP on top of the woody increment, so harvest never cuts standing wood. Fruit nitrogen comes from plant N and can limit the crop. Product carbon and nitrogen are per tonne of fresh product: c_frac = dry-matter fraction × 0.45 (fleshy fruit 0.07–0.14, chestnut and acorn ~0.23–0.25, in-shell nuts and dry pods ~0.38–0.43). This fixes a v0.6.0 defect where fresh fruit was charged at 45% C and drained the woody pool. | `test_fruit_does_not_consume_wood` |
 | LG18 | Tree rows return annual leaf and fine-root litter as extra NPP, scaled by canopy development and stand density. The designer default is 0.8 / 0.6 to 1.5 / 1.0 tC per ha of row per year (leaf / fine root), rising from semi-arid to humid. Litter N comes from plant N first, then soil N. 30% of root-litter C goes directly to SOC, since root carbon persists about 2.4× longer than shoot litter (Rasse et al. 2005). SOC under untilled rows and strips decomposes at 0.7× the tilled rate. Row-zone SOC gain comes to about 0.2–0.25 tC per ha of row per year, below the Cardinael et al. 2018 hedgerow figure of about 0.45, so the model is conservative here. | `test_litter_and_untilled_rows_build_soil_carbon` |
 | LG19 | Reports show leakage under Verra VMD0054 v1.1 next to the per-tonne factor. VMD0054 treats displacement as a one-time land conversion: area = peak mean annual displaced output × IS 75% × NL 40% / regional yield (A's modeled yield); leakage = area × ΔCS × 44/12, with new land assumed to be forest. ΔCS defaults to 90 tC/ha (ASSUMED: US national non-soil forest carbon of ~73 tC/ha, plus soil loss). Land sparing earns no credit. Cross-commodity netting of new tree crops is allowed by v1.1 but not computed. Reports also give an indicative NRCS EQIP payment from each site's published schedule rows (VT FY2023, MT and NE FY2025), set against the upfront support needed. | `test_vmd0054_leakage_and_cost_share`; designer reports |
+| HG1 | Perimeter hedge (`mode: perimeter_hedge`, owner-set): a cell is hedge when its centre lies within `hedge_width_m` of the outer field edge. A gap inside the field is a hole, not edge. Hedge area = hedge cells × cell area. A width that selects no cell or the whole field is refused. | `test_HG1_*`; run check `HG1_hedge_area_is_cells_times_cell_area` |
+| HG2 | `with_alleys` adds an alley layout on the ground inside the hedge only. Band positions are set on the whole field, so the rows sit where they would without the hedge, and no cell is counted as both hedge and alley row. CA1 applies to the inner alleys. | `test_HG2_alleys_inside_hedge_never_double_count`; run check `HG2_no_cell_counted_twice` |
+| HG3 | Hedge cells are tree-row cells. The hedge takes the same tree-crop mixes (fruit, nut, feed and coppice, after Smith) and is scored by the same screen and confirm stages as any layout. | `test_HG3_scored_like_any_layout` |
+| HG4 | The hedge is permanent. Its cells are row cells in every year; the largest single cut (fixer coppice plus coppice crops) takes less than all the standing wood, and stools and roots are never removed. | `test_HG4_*`; run check `HG4_hedge_permanent` |
+| HG5 | A hedge is always an owner-set layout, so LO6 and LO8 apply: the override and its exceptions are recorded, and native grassland keeps its tree-cover cap. | `test_HG5_*` |
+| HG6 | Shape: `hedge_width_m` (positive) and optional `with_alleys` in the LO1 shape. No other keys. | `test_HG6_shapes` |
 | NG1 | On native grassland: tree cover is capped at 5%; there is no fertilizer, no sown cover and no tillage establishment; ecological review (remnant prairie, grassland birds) is required. A violating design is rejected, not penalized. | `check_design`; `test_native_grassland_integrity` |
 | LO1 | Owner-set layout: the optional site key `layout_override` holds `mode` (`parallel_contour`, `true_contour` or `straight`), `alley_m`, optional `row_m` (default: the site's `row_m`, else 5) and, for straight rows only, `bearing_deg` (row direction, degrees clockwise from north, 0 ≤ b < 180). Any other shape is refused before an output directory exists. | `test_LO1_*` |
 | LO2 | CA1 holds for an owner-set layout: `alley_m` is a whole multiple of `machinery_m`. | `test_LO2_alley_is_machinery_multiple` |
@@ -89,7 +95,16 @@ The search proposes; the owner decides. A site file may pin the layout:
 "layout_override": {"mode": "straight", "alley_m": 20, "row_m": 5, "bearing_deg": 20}
 ```
 
-The designer then skips stage 1(a), builds that one geometry, and carries it through stages 1(b), 1(c) and 2 unchanged, so its numbers are comparable with any searched design (LO1 to LO8). Up to `top_k` finalists are confirmed, since the per-mode limit has nothing to diversify. A layout the search would not have proposed for this landscape (for example straight rows on a hill, or tree cover above the cap) is allowed off native grassland and listed under `owner_set_exceptions`.
+The designer then skips stage 1(a), builds that one geometry, and carries it through stages 1(b), 1(c) and 2 unchanged, so its numbers are comparable with any searched design (LO1 to LO8). Up to `top_k` finalists are confirmed, since the per-mode limit has nothing to diversify. The perimeter hedge is the other owner-set layout: a permanent belt of the same fruit, nut and coppice mixes on the outer field edge, alone or framing alley rows (HG1 to HG6).
+
+```json
+"layout_override": {"mode": "perimeter_hedge", "hedge_width_m": 10,
+                    "with_alleys": {"mode": "parallel_contour", "alley_m": 30}}
+```
+
+The hedge is what joins one field to the next hedge, woodlot or corridor, so a passing run exports it in the Land Package as a hedgerow link (width and area, no geometry; LE7).
+
+A layout the search would not have proposed for this landscape (for example straight rows on a hill, or tree cover above the cap) is allowed off native grassland and listed under `owner_set_exceptions`.
 
 ## Known deviations and limits
 
