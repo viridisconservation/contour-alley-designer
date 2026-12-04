@@ -1,0 +1,2757 @@
+{
+ "best_design.json": {
+  "alley_m": 45.0,
+  "field_share_within_forage_range": 0.0,
+  "fixers": [
+   "buffaloberry"
+  ],
+  "habitat": "none",
+  "metrics": {
+   "alley_area_ha": 0.3775,
+   "alley_cells": 151,
+   "alley_m": 45.0,
+   "area_closure_ok": true,
+   "bearing_deg": null,
+   "field_area_ha": 0.42,
+   "field_cells": 168,
+   "max_along_row_grade": 1.0408340855860843e-17,
+   "mean_along_row_grade": 3.0612767223120124e-18,
+   "mean_angle_to_prevailing_wind_perpendicular_deg": 21.03659271500651,
+   "mean_field_grade": 0.08737035618657064,
+   "prevailing_wind_from": "S",
+   "row_m": 5.0,
+   "tree_area_ha": 0.0425,
+   "tree_cells": 17
+  },
+  "mode": "true_contour",
+  "name": "X06",
+  "pollinator_habitat_ha": 0.0,
+  "portfolio": [
+   {
+    "bearing_start_yr": 5,
+    "c_frac": 0.135,
+    "drought_exp": 0.5,
+    "full_bearing_yr": 10,
+    "grain_eq": 0.4,
+    "harvest_usd_t": 1000,
+    "id": "persimmon_am",
+    "n_kg_t": 1.5,
+    "pollinator_dep": 0.65,
+    "price_usd_t": 3000,
+    "share": 0.2333333333333333,
+    "use": "food",
+    "yield_t_ha_yr": 3.0
+   },
+   {
+    "bearing_start_yr": 7,
+    "c_frac": 0.427,
+    "drought_exp": 0.5,
+    "full_bearing_yr": 22,
+    "grain_eq": 1.2,
+    "harvest_usd_t": 1000,
+    "id": "pecan_northern",
+    "n_kg_t": 12.0,
+    "pollinator_dep": 0.0,
+    "price_usd_t": 3400,
+    "share": 0.2333333333333333,
+    "use": "food",
+    "yield_t_ha_yr": 2.3
+   },
+   {
+    "bearing_start_yr": 3,
+    "c_frac": 0.09,
+    "drought_exp": 0.4,
+    "full_bearing_yr": 7,
+    "grain_eq": 0.2,
+    "harvest_usd_t": 1000,
+    "id": "chokecherry",
+    "n_kg_t": 2.0,
+    "pollinator_dep": 0.65,
+    "price_usd_t": 2500,
+    "share": 0.2333333333333333,
+    "use": "food",
+    "yield_t_ha_yr": 8.0
+   }
+  ],
+  "strip_cells": [],
+  "strip_fraction": 0.0,
+  "tree_cells": [
+   61,
+   62,
+   63,
+   64,
+   73,
+   74,
+   75,
+   78,
+   79,
+   85,
+   86,
+   87,
+   94,
+   95,
+   96,
+   98,
+   111
+  ]
+ },
+ "classification.json": {
+  "annual_pet_mm": 871,
+  "annual_precip_mm": 425,
+  "aridity_class": "semiarid",
+  "aridity_p_over_pet": 0.48794489092996557,
+  "design_family": "silvopasture_contour",
+  "geometry": "contour",
+  "growing_season_months": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "hardiness_zone_proxy": 5,
+  "land_cover": "hay_pasture",
+  "region": "northern_rockies_valleys",
+  "slope_class": "hill",
+  "smoothed_grade": 0.06900215375673857,
+  "snow_climate": true,
+  "snow_months": 4,
+  "summer_wind_from": "S",
+  "thresholds": {
+   "hardiness_offset_c": -22.0,
+   "hill_grade": 0.05,
+   "plain_grade": 0.02,
+   "season_tmean_c": 10.0,
+   "smoothing_m": 25.0
+  },
+  "winter_wind_from": "S"
+ },
+ "decisions.json": [
+  {
+   "crop_product_deficit_t": 0.14950141889705315,
+   "design": "X06",
+   "draw": "dry",
+   "effects": "zero_effect",
+   "fertilizer_avoided_kgN": 0.0,
+   "field_outflow_change_mm": -5.01569442626738,
+   "gross_additional_tCO2e": 0.3150885893046298,
+   "imported_biochar_excluded_tC": 0.0,
+   "leakage_tCO2e": 0.059800567558821266,
+   "net_additional_tCO2e": 0.25528802174580856,
+   "net_additional_with_substitution_tCO2e": 0.2554944824442682,
+   "npv_vs_A_usd2026": -296.3905517693933,
+   "reversal_adjusted_net_tCO2e": 0.24559831570658064,
+   "reversal_exposure_tCO2e": 0.009689706039227912,
+   "substitution_credit_tCO2e": 0.00020646069845962103,
+   "tree_grain_equivalent_t": 0.0002580758730745263,
+   "year": 3
+  },
+  {
+   "crop_product_deficit_t": 0.11044325669356536,
+   "design": "X06",
+   "draw": "dry",
+   "effects": "assumed_effects",
+   "fertilizer_avoided_kgN": 0.0,
+   "field_outflow_change_mm": -4.861764138702235,
+   "gross_additional_tCO2e": 0.35326914820244104,
+   "imported_biochar_excluded_tC": 0.0,
+   "leakage_tCO2e": 0.044177302677426145,
+   "net_additional_tCO2e": 0.3090918455250149,
+   "net_additional_with_substitution_tCO2e": 0.30929830622347454,
+   "npv_vs_A_usd2026": -290.80796442467096,
+   "reversal_adjusted_net_tCO2e": 0.29828296420140976,
+   "reversal_exposure_tCO2e": 0.010808881323605114,
+   "substitution_credit_tCO2e": 0.00020646069845962103,
+   "tree_grain_equivalent_t": 0.0002580758730745263,
+   "year": 3
+  },
+  {
+   "crop_product_deficit_t": 0.16233440099757424,
+   "design": "X06",
+   "draw": "central",
+   "effects": "zero_effect",
+   "fertilizer_avoided_kgN": 0.0,
+   "field_outflow_change_mm": -20.015072411971786,
+   "gross_additional_tCO2e": 0.3745922011959668,
+   "imported_biochar_excluded_tC": 0.0,
+   "leakage_tCO2e": 0.06493376039902969,
+   "net_additional_tCO2e": 0.3096584407969371,
+   "net_additional_with_substitution_tCO2e": 0.30986490149539675,
+   "npv_vs_A_usd2026": -298.25255563320655,
+   "reversal_adjusted_net_tCO2e": 0.2982545889908838,
+   "reversal_exposure_tCO2e": 0.011403851806053314,
+   "substitution_credit_tCO2e": 0.00020646069845962103,
+   "tree_grain_equivalent_t": 0.0002580758730745263,
+   "year": 3
+  },
+  {
+   "crop_product_deficit_t": 0.11181069819402145,
+   "design": "X06",
+   "draw": "central",
+   "effects": "assumed_effects",
+   "fertilizer_avoided_kgN": 0.0,
+   "field_outflow_change_mm": -18.68923444189955,
+   "gross_additional_tCO2e": 0.4264443475687296,
+   "imported_biochar_excluded_tC": 0.0,
+   "leakage_tCO2e": 0.04472427927760858,
+   "net_additional_tCO2e": 0.38172006829112104,
+   "net_additional_with_substitution_tCO2e": 0.3819265289895807,
+   "npv_vs_A_usd2026": -291.0583996879844,
+   "reversal_adjusted_net_tCO2e": 0.36882851294794095,
+   "reversal_exposure_tCO2e": 0.012891555343180122,
+   "substitution_credit_tCO2e": 0.00020646069845962103,
+   "tree_grain_equivalent_t": 0.0002580758730745263,
+   "year": 3
+  },
+  {
+   "crop_product_deficit_t": 0.17249290013364815,
+   "design": "X06",
+   "draw": "wet",
+   "effects": "zero_effect",
+   "fertilizer_avoided_kgN": 0.0,
+   "field_outflow_change_mm": -25.163957012190536,
+   "gross_additional_tCO2e": 0.4094963600063779,
+   "imported_biochar_excluded_tC": 0.0,
+   "leakage_tCO2e": 0.06899716005345927,
+   "net_additional_tCO2e": 0.34049919995291866,
+   "net_additional_with_substitution_tCO2e": 0.3407056606513783,
+   "npv_vs_A_usd2026": -299.7121522761108,
+   "reversal_adjusted_net_tCO2e": 0.32811845743529994,
+   "reversal_exposure_tCO2e": 0.012380742517618705,
+   "substitution_credit_tCO2e": 0.00020646069845962103,
+   "tree_grain_equivalent_t": 0.0002580758730745263,
+   "year": 3
+  },
+  {
+   "crop_product_deficit_t": 0.12132051437463809,
+   "design": "X06",
+   "draw": "wet",
+   "effects": "assumed_effects",
+   "fertilizer_avoided_kgN": 0.0,
+   "field_outflow_change_mm": -23.608887485072863,
+   "gross_additional_tCO2e": 0.45968299273950586,
+   "imported_biochar_excluded_tC": 0.0,
+   "leakage_tCO2e": 0.04852820574985524,
+   "net_additional_tCO2e": 0.41115478698965063,
+   "net_additional_with_substitution_tCO2e": 0.4113612476881103,
+   "npv_vs_A_usd2026": -292.41425283816284,
+   "reversal_adjusted_net_tCO2e": 0.3973276718518816,
+   "reversal_exposure_tCO2e": 0.013827115137769012,
+   "substitution_credit_tCO2e": 0.00020646069845962103,
+   "tree_grain_equivalent_t": 0.0002580758730745263,
+   "year": 3
+  },
+  {
+   "crop_product_deficit_t": 0.3686893119068264,
+   "design": "X03",
+   "draw": "dry",
+   "effects": "zero_effect",
+   "fertilizer_avoided_kgN": 0.0,
+   "field_outflow_change_mm": -8.548992196955881,
+   "gross_additional_tCO2e": 0.7784228250237577,
+   "imported_biochar_excluded_tC": 0.0,
+   "leakage_tCO2e": 0.14747572476273058,
+   "net_additional_tCO2e": 0.6309471002610272,
+   "net_additional_with_substitution_tCO2e": 0.6314571796336921,
+   "npv_vs_A_usd2026": -732.1651938707653,
+   "reversal_adjusted_net_tCO2e": 0.607023396386735,
+   "reversal_exposure_tCO2e": 0.02392370387429222,
+   "substitution_credit_tCO2e": 0.0005100793726649466,
+   "tree_grain_equivalent_t": 0.0006375992158311832,
+   "year": 3
+  },
+  {
+   "crop_product_deficit_t": 0.3120032752572446,
+   "design": "X03",
+   "draw": "dry",
+   "effects": "assumed_effects",
+   "fertilizer_avoided_kgN": 0.0,
+   "field_outflow_change_mm": -8.506872257012017,
+   "gross_additional_tCO2e": 0.8378022842650061,
+   "imported_biochar_excluded_tC": 0.0,
+   "leakage_tCO2e": 0.12480131010289784,
+   "net_additional_tCO2e": 0.7130009741621083,
+   "net_additional_with_substitution_tCO2e": 0.7135110535347732,
+   "npv_vs_A_usd2026": -724.1298549983692,
+   "reversal_adjusted_net_tCO2e": 0.6873260462201773,
+   "reversal_exposure_tCO2e": 0.025674927941930915,
+   "substitution_credit_tCO2e": 0.0005100793726649466,
+   "tree_grain_equivalent_t": 0.0006375992158311832,
+   "year": 3
+  },
+  {
+   "crop_product_deficit_t": 0.40079732297652315,
+   "design": "X03",
+   "draw": "central",
+   "effects": "zero_effect",
+   "fertilizer_avoided_kgN": 0.0,
+   "field_outflow_change_mm": -43.8664670642787,
+   "gross_additional_tCO2e": 0.9216755983209135,
+   "imported_biochar_excluded_tC": 0.0,
+   "leakage_tCO2e": 0.16031892919060928,
+   "net_additional_tCO2e": 0.7613566691303042,
+   "net_additional_with_substitution_tCO2e": 0.7618667485029691,
+   "npv_vs_A_usd2026": -736.8198116444099,
+   "reversal_adjusted_net_tCO2e": 0.7332946718523833,
+   "reversal_exposure_tCO2e": 0.028061997277920928,
+   "substitution_credit_tCO2e": 0.0005100793726649466,
+   "tree_grain_equivalent_t": 0.0006375992158311832,
+   "year": 3
+  },
+  {
+   "crop_product_deficit_t": 0.32925208824535335,
+   "design": "X03",
+   "draw": "central",
+   "effects": "assumed_effects",
+   "fertilizer_avoided_kgN": 0.0,
+   "field_outflow_change_mm": -42.662730777294676,
+   "gross_additional_tCO2e": 0.9990326145500943,
+   "imported_biochar_excluded_tC": 0.0,
+   "leakage_tCO2e": 0.13170083529814133,
+   "net_additional_tCO2e": 0.8673317792519529,
+   "net_additional_with_substitution_tCO2e": 0.8678418586246178,
+   "npv_vs_A_usd2026": -726.7033130859757,
+   "reversal_adjusted_net_tCO2e": 0.8370268255253646,
+   "reversal_exposure_tCO2e": 0.030304953726588327,
+   "substitution_credit_tCO2e": 0.0005100793726649466,
+   "tree_grain_equivalent_t": 0.0006375992158311832,
+   "year": 3
+  },
+  {
+   "crop_product_deficit_t": 0.4257846596773218,
+   "design": "X03",
+   "draw": "wet",
+   "effects": "zero_effect",
+   "fertilizer_avoided_kgN": 0.0,
+   "field_outflow_change_mm": -57.14236181654152,
+   "gross_additional_tCO2e": 1.0070495799360044,
+   "imported_biochar_excluded_tC": 0.0,
+   "leakage_tCO2e": 0.17031386387092873,
+   "net_additional_tCO2e": 0.8367357160650757,
+   "net_additional_with_substitution_tCO2e": 0.8372457954377406,
+   "npv_vs_A_usd2026": -740.4079154051433,
+   "reversal_adjusted_net_tCO2e": 0.8062783454708518,
+   "reversal_exposure_tCO2e": 0.03045737059422394,
+   "substitution_credit_tCO2e": 0.0005100793726649466,
+   "tree_grain_equivalent_t": 0.0006375992158311832,
+   "year": 3
+  },
+  {
+   "crop_product_deficit_t": 0.35335638794716706,
+   "design": "X03",
+   "draw": "wet",
+   "effects": "assumed_effects",
+   "fertilizer_avoided_kgN": 0.0,
+   "field_outflow_change_mm": -55.134282398103565,
+   "gross_additional_tCO2e": 1.0840334610953044,
+   "imported_biochar_excluded_tC": 0.0,
+   "leakage_tCO2e": 0.14134255517886682,
+   "net_additional_tCO2e": 0.9426909059164376,
+   "net_additional_with_substitution_tCO2e": 0.9432009852891025,
+   "npv_vs_A_usd2026": -730.1541777762028,
+   "reversal_adjusted_net_tCO2e": 0.9099990628026965,
+   "reversal_exposure_tCO2e": 0.03269184311374105,
+   "substitution_credit_tCO2e": 0.0005100793726649466,
+   "tree_grain_equivalent_t": 0.0006375992158311832,
+   "year": 3
+  }
+ ],
+ "finalists.json": [
+  {
+   "alley_m": 45.0,
+   "carbon": 0.1968813257300662,
+   "habitat": "none",
+   "mean_along_row_grade": 3.0612767223120124e-18,
+   "mode": "true_contour",
+   "name": "X06",
+   "npv_vs_A": -283.1030431420173,
+   "pollinator_habitat_ha": 0.0,
+   "portfolio": "nut_feed_permanent",
+   "robust_carbon_tCO2e": 0.24559831570658064,
+   "robust_score": -284.1106359840643,
+   "score": -273.258976855514,
+   "strip_fraction": 0.0,
+   "tree_fraction": 0.10119047619047619,
+   "tree_fraction_nominal": 0.1,
+   "violations": []
+  },
+  {
+   "alley_m": 15.0,
+   "carbon": 0.4154471380525697,
+   "habitat": "none",
+   "mean_along_row_grade": 7.785604171943527e-18,
+   "mode": "true_contour",
+   "name": "X03",
+   "npv_vs_A": -705.8614199083679,
+   "pollinator_habitat_ha": 0.0,
+   "portfolio": "food_value",
+   "robust_carbon_tCO2e": 0.607023396386735,
+   "robust_score": -701.8140240514285,
+   "score": -685.0890630057394,
+   "strip_fraction": 0.0,
+   "tree_fraction": 0.25,
+   "tree_fraction_nominal": 0.25,
+   "violations": []
+  }
+ ],
+ "implementation.json": {
+  "calendar": [
+   "Year 0, late summer: sow legume cover in the row strips (no tillage of the alleys).",
+   "Year 0, fall: mark rows on the design lines; rip or strip-till row centres only.",
+   "Year 1, spring: plant trees and shrubs into the cover/sod; protect from browse.",
+   "Years 1-3: supplemental water to new plantings in dry months (water is the binding limit here).",
+   "Each season: mow row cover in months [6, 8], blowing clippings to the alleys.",
+   "From year 4: coppice fixers every 4 years; 50% of prunings to on-farm biochar."
+  ],
+  "nursery_stock": [
+   {
+    "common": "American persimmon",
+    "coppice_interval_yr": null,
+    "first_harvest_year": 5,
+    "full_bearing_year": 10,
+    "plants": 3,
+    "share_of_row": 0.233,
+    "species": "persimmon_am"
+   },
+   {
+    "common": "Northern pecan",
+    "coppice_interval_yr": null,
+    "first_harvest_year": 7,
+    "full_bearing_year": 22,
+    "plants": 2,
+    "share_of_row": 0.233,
+    "species": "pecan_northern"
+   },
+   {
+    "common": "Chokecherry",
+    "coppice_interval_yr": null,
+    "first_harvest_year": 3,
+    "full_bearing_year": 7,
+    "plants": 16,
+    "share_of_row": 0.233,
+    "species": "chokecherry"
+   },
+   {
+    "common": "Silver buffaloberry",
+    "first_harvest_year": null,
+    "full_bearing_year": null,
+    "plants": 21,
+    "share_of_row": 0.3,
+    "species": "buffaloberry"
+   }
+  ],
+  "plants_total": 43,
+  "replanting_allowance_plants": 0,
+  "row_area_ha": 0.0425
+ },
+ "leakage_vmd0054.json": {
+  "central/assumed_effects": {
+   "converted_area_ha": 0.010203802767351978,
+   "leakage_tCO2e": 3.367254913226153,
+   "max_annual_deficit_t": 0.043575105480940124,
+   "method": "VMD0054 v1.1 leakage-only defaults",
+   "net_tCO2e": -2.940810565657423,
+   "parameters": {
+    "delta_cs_tC_ha": 90.0,
+    "increased_supply_frac": 0.75,
+    "new_land_frac": 0.4
+   },
+   "regional_yield_t_ha_yr": 1.28114311324292,
+   "reversal_adjusted_net_tCO2e": -2.953702121000603,
+   "windows": [
+    {
+     "annual_deficit_t": 0.03371400002466274,
+     "from_yr": 0,
+     "to_yr": 1
+    },
+    {
+     "annual_deficit_t": 0.043575105480940124,
+     "from_yr": 1,
+     "to_yr": 2
+    },
+    {
+     "annual_deficit_t": 0.03452159268841859,
+     "from_yr": 2,
+     "to_yr": 3
+    }
+   ]
+  },
+  "central/zero_effect": {
+   "converted_area_ha": 0.013455030126975489,
+   "leakage_tCO2e": 4.4401599419019115,
+   "max_annual_deficit_t": 0.0574593972855022,
+   "method": "VMD0054 v1.1 leakage-only defaults",
+   "net_tCO2e": -4.065567740705944,
+   "parameters": {
+    "delta_cs_tC_ha": 90.0,
+    "increased_supply_frac": 0.75,
+    "new_land_frac": 0.4
+   },
+   "regional_yield_t_ha_yr": 1.28114311324292,
+   "reversal_adjusted_net_tCO2e": -4.076971592511998,
+   "windows": [
+    {
+     "annual_deficit_t": 0.0574593972855022,
+     "from_yr": 0,
+     "to_yr": 1
+    },
+    {
+     "annual_deficit_t": 0.05667430338176982,
+     "from_yr": 1,
+     "to_yr": 2
+    },
+    {
+     "annual_deficit_t": 0.048200700330302215,
+     "from_yr": 2,
+     "to_yr": 3
+    }
+   ]
+  },
+  "dry/assumed_effects": {
+   "converted_area_ha": 0.012774587084403488,
+   "leakage_tCO2e": 4.215613737853151,
+   "max_annual_deficit_t": 0.04966426481441438,
+   "method": "VMD0054 v1.1 leakage-only defaults",
+   "net_tCO2e": -3.8623445896507103,
+   "parameters": {
+    "delta_cs_tC_ha": 90.0,
+    "increased_supply_frac": 0.75,
+    "new_land_frac": 0.4
+   },
+   "regional_yield_t_ha_yr": 1.1663218032710323,
+   "reversal_adjusted_net_tCO2e": -3.8731534709743154,
+   "windows": [
+    {
+     "annual_deficit_t": 0.0266101329024237,
+     "from_yr": 0,
+     "to_yr": 1
+    },
+    {
+     "annual_deficit_t": 0.04966426481441438,
+     "from_yr": 1,
+     "to_yr": 2
+    },
+    {
+     "annual_deficit_t": 0.03416885897672728,
+     "from_yr": 2,
+     "to_yr": 3
+    }
+   ]
+  },
+  "dry/zero_effect": {
+   "converted_area_ha": 0.015129471559181025,
+   "leakage_tCO2e": 4.992725614529738,
+   "max_annual_deficit_t": 0.058819441838139364,
+   "method": "VMD0054 v1.1 leakage-only defaults",
+   "net_tCO2e": -4.677637025225108,
+   "parameters": {
+    "delta_cs_tC_ha": 90.0,
+    "increased_supply_frac": 0.75,
+    "new_land_frac": 0.4
+   },
+   "regional_yield_t_ha_yr": 1.1663218032710323,
+   "reversal_adjusted_net_tCO2e": -4.687326731264336,
+   "windows": [
+    {
+     "annual_deficit_t": 0.04574382568377777,
+     "from_yr": 0,
+     "to_yr": 1
+    },
+    {
+     "annual_deficit_t": 0.058819441838139364,
+     "from_yr": 1,
+     "to_yr": 2
+    },
+    {
+     "annual_deficit_t": 0.044938151375136015,
+     "from_yr": 2,
+     "to_yr": 3
+    }
+   ]
+  },
+  "wet/assumed_effects": {
+   "converted_area_ha": 0.009966118036919472,
+   "leakage_tCO2e": 3.288818952183426,
+   "max_annual_deficit_t": 0.04519795946268845,
+   "method": "VMD0054 v1.1 leakage-only defaults",
+   "net_tCO2e": -2.82913595944392,
+   "parameters": {
+    "delta_cs_tC_ha": 90.0,
+    "increased_supply_frac": 0.75,
+    "new_land_frac": 0.4
+   },
+   "regional_yield_t_ha_yr": 1.360548589588825,
+   "reversal_adjusted_net_tCO2e": -2.842963074581689,
+   "windows": [
+    {
+     "annual_deficit_t": 0.038391162809657264,
+     "from_yr": 0,
+     "to_yr": 1
+    },
+    {
+     "annual_deficit_t": 0.04519795946268845,
+     "from_yr": 1,
+     "to_yr": 2
+    },
+    {
+     "annual_deficit_t": 0.03773139210229237,
+     "from_yr": 2,
+     "to_yr": 3
+    }
+   ]
+  },
+  "wet/zero_effect": {
+   "converted_area_ha": 0.014399046158773928,
+   "leakage_tCO2e": 4.751685232395396,
+   "max_annual_deficit_t": 0.06530200647581419,
+   "method": "VMD0054 v1.1 leakage-only defaults",
+   "net_tCO2e": -4.342188872389018,
+   "parameters": {
+    "delta_cs_tC_ha": 90.0,
+    "increased_supply_frac": 0.75,
+    "new_land_frac": 0.4
+   },
+   "regional_yield_t_ha_yr": 1.360548589588825,
+   "reversal_adjusted_net_tCO2e": -4.354569614906636,
+   "windows": [
+    {
+     "annual_deficit_t": 0.06530200647581419,
+     "from_yr": 0,
+     "to_yr": 1
+    },
+    {
+     "annual_deficit_t": 0.056107929851680116,
+     "from_yr": 1,
+     "to_yr": 2
+    },
+    {
+     "annual_deficit_t": 0.05108296380615385,
+     "from_yr": 2,
+     "to_yr": 3
+    }
+   ]
+  }
+ },
+ "monitoring_plan.json": {
+  "sampling_points": [
+   {
+    "cell": 140,
+    "stratum": "0-1H/lower",
+    "x_m": 2.5,
+    "y_m": 7.5
+   },
+   {
+    "cell": 153,
+    "stratum": "0-1H/lower",
+    "x_m": 67.5,
+    "y_m": 7.5
+   },
+   {
+    "cell": 141,
+    "stratum": "0-1H/lower",
+    "x_m": 7.5,
+    "y_m": 7.5
+   },
+   {
+    "cell": 167,
+    "stratum": "0-1H/lower",
+    "x_m": 67.5,
+    "y_m": 2.5
+   },
+   {
+    "cell": 150,
+    "stratum": "0-1H/lower",
+    "x_m": 52.5,
+    "y_m": 7.5
+   },
+   {
+    "cell": 121,
+    "stratum": "0-1H/lower",
+    "x_m": 47.5,
+    "y_m": 17.5
+   },
+   {
+    "cell": 120,
+    "stratum": "0-1H/lower",
+    "x_m": 42.5,
+    "y_m": 17.5
+   },
+   {
+    "cell": 102,
+    "stratum": "0-1H/mid",
+    "x_m": 22.5,
+    "y_m": 22.5
+   },
+   {
+    "cell": 100,
+    "stratum": "0-1H/mid",
+    "x_m": 12.5,
+    "y_m": 22.5
+   },
+   {
+    "cell": 66,
+    "stratum": "0-1H/mid",
+    "x_m": 52.5,
+    "y_m": 37.5
+   },
+   {
+    "cell": 50,
+    "stratum": "0-1H/mid",
+    "x_m": 42.5,
+    "y_m": 42.5
+   },
+   {
+    "cell": 97,
+    "stratum": "0-1H/mid",
+    "x_m": 67.5,
+    "y_m": 27.5
+   },
+   {
+    "cell": 82,
+    "stratum": "0-1H/mid",
+    "x_m": 62.5,
+    "y_m": 32.5
+   },
+   {
+    "cell": 60,
+    "stratum": "0-1H/mid",
+    "x_m": 22.5,
+    "y_m": 37.5
+   },
+   {
+    "cell": 18,
+    "stratum": "0-1H/upper",
+    "x_m": 22.5,
+    "y_m": 52.5
+   },
+   {
+    "cell": 68,
+    "stratum": "0-1H/upper",
+    "x_m": 62.5,
+    "y_m": 37.5
+   },
+   {
+    "cell": 7,
+    "stratum": "0-1H/upper",
+    "x_m": 37.5,
+    "y_m": 57.5
+   },
+   {
+    "cell": 45,
+    "stratum": "0-1H/upper",
+    "x_m": 17.5,
+    "y_m": 42.5
+   },
+   {
+    "cell": 54,
+    "stratum": "0-1H/upper",
+    "x_m": 62.5,
+    "y_m": 42.5
+   },
+   {
+    "cell": 39,
+    "stratum": "0-1H/upper",
+    "x_m": 57.5,
+    "y_m": 47.5
+   },
+   {
+    "cell": 166,
+    "stratum": "1-3H/lower",
+    "x_m": 62.5,
+    "y_m": 2.5
+   },
+   {
+    "cell": 147,
+    "stratum": "1-3H/lower",
+    "x_m": 37.5,
+    "y_m": 7.5
+   },
+   {
+    "cell": 132,
+    "stratum": "1-3H/lower",
+    "x_m": 32.5,
+    "y_m": 12.5
+   },
+   {
+    "cell": 163,
+    "stratum": "1-3H/lower",
+    "x_m": 47.5,
+    "y_m": 2.5
+   },
+   {
+    "cell": 2,
+    "stratum": "1-3H/upper",
+    "x_m": 12.5,
+    "y_m": 57.5
+   },
+   {
+    "cell": 1,
+    "stratum": "1-3H/upper",
+    "x_m": 7.5,
+    "y_m": 57.5
+   },
+   {
+    "cell": 28,
+    "stratum": "1-3H/upper",
+    "x_m": 2.5,
+    "y_m": 47.5
+   },
+   {
+    "cell": 75,
+    "stratum": "row/mid",
+    "x_m": 27.5,
+    "y_m": 32.5
+   },
+   {
+    "cell": 78,
+    "stratum": "row/mid",
+    "x_m": 42.5,
+    "y_m": 32.5
+   },
+   {
+    "cell": 85,
+    "stratum": "row/mid",
+    "x_m": 7.5,
+    "y_m": 27.5
+   }
+  ],
+  "schedule": [
+   {
+    "indicator": "baseline soil sampling (SOC 0-30 cm, bulk density, texture)",
+    "strata": "all",
+    "when": "year 0 before planting"
+   },
+   {
+    "indicator": "establishment_survival",
+    "strata": "row",
+    "when": "every fall, years 1-3; then years 5, 10"
+   },
+   {
+    "indicator": "tree_height_m",
+    "strata": "row",
+    "when": "every fall, years 1-5; then every 5 years"
+   },
+   {
+    "indicator": "soil moisture (0-30 cm sensors)",
+    "strata": "row, 0-1H, 3-6H, >6H x upper/lower",
+    "when": "monthly in the growing season, from year 1"
+   },
+   {
+    "indicator": "alley_crop_yield_t_ha",
+    "strata": "all alley strata",
+    "when": "every harvest (yield monitor or hand plots by distance from row)"
+   },
+   {
+    "indicator": "tree_crop_yield_t_per_row_ha",
+    "strata": "row",
+    "when": "every harvest from first bearing"
+   },
+   {
+    "indicator": "soc_tC_ha",
+    "strata": "all",
+    "when": "years 5, 10, 20, 40 (same points as baseline)"
+   },
+   {
+    "indicator": "field_outflow_mm_yr",
+    "strata": "outlet",
+    "when": "event runoff at the outlet if a flume is installed; otherwise skip"
+   },
+   {
+    "indicator": "snow depth and density transects",
+    "strata": "transects across rows: 0-1H, 1-3H, 3-6H, >6H",
+    "when": "late February each year"
+   }
+  ]
+ },
+ "parameters_best_central_zero_effect.json": [
+  {
+   "parameter": "climate.precip_mm_yr",
+   "status": "analyst assumption; not calibrated",
+   "value": 1000.0
+  },
+  {
+   "parameter": "climate.pet_mm_yr",
+   "status": "analyst assumption; not calibrated",
+   "value": 650.0
+  },
+  {
+   "parameter": "climate.storm_fraction",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.35
+  },
+  {
+   "parameter": "climate.rain_cv",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.25
+  },
+  {
+   "parameter": "climate.season_months",
+   "status": "analyst assumption; not calibrated",
+   "value": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "parameter": "climate.deposition_kgN_ha_yr",
+   "status": "analyst assumption; not calibrated",
+   "value": 5.0
+  },
+  {
+   "parameter": "climate.seed",
+   "status": "analyst assumption; not calibrated",
+   "value": 7
+  },
+  {
+   "parameter": "climate.wind_sectors",
+   "status": "analyst assumption; not calibrated",
+   "value": {
+    "E": 0.0,
+    "N": 0.1,
+    "NE": 0.0,
+    "NW": 0.2,
+    "S": 0.5,
+    "SE": 0.1,
+    "SW": 0.0,
+    "W": 0.1
+   }
+  },
+  {
+   "parameter": "climate.wind_sectors_winter",
+   "status": "analyst assumption; not calibrated",
+   "value": {
+    "E": 0.0,
+    "N": 0.1,
+    "NE": 0.0,
+    "NW": 0.2,
+    "S": 0.5,
+    "SE": 0.1,
+    "SW": 0.0,
+    "W": 0.1
+   }
+  },
+  {
+   "parameter": "climate.monthly_precip_mm",
+   "status": "analyst assumption; not calibrated",
+   "value": [
+    36,
+    24,
+    28,
+    34,
+    47,
+    72,
+    29,
+    19,
+    30,
+    34,
+    34,
+    38
+   ]
+  },
+  {
+   "parameter": "climate.monthly_pet_mm",
+   "status": "analyst assumption; not calibrated",
+   "value": [
+    10,
+    20,
+    45,
+    80,
+    115,
+    135,
+    160,
+    140,
+    90,
+    50,
+    18,
+    8
+   ]
+  },
+  {
+   "parameter": "climate.monthly_tmean_c",
+   "status": "analyst assumption; not calibrated",
+   "value": [
+    -4.6,
+    -2.9,
+    1.4,
+    6.0,
+    10.9,
+    14.2,
+    18.3,
+    17.6,
+    12.4,
+    5.4,
+    -0.3,
+    -4.4
+   ]
+  },
+  {
+   "parameter": "climate.precip_scale",
+   "status": "analyst assumption; not calibrated",
+   "value": 1.0
+  },
+  {
+   "parameter": "climate.pet_scale",
+   "status": "analyst assumption; not calibrated",
+   "value": 1.0
+  },
+  {
+   "parameter": "climate.temp_shift_c",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.0
+  },
+  {
+   "parameter": "soil.capacity_mm",
+   "status": "analyst assumption; not calibrated",
+   "value": 120
+  },
+  {
+   "parameter": "soil.initial_water_frac",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.6
+  },
+  {
+   "parameter": "soil.infil_cap_crop_mm",
+   "status": "analyst assumption; not calibrated",
+   "value": 18.0
+  },
+  {
+   "parameter": "soil.infil_cap_row_mm",
+   "status": "analyst assumption; not calibrated",
+   "value": 70.0
+  },
+  {
+   "parameter": "soil.infil_soc_coef",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.002
+  },
+  {
+   "parameter": "soil.infil_residue_boost",
+   "status": "analyst assumption; not calibrated",
+   "value": 1.0
+  },
+  {
+   "parameter": "soil.drain_frac_month",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.03
+  },
+  {
+   "parameter": "soil.interflow_frac",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.3
+  },
+  {
+   "parameter": "soil.soil_evap_frac",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.3
+  },
+  {
+   "parameter": "soil.soc_tC_ha",
+   "status": "analyst assumption; not calibrated",
+   "value": 50
+  },
+  {
+   "parameter": "soil.soc_decay_yr",
+   "status": "analyst assumption, or derived by baseline steady-state initialization when soil.init_equilibrium is true",
+   "value": 0.004764705882352942
+  },
+  {
+   "parameter": "soil.soil_cn",
+   "status": "analyst assumption; not calibrated",
+   "value": 11.0
+  },
+  {
+   "parameter": "soil.initial_mineral_kgN_ha",
+   "status": "analyst assumption; not calibrated",
+   "value": 30.0
+  },
+  {
+   "parameter": "soil.gas_loss_yr",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.6
+  },
+  {
+   "parameter": "soil.leach_mobility",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.3
+  },
+  {
+   "parameter": "soil.mineral_n_ceiling_kgN_ha",
+   "status": "analyst assumption; not calibrated",
+   "value": 300.0
+  },
+  {
+   "parameter": "soil.perennial_decay_factor",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.7
+  },
+  {
+   "parameter": "soil.init_equilibrium",
+   "status": "analyst assumption; not calibrated",
+   "value": true
+  },
+  {
+   "parameter": "soil.equilibrium_moisture_factor",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.85
+  },
+  {
+   "parameter": "soil.equilibrium_water_satisfaction",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.9
+  },
+  {
+   "parameter": "crop.npp_tC_ha_yr",
+   "status": "analyst assumption; not calibrated",
+   "value": 3.0
+  },
+  {
+   "parameter": "crop.product_t_per_tC",
+   "status": "analyst assumption; not calibrated",
+   "value": 1.1
+  },
+  {
+   "parameter": "crop.n_kg_per_tC",
+   "status": "analyst assumption; not calibrated",
+   "value": 25.0
+  },
+  {
+   "parameter": "crop.residue_frac",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.15
+  },
+  {
+   "parameter": "crop.root_frac",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.35
+  },
+  {
+   "parameter": "crop.kc",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.85
+  },
+  {
+   "parameter": "crop.price_usd_t",
+   "status": "analyst assumption; not calibrated",
+   "value": 150.0
+  },
+  {
+   "parameter": "crop.op_cost_usd_ha_yr",
+   "status": "analyst assumption; not calibrated",
+   "value": 250.0
+  },
+  {
+   "parameter": "crop.ops_tco2e_ha_yr",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.1
+  },
+  {
+   "parameter": "tree.growth_tC_ha_yr",
+   "status": "analyst assumption; not calibrated",
+   "value": 1.5
+  },
+  {
+   "parameter": "tree.ramp_years",
+   "status": "analyst assumption; not calibrated",
+   "value": 5
+  },
+  {
+   "parameter": "tree.capacity_tC_ha",
+   "status": "analyst assumption; not calibrated",
+   "value": 120.0
+  },
+  {
+   "parameter": "tree.root_frac",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.25
+  },
+  {
+   "parameter": "tree.mortality_yr",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.02
+  },
+  {
+   "parameter": "tree.n_kg_per_tC",
+   "status": "analyst assumption; not calibrated",
+   "value": 6.0
+  },
+  {
+   "parameter": "tree.kc",
+   "status": "analyst assumption; not calibrated",
+   "value": 1.0
+  },
+  {
+   "parameter": "tree.canopy_tC_ha",
+   "status": "analyst assumption; not calibrated",
+   "value": 30.0
+  },
+  {
+   "parameter": "tree.h_max_m",
+   "status": "analyst assumption; not calibrated",
+   "value": 20.0
+  },
+  {
+   "parameter": "tree.h_half_tC_ha",
+   "status": "analyst assumption; not calibrated",
+   "value": 40.0
+  },
+  {
+   "parameter": "tree.product_t_ha_yr",
+   "status": "analyst assumption; not calibrated",
+   "value": 1.5
+  },
+  {
+   "parameter": "tree.mature_tC_ha",
+   "status": "analyst assumption; not calibrated",
+   "value": 20.0
+  },
+  {
+   "parameter": "tree.harvest_month",
+   "status": "analyst assumption; not calibrated",
+   "value": 9
+  },
+  {
+   "parameter": "tree.product_price_usd_t",
+   "status": "analyst assumption; not calibrated",
+   "value": 1500.0
+  },
+  {
+   "parameter": "tree.product_c_frac",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.45
+  },
+  {
+   "parameter": "tree.product_n_kg_t",
+   "status": "analyst assumption; not calibrated",
+   "value": 25.0
+  },
+  {
+   "parameter": "tree.maint_usd_ha_yr",
+   "status": "analyst assumption; not calibrated",
+   "value": 300.0
+  },
+  {
+   "parameter": "tree.establish_usd_ha",
+   "status": "analyst assumption; not calibrated",
+   "value": 6000.0
+  },
+  {
+   "parameter": "tree.establish_tco2e_ha",
+   "status": "analyst assumption; not calibrated",
+   "value": 1.0
+  },
+  {
+   "parameter": "tree.height_model",
+   "status": "analyst assumption; not calibrated",
+   "value": "age"
+  },
+  {
+   "parameter": "tree.h_tau_yr",
+   "status": "analyst assumption; not calibrated",
+   "value": 10.0
+  },
+  {
+   "parameter": "tree.leaf_litter_tC_ha_yr",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.8
+  },
+  {
+   "parameter": "tree.fine_root_litter_tC_ha_yr",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.6
+  },
+  {
+   "parameter": "tree.litter_n_kg_per_tC",
+   "status": "analyst assumption; not calibrated",
+   "value": 20.0
+  },
+  {
+   "parameter": "tree.root_litter_to_soc_frac",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.3
+  },
+  {
+   "parameter": "cover.enabled",
+   "status": "analyst assumption; not calibrated",
+   "value": true
+  },
+  {
+   "parameter": "cover.npp_tC_ha_yr",
+   "status": "analyst assumption; not calibrated",
+   "value": 2.0
+  },
+  {
+   "parameter": "cover.n_kg_per_tC",
+   "status": "analyst assumption; not calibrated",
+   "value": 30.0
+  },
+  {
+   "parameter": "cover.ndfa_max",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.8
+  },
+  {
+   "parameter": "cover.kc",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.8
+  },
+  {
+   "parameter": "cover.mow_months",
+   "status": "analyst assumption; not calibrated",
+   "value": [
+    6,
+    8
+   ]
+  },
+  {
+   "parameter": "cover.cut_frac",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.7
+  },
+  {
+   "parameter": "cover.senesce_month",
+   "status": "analyst assumption; not calibrated",
+   "value": 11
+  },
+  {
+   "parameter": "cover.seed_usd_ha",
+   "status": "analyst assumption; not calibrated",
+   "value": 150.0
+  },
+  {
+   "parameter": "cover.mow_usd_ha_pass",
+   "status": "analyst assumption; not calibrated",
+   "value": 40.0
+  },
+  {
+   "parameter": "cover.mow_tco2e_ha_pass",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.01
+  },
+  {
+   "parameter": "cover.circle_years",
+   "status": "analyst assumption; not calibrated",
+   "value": 3
+  },
+  {
+   "parameter": "cover.pollinator_understory",
+   "status": "analyst assumption; not calibrated",
+   "value": false
+  },
+  {
+   "parameter": "fixer.share",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.3
+  },
+  {
+   "parameter": "fixer.n_kg_per_tC",
+   "status": "analyst assumption; not calibrated",
+   "value": 20.0
+  },
+  {
+   "parameter": "fixer.fix_max_kgN_ha_yr",
+   "status": "analyst assumption; not calibrated",
+   "value": 80.0
+  },
+  {
+   "parameter": "fixer.m_half_kgN_ha",
+   "status": "analyst assumption; not calibrated",
+   "value": 30.0
+  },
+  {
+   "parameter": "fixer.c_cost_kgC_per_kgN",
+   "status": "analyst assumption; not calibrated",
+   "value": 8.0
+  },
+  {
+   "parameter": "coppice.interval_yr",
+   "status": "analyst assumption; not calibrated",
+   "value": 4
+  },
+  {
+   "parameter": "coppice.start_yr",
+   "status": "analyst assumption; not calibrated",
+   "value": 4
+  },
+  {
+   "parameter": "coppice.month",
+   "status": "analyst assumption; not calibrated",
+   "value": 3
+  },
+  {
+   "parameter": "coppice.cut_frac",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.6
+  },
+  {
+   "parameter": "coppice.biochar_frac",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.5
+  },
+  {
+   "parameter": "residue.decay_yr",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.5
+  },
+  {
+   "parameter": "residue.stabilized_frac",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.15
+  },
+  {
+   "parameter": "residue.cover_k_per_tC_ha",
+   "status": "analyst assumption; not calibrated",
+   "value": 1.0
+  },
+  {
+   "parameter": "lateral.litter_to_alley_frac",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.3
+  },
+  {
+   "parameter": "lateral.mulch_to_alley_frac",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.7
+  },
+  {
+   "parameter": "lateral.mow_to_alley_frac",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.5
+  },
+  {
+   "parameter": "biochar.carbon_yield",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.5
+  },
+  {
+   "parameter": "biochar.f_perm_100yr",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.7
+  },
+  {
+   "parameter": "biochar.n_retained_frac",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.5
+  },
+  {
+   "parameter": "biochar.process_tco2e_per_tC_feed",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.05
+  },
+  {
+   "parameter": "biochar.process_usd_per_tC_feed",
+   "status": "analyst assumption; not calibrated",
+   "value": 100.0
+  },
+  {
+   "parameter": "biochar.imported_tC_ha",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.0
+  },
+  {
+   "parameter": "biochar.count_imported",
+   "status": "analyst assumption; not calibrated",
+   "value": false
+  },
+  {
+   "parameter": "emissions.fert_mfg_kgco2e_kgN",
+   "status": "analyst assumption; not calibrated",
+   "value": 4.0
+  },
+  {
+   "parameter": "emissions.ef1",
+   "status": "IPCC 2019 Refinement Tier 1 default (verify)",
+   "value": 0.005
+  },
+  {
+   "parameter": "emissions.ef1_organic",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.005
+  },
+  {
+   "parameter": "emissions.ef4",
+   "status": "IPCC 2019 Refinement Tier 1 default (verify)",
+   "value": 0.005
+  },
+  {
+   "parameter": "emissions.ef5",
+   "status": "IPCC 2019 Refinement Tier 1 default (verify)",
+   "value": 0.011
+  },
+  {
+   "parameter": "emissions.frac_gasf",
+   "status": "IPCC 2019 Refinement Tier 1 default (verify)",
+   "value": 0.11
+  },
+  {
+   "parameter": "emissions.gwp_n2o",
+   "status": "IPCC AR6 GWP100",
+   "value": 273.0
+  },
+  {
+   "parameter": "economics.discount",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.04
+  },
+  {
+   "parameter": "economics.fert_usd_kgN",
+   "status": "analyst assumption; not calibrated",
+   "value": 1.2
+  },
+  {
+   "parameter": "leakage.crop_tco2e_per_t",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.4
+  },
+  {
+   "parameter": "leakage.grain_eq_tco2e_per_t",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.8
+  },
+  {
+   "parameter": "reversal.biomass_yr",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.01
+  },
+  {
+   "parameter": "reversal.soil_yr",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.005
+  },
+  {
+   "parameter": "reversal.biochar_yr",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.0
+  },
+  {
+   "parameter": "snow.enabled",
+   "status": "analyst assumption; not calibrated",
+   "value": true
+  },
+  {
+   "parameter": "snow.rain_snow_t_c",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.0
+  },
+  {
+   "parameter": "snow.transition_c",
+   "status": "analyst assumption; not calibrated",
+   "value": 4.0
+  },
+  {
+   "parameter": "snow.ddf_mm_per_c_day",
+   "status": "analyst assumption; not calibrated",
+   "value": 3.0
+  },
+  {
+   "parameter": "snow.loss_frac_month",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.2
+  },
+  {
+   "parameter": "snow.trap_gamma",
+   "status": "illustrative snow-trapping effect; zero by default like other shelter effects (CA3)",
+   "value": 0.0
+  },
+  {
+   "parameter": "snow.melt_runoff_frac",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.5
+  },
+  {
+   "parameter": "snow.loss_basis",
+   "status": "analyst assumption; not calibrated",
+   "value": "snowfall"
+  },
+  {
+   "parameter": "matrix.type",
+   "status": "analyst assumption; not calibrated",
+   "value": "hay"
+  },
+  {
+   "parameter": "matrix.fertilizer",
+   "status": "analyst assumption; not calibrated",
+   "value": "none"
+  },
+  {
+   "parameter": "matrix.legume_ndfa",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.3
+  },
+  {
+   "parameter": "matrix.export_return_c_frac",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.0
+  },
+  {
+   "parameter": "matrix.export_return_n_frac",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.0
+  },
+  {
+   "parameter": "strip.npp_tC_ha_yr",
+   "status": "analyst assumption; not calibrated",
+   "value": 3.0
+  },
+  {
+   "parameter": "strip.n_kg_per_tC",
+   "status": "analyst assumption; not calibrated",
+   "value": 15.0
+  },
+  {
+   "parameter": "strip.kc",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.85
+  },
+  {
+   "parameter": "strip.ndfa",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.2
+  },
+  {
+   "parameter": "strip.infil_cap_mm",
+   "status": "analyst assumption; not calibrated",
+   "value": 70.0
+  },
+  {
+   "parameter": "strip.maint_usd_ha_yr",
+   "status": "analyst assumption; not calibrated",
+   "value": 30.0
+  },
+  {
+   "parameter": "strip.establish_usd_ha",
+   "status": "analyst assumption; not calibrated",
+   "value": 1000.0
+  },
+  {
+   "parameter": "strip.pollinator",
+   "status": "analyst assumption; not calibrated",
+   "value": false
+  },
+  {
+   "parameter": "coppice_crops.species",
+   "status": "REVIEW REQUIRED: illustrative coppice rotations and prices from the species table",
+   "value": []
+  },
+  {
+   "parameter": "pollination.yield_gain_max",
+   "status": "illustrative pollination effect; zero by default like other assumed effects (CA3)",
+   "value": 0.0
+  },
+  {
+   "parameter": "pollination.range_m",
+   "status": "analyst assumption; not calibrated",
+   "value": 150.0
+  },
+  {
+   "parameter": "establishment.years",
+   "status": "analyst assumption; not calibrated",
+   "value": 3
+  },
+  {
+   "parameter": "establishment.mortality_max_yr",
+   "status": "analyst assumption; the monitored tree-stock lever (establishment census)",
+   "value": 0.5
+  },
+  {
+   "parameter": "establishment.replant",
+   "status": "analyst assumption; not calibrated",
+   "value": true
+  },
+  {
+   "parameter": "establishment.replant_usd_ha",
+   "status": "analyst assumption; not calibrated",
+   "value": 3000.0
+  },
+  {
+   "parameter": "establishment.trees_per_ha_row",
+   "status": "analyst assumption; not calibrated",
+   "value": 800.0
+  },
+  {
+   "parameter": "portfolio.species",
+   "status": "REVIEW REQUIRED: illustrative yields, prices and bearing ages from the species table",
+   "value": [
+    {
+     "bearing_start_yr": 5,
+     "c_frac": 0.135,
+     "drought_exp": 0.5,
+     "full_bearing_yr": 10,
+     "grain_eq": 0.4,
+     "harvest_usd_t": 1000,
+     "id": "persimmon_am",
+     "n_kg_t": 1.5,
+     "pollinator_dep": 0.65,
+     "price_usd_t": 3000,
+     "share": 0.2333333333333333,
+     "use": "food",
+     "yield_t_ha_yr": 3.0
+    },
+    {
+     "bearing_start_yr": 7,
+     "c_frac": 0.427,
+     "drought_exp": 0.5,
+     "full_bearing_yr": 22,
+     "grain_eq": 1.2,
+     "harvest_usd_t": 1000,
+     "id": "pecan_northern",
+     "n_kg_t": 12.0,
+     "pollinator_dep": 0.0,
+     "price_usd_t": 3400,
+     "share": 0.2333333333333333,
+     "use": "food",
+     "yield_t_ha_yr": 2.3
+    },
+    {
+     "bearing_start_yr": 3,
+     "c_frac": 0.09,
+     "drought_exp": 0.4,
+     "full_bearing_yr": 7,
+     "grain_eq": 0.2,
+     "harvest_usd_t": 1000,
+     "id": "chokecherry",
+     "n_kg_t": 2.0,
+     "pollinator_dep": 0.65,
+     "price_usd_t": 2500,
+     "share": 0.2333333333333333,
+     "use": "food",
+     "yield_t_ha_yr": 8.0
+    }
+   ]
+  },
+  {
+   "parameter": "effects.shelter_max_reduction",
+   "status": "illustrative functional form; not calibrated",
+   "value": 0.5
+  },
+  {
+   "parameter": "effects.porosity",
+   "status": "design variable",
+   "value": 0.45
+  },
+  {
+   "parameter": "effects.et_beta",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.0
+  },
+  {
+   "parameter": "effects.yield_gamma",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.0
+  },
+  {
+   "parameter": "effects.competition_c0",
+   "status": "analyst assumption; not calibrated",
+   "value": 0.0
+  },
+  {
+   "parameter": "effects.competition_len_H",
+   "status": "analyst assumption; not calibrated",
+   "value": 1.0
+  }
+ ],
+ "portfolios.json": {
+  "coppice_and_fruit": [
+   {
+    "c_frac": 0.48,
+    "cut_frac": 0.9,
+    "grain_eq": 0.35,
+    "harvest_usd_t": 30,
+    "id": "willow_sandbar",
+    "interval_yr": 2,
+    "kind": "coppice",
+    "n_kg_t": 5.0,
+    "price_usd_t": 120,
+    "share": 0.35,
+    "start_yr": 2,
+    "to_biochar_frac": 0.0,
+    "use": "fodder"
+   },
+   {
+    "bearing_start_yr": 3,
+    "c_frac": 0.09,
+    "drought_exp": 0.4,
+    "full_bearing_yr": 7,
+    "grain_eq": 0.2,
+    "harvest_usd_t": 1000,
+    "id": "chokecherry",
+    "n_kg_t": 2.0,
+    "pollinator_dep": 0.65,
+    "price_usd_t": 2500,
+    "share": 0.35,
+    "use": "food",
+    "yield_t_ha_yr": 8.0
+   }
+  ],
+  "coppice_biochar": [
+   {
+    "c_frac": 0.48,
+    "cut_frac": 0.9,
+    "grain_eq": 0.35,
+    "harvest_usd_t": 30,
+    "id": "willow_sandbar",
+    "interval_yr": 2,
+    "kind": "coppice",
+    "n_kg_t": 5.0,
+    "price_usd_t": 120,
+    "share": 0.35,
+    "start_yr": 2,
+    "to_biochar_frac": 0.5,
+    "use": "fodder"
+   },
+   {
+    "bearing_start_yr": 3,
+    "c_frac": 0.09,
+    "drought_exp": 0.4,
+    "full_bearing_yr": 7,
+    "grain_eq": 0.2,
+    "harvest_usd_t": 1000,
+    "id": "chokecherry",
+    "n_kg_t": 2.0,
+    "pollinator_dep": 0.65,
+    "price_usd_t": 2500,
+    "share": 0.35,
+    "use": "food",
+    "yield_t_ha_yr": 8.0
+   }
+  ],
+  "feed_silvopasture": [
+   {
+    "bearing_start_yr": 3,
+    "c_frac": 0.081,
+    "drought_exp": 0.5,
+    "full_bearing_yr": 8,
+    "grain_eq": 0.2,
+    "harvest_usd_t": 30,
+    "id": "mulberry_red",
+    "n_kg_t": 2.0,
+    "pollinator_dep": 0.0,
+    "price_usd_t": 200,
+    "share": 0.2333333333333333,
+    "use": "feed",
+    "yield_t_ha_yr": 3.0
+   },
+   {
+    "bearing_start_yr": 6,
+    "c_frac": 0.383,
+    "drought_exp": 0.4,
+    "full_bearing_yr": 12,
+    "grain_eq": 0.7,
+    "harvest_usd_t": 40,
+    "id": "honeylocust_thornless",
+    "n_kg_t": 15.0,
+    "pollinator_dep": 0.3,
+    "price_usd_t": 120,
+    "share": 0.2333333333333333,
+    "use": "feed",
+    "yield_t_ha_yr": 3.0
+   },
+   {
+    "bearing_start_yr": 12,
+    "c_frac": 0.248,
+    "drought_exp": 0.3,
+    "full_bearing_yr": 25,
+    "grain_eq": 0.6,
+    "harvest_usd_t": 50,
+    "id": "oak_bur",
+    "n_kg_t": 7.0,
+    "pollinator_dep": 0.0,
+    "price_usd_t": 150,
+    "share": 0.2333333333333333,
+    "use": "feed",
+    "yield_t_ha_yr": 1.0
+   }
+  ],
+  "food_value": [
+   {
+    "bearing_start_yr": 3,
+    "c_frac": 0.09,
+    "drought_exp": 0.4,
+    "full_bearing_yr": 7,
+    "grain_eq": 0.2,
+    "harvest_usd_t": 1000,
+    "id": "chokecherry",
+    "n_kg_t": 2.0,
+    "pollinator_dep": 0.65,
+    "price_usd_t": 2500,
+    "share": 0.2333333333333333,
+    "use": "food",
+    "yield_t_ha_yr": 8.0
+   },
+   {
+    "bearing_start_yr": 4,
+    "c_frac": 0.09,
+    "drought_exp": 0.4,
+    "full_bearing_yr": 8,
+    "grain_eq": 0.25,
+    "harvest_usd_t": 900,
+    "id": "saskatoon",
+    "n_kg_t": 2.0,
+    "pollinator_dep": 0.65,
+    "price_usd_t": 4000,
+    "share": 0.2333333333333333,
+    "use": "food",
+    "yield_t_ha_yr": 2.35
+   },
+   {
+    "bearing_start_yr": 5,
+    "c_frac": 0.135,
+    "drought_exp": 0.5,
+    "full_bearing_yr": 10,
+    "grain_eq": 0.4,
+    "harvest_usd_t": 1000,
+    "id": "persimmon_am",
+    "n_kg_t": 1.5,
+    "pollinator_dep": 0.65,
+    "price_usd_t": 3000,
+    "share": 0.2333333333333333,
+    "use": "food",
+    "yield_t_ha_yr": 3.0
+   }
+  ],
+  "mixed_food_feed": [
+   {
+    "bearing_start_yr": 3,
+    "c_frac": 0.09,
+    "drought_exp": 0.4,
+    "full_bearing_yr": 7,
+    "grain_eq": 0.2,
+    "harvest_usd_t": 1000,
+    "id": "chokecherry",
+    "n_kg_t": 2.0,
+    "pollinator_dep": 0.65,
+    "price_usd_t": 2500,
+    "share": 0.2333333333333333,
+    "use": "food",
+    "yield_t_ha_yr": 8.0
+   },
+   {
+    "bearing_start_yr": 4,
+    "c_frac": 0.09,
+    "drought_exp": 0.4,
+    "full_bearing_yr": 8,
+    "grain_eq": 0.25,
+    "harvest_usd_t": 900,
+    "id": "saskatoon",
+    "n_kg_t": 2.0,
+    "pollinator_dep": 0.65,
+    "price_usd_t": 4000,
+    "share": 0.2333333333333333,
+    "use": "food",
+    "yield_t_ha_yr": 2.35
+   },
+   {
+    "bearing_start_yr": 3,
+    "c_frac": 0.081,
+    "drought_exp": 0.5,
+    "full_bearing_yr": 8,
+    "grain_eq": 0.2,
+    "harvest_usd_t": 30,
+    "id": "mulberry_red",
+    "n_kg_t": 2.0,
+    "pollinator_dep": 0.0,
+    "price_usd_t": 200,
+    "share": 0.2333333333333333,
+    "use": "feed",
+    "yield_t_ha_yr": 3.0
+   }
+  ],
+  "nut_feed_permanent": [
+   {
+    "bearing_start_yr": 5,
+    "c_frac": 0.135,
+    "drought_exp": 0.5,
+    "full_bearing_yr": 10,
+    "grain_eq": 0.4,
+    "harvest_usd_t": 1000,
+    "id": "persimmon_am",
+    "n_kg_t": 1.5,
+    "pollinator_dep": 0.65,
+    "price_usd_t": 3000,
+    "share": 0.2333333333333333,
+    "use": "food",
+    "yield_t_ha_yr": 3.0
+   },
+   {
+    "bearing_start_yr": 7,
+    "c_frac": 0.427,
+    "drought_exp": 0.5,
+    "full_bearing_yr": 22,
+    "grain_eq": 1.2,
+    "harvest_usd_t": 1000,
+    "id": "pecan_northern",
+    "n_kg_t": 12.0,
+    "pollinator_dep": 0.0,
+    "price_usd_t": 3400,
+    "share": 0.2333333333333333,
+    "use": "food",
+    "yield_t_ha_yr": 2.3
+   },
+   {
+    "bearing_start_yr": 3,
+    "c_frac": 0.09,
+    "drought_exp": 0.4,
+    "full_bearing_yr": 7,
+    "grain_eq": 0.2,
+    "harvest_usd_t": 1000,
+    "id": "chokecherry",
+    "n_kg_t": 2.0,
+    "pollinator_dep": 0.65,
+    "price_usd_t": 2500,
+    "share": 0.2333333333333333,
+    "use": "food",
+    "yield_t_ha_yr": 8.0
+   }
+  ]
+ },
+ "predictions.csv": [
+  [
+   "indicator",
+   "year",
+   "low",
+   "central",
+   "high"
+  ],
+  [
+   "alley_crop_yield_t_ha",
+   "1",
+   "1.093",
+   "1.3593",
+   "1.6132"
+  ],
+  [
+   "alley_crop_yield_t_ha",
+   "2",
+   "1.3315",
+   "1.3392",
+   "1.3739"
+  ],
+  [
+   "alley_crop_yield_t_ha",
+   "3",
+   "1.0675",
+   "1.1475",
+   "1.2462"
+  ],
+  [
+   "tree_crop_yield_t_per_row_ha",
+   "1",
+   "0.0",
+   "0.0",
+   "0.0"
+  ],
+  [
+   "tree_crop_yield_t_per_row_ha",
+   "2",
+   "0.0",
+   "0.0",
+   "0.0"
+  ],
+  [
+   "tree_crop_yield_t_per_row_ha",
+   "3",
+   "0.0304",
+   "0.0304",
+   "0.0304"
+  ],
+  [
+   "tree_height_m",
+   "1",
+   "1.9033",
+   "1.9033",
+   "1.9033"
+  ],
+  [
+   "tree_height_m",
+   "2",
+   "3.6254",
+   "3.6254",
+   "3.6254"
+  ],
+  [
+   "tree_height_m",
+   "3",
+   "5.1836",
+   "5.1836",
+   "5.1836"
+  ],
+  [
+   "soc_tC_ha",
+   "1",
+   "49.8636",
+   "49.8642",
+   "49.8646"
+  ],
+  [
+   "soc_tC_ha",
+   "2",
+   "49.7561",
+   "49.7576",
+   "49.758"
+  ],
+  [
+   "soc_tC_ha",
+   "3",
+   "49.6602",
+   "49.666",
+   "49.6672"
+  ],
+  [
+   "field_outflow_mm_yr",
+   "1",
+   "1.5906",
+   "6.2696",
+   "10.6041"
+  ],
+  [
+   "field_outflow_mm_yr",
+   "2",
+   "2.587",
+   "15.1243",
+   "23.7105"
+  ],
+  [
+   "field_outflow_mm_yr",
+   "3",
+   "0.0",
+   "9.1513",
+   "15.6962"
+  ],
+  [
+   "establishment_survival",
+   "1",
+   "1.0",
+   "1.0",
+   "1.0"
+  ],
+  [
+   "establishment_survival",
+   "2",
+   "1.0",
+   "1.0",
+   "1.0"
+  ],
+  [
+   "establishment_survival",
+   "3",
+   "1.0",
+   "1.0",
+   "1.0"
+  ]
+ ],
+ "report.html": "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>test</title><style>body{font:15px/1.5 system-ui,sans-serif;max-width:980px;margin:24px auto;padding:0 16px;background:#fbfaf6;color:#1d2a22}table{border-collapse:collapse;font-size:13px;margin:8px 0}td,th{border:1px solid #c8ccc4;padding:3px 6px;text-align:left}.map{max-width:560px}@media (prefers-color-scheme: dark){body{background:#141a16;color:#e3e8e1}td,th{border-color:#3b463e}}</style></head><body><h1>test: landscape design report (simulated)</h1>\n<p>Research software output. Terrain, soils, land cover and climate normals are public data; process rates, prices, species performance and shelter effects are labeled assumptions. A &quot;confirmed (model)&quot; verdict is a statement about the simulations, not a field guarantee.</p>\n<h2>Landscape class</h2>\n<ul>\n<li>Family: **silvopasture_contour** (slope hill, smoothed grade 6.9%)</li>\n<li>Climate: P 425 mm, PET 871 mm, P/PET 0.49 (semiarid); 4 months below 0 \u00b0C; hardiness zone proxy 5</li>\n<li>Wind: summer from S, winter from S</li>\n<li>Semi-arid: water is the binding limit; rows must sit where run-on or snow concentrates water, and establishment needs supplemental water or drought-hardy stock.</li>\n</ul>\n<h2>Tree crops (after Smith, *Tree Crops*)</h2>\n<p>Eligible: hazel_hyb (marginal aridity: run-on/snow-trap rows only), walnut_black (marginal aridity: run-on/snow-trap rows only; invasive status unknown for northern_rockies_valleys: verify), pecan_northern (marginal aridity: run-on/snow-trap rows only; invasive status unknown for northern_rockies_valleys: verify; at hardiness limit), oak_bur (suitable), honeylocust_thornless (invasive status unknown for northern_rockies_valleys: verify), mulberry_red (invasive status unknown for northern_rockies_valleys: verify; at hardiness limit), persimmon_am (marginal aridity: run-on/snow-trap rows only; invasive status unknown for northern_rockies_valleys: verify; at hardiness limit), apple_hardy (marginal aridity: run-on/snow-trap rows only), saskatoon (suitable), chokecherry (suitable)</p>\n<p>Rejected: chestnut_hyb: aridity 0.49 below species floor 0.6; mulberry_white: listed invasive elsewhere and unassessed in northern_rockies_valleys: precautionary exclusion; elderberry: aridity 0.49 below species floor 0.6</p>\n<p>Nitrogen fixers in the row: buffaloberry</p>\n<h2>Search</h2>\n<p>25 candidates (staged: geometry, then tree-crop mix, then strips), 25 admissible, screened 2 years (central climate, assumed effects). Finalists re-run 3 years under dry/central/wet climate x zero/assumed effects and ranked by their worst case.</p>\n<table>\n<tr><th>Candidate</th><th>Layout</th><th>Alley m</th><th>Native habitat</th><th>Row mix</th><th>Screen score</th><th>Worst-case score</th></tr>\n<tr><td>X06</td><td>true_contour</td><td>45</td><td>none</td><td>nut_feed_permanent</td><td>-273</td><td>-284</td></tr>\n<tr><td>X07</td><td>true_contour</td><td>45</td><td>none</td><td>feed_silvopasture</td><td>-274</td><td>\u2014</td></tr>\n<tr><td>X11</td><td>parallel_contour</td><td>45</td><td>none</td><td>nut_feed_permanent</td><td>-274</td><td>\u2014</td></tr>\n<tr><td>X12</td><td>parallel_contour</td><td>45</td><td>none</td><td>feed_silvopasture</td><td>-274</td><td>\u2014</td></tr>\n<tr><td>X05</td><td>true_contour</td><td>45</td><td>none</td><td>food_value</td><td>-276</td><td>\u2014</td></tr>\n<tr><td>X08</td><td>true_contour</td><td>45</td><td>none</td><td>mixed_food_feed</td><td>-276</td><td>\u2014</td></tr>\n<tr><td>X02</td><td>parallel_contour</td><td>45</td><td>none</td><td>food_value</td><td>-277</td><td>\u2014</td></tr>\n<tr><td>X13</td><td>parallel_contour</td><td>45</td><td>none</td><td>mixed_food_feed</td><td>-277</td><td>\u2014</td></tr>\n<tr><td>X09</td><td>true_contour</td><td>45</td><td>none</td><td>coppice_and_fruit</td><td>-278</td><td>\u2014</td></tr>\n<tr><td>X10</td><td>true_contour</td><td>45</td><td>none</td><td>coppice_biochar</td><td>-278</td><td>\u2014</td></tr>\n</table>\n<p>Score = NPV vs conventional (2026 USD) + carbon at $50/t on the reversal-adjusted, leakage-net removal (field total).</p>\n<h2>Chosen design: X06</h2>\n<ul>\n<li>Layout true_contour, alley 45 m (9 machinery passes), tree rows 0.04 ha of 0.42 ha; native habitat: none</li>\n<li>Pollinator habitat 0.00 ha; 0% of the field within 150 m of it</li>\n<li>Row mix: persimmon_am 23%, pecan_northern 23%, chokecherry 23%, fixers buffaloberry</li>\n</ul>\n<div class=\"map\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 84 94\" width=\"100%\" role=\"img\" aria-label=\"Chosen design (green rows, gold prairie strips)\"><title>Chosen design (green rows, gold prairie strips)</title><rect x=\"0\" y=\"0\" width=\"6\" height=\"6\" fill=\"rgb(172,159,123)\"/><rect x=\"6\" y=\"0\" width=\"6\" height=\"6\" fill=\"rgb(174,161,125)\"/><rect x=\"12\" y=\"0\" width=\"6\" height=\"6\" fill=\"rgb(177,164,127)\"/><rect x=\"18\" y=\"0\" width=\"6\" height=\"6\" fill=\"rgb(182,169,131)\"/><rect x=\"24\" y=\"0\" width=\"6\" height=\"6\" fill=\"rgb(187,173,134)\"/><rect x=\"30\" y=\"0\" width=\"6\" height=\"6\" fill=\"rgb(190,176,136)\"/><rect x=\"36\" y=\"0\" width=\"6\" height=\"6\" fill=\"rgb(192,178,138)\"/><rect x=\"42\" y=\"0\" width=\"6\" height=\"6\" fill=\"rgb(192,178,138)\"/><rect x=\"48\" y=\"0\" width=\"6\" height=\"6\" fill=\"rgb(190,176,136)\"/><rect x=\"54\" y=\"0\" width=\"6\" height=\"6\" fill=\"rgb(187,173,134)\"/><rect x=\"60\" y=\"0\" width=\"6\" height=\"6\" fill=\"rgb(182,169,131)\"/><rect x=\"66\" y=\"0\" width=\"6\" height=\"6\" fill=\"rgb(177,164,127)\"/><rect x=\"72\" y=\"0\" width=\"6\" height=\"6\" fill=\"rgb(174,161,125)\"/><rect x=\"78\" y=\"0\" width=\"6\" height=\"6\" fill=\"rgb(172,159,123)\"/><rect x=\"0\" y=\"6\" width=\"6\" height=\"6\" fill=\"rgb(177,164,127)\"/><rect x=\"6\" y=\"6\" width=\"6\" height=\"6\" fill=\"rgb(179,166,128)\"/><rect x=\"12\" y=\"6\" width=\"6\" height=\"6\" fill=\"rgb(182,169,131)\"/><rect x=\"18\" y=\"6\" width=\"6\" height=\"6\" fill=\"rgb(186,172,133)\"/><rect x=\"24\" y=\"6\" width=\"6\" height=\"6\" fill=\"rgb(191,177,137)\"/><rect x=\"30\" y=\"6\" width=\"6\" height=\"6\" fill=\"rgb(194,180,139)\"/><rect x=\"36\" y=\"6\" width=\"6\" height=\"6\" fill=\"rgb(196,182,141)\"/><rect x=\"42\" y=\"6\" width=\"6\" height=\"6\" fill=\"rgb(196,182,141)\"/><rect x=\"48\" y=\"6\" width=\"6\" height=\"6\" fill=\"rgb(194,180,139)\"/><rect x=\"54\" y=\"6\" width=\"6\" height=\"6\" fill=\"rgb(191,177,137)\"/><rect x=\"60\" y=\"6\" width=\"6\" height=\"6\" fill=\"rgb(186,172,133)\"/><rect x=\"66\" y=\"6\" width=\"6\" height=\"6\" fill=\"rgb(182,169,131)\"/><rect x=\"72\" y=\"6\" width=\"6\" height=\"6\" fill=\"rgb(179,166,128)\"/><rect x=\"78\" y=\"6\" width=\"6\" height=\"6\" fill=\"rgb(177,164,127)\"/><rect x=\"0\" y=\"12\" width=\"6\" height=\"6\" fill=\"rgb(182,169,131)\"/><rect x=\"6\" y=\"12\" width=\"6\" height=\"6\" fill=\"rgb(184,171,132)\"/><rect x=\"12\" y=\"12\" width=\"6\" height=\"6\" fill=\"rgb(187,173,134)\"/><rect x=\"18\" y=\"12\" width=\"6\" height=\"6\" fill=\"rgb(191,177,137)\"/><rect x=\"24\" y=\"12\" width=\"6\" height=\"6\" fill=\"rgb(195,181,140)\"/><rect x=\"30\" y=\"12\" width=\"6\" height=\"6\" fill=\"rgb(198,184,142)\"/><rect x=\"36\" y=\"12\" width=\"6\" height=\"6\" fill=\"rgb(199,185,143)\"/><rect x=\"42\" y=\"12\" width=\"6\" height=\"6\" fill=\"rgb(199,185,143)\"/><rect x=\"48\" y=\"12\" width=\"6\" height=\"6\" fill=\"rgb(198,184,142)\"/><rect x=\"54\" y=\"12\" width=\"6\" height=\"6\" fill=\"rgb(195,181,140)\"/><rect x=\"60\" y=\"12\" width=\"6\" height=\"6\" fill=\"rgb(191,177,137)\"/><rect x=\"66\" y=\"12\" width=\"6\" height=\"6\" fill=\"rgb(187,173,134)\"/><rect x=\"72\" y=\"12\" width=\"6\" height=\"6\" fill=\"rgb(184,171,132)\"/><rect x=\"78\" y=\"12\" width=\"6\" height=\"6\" fill=\"rgb(182,169,131)\"/><rect x=\"0\" y=\"18\" width=\"6\" height=\"6\" fill=\"rgb(188,174,135)\"/><rect x=\"6\" y=\"18\" width=\"6\" height=\"6\" fill=\"rgb(189,175,136)\"/><rect x=\"12\" y=\"18\" width=\"6\" height=\"6\" fill=\"rgb(192,178,138)\"/><rect x=\"18\" y=\"18\" width=\"6\" height=\"6\" fill=\"rgb(195,181,140)\"/><rect x=\"24\" y=\"18\" width=\"6\" height=\"6\" fill=\"rgb(199,185,143)\"/><rect x=\"30\" y=\"18\" width=\"6\" height=\"6\" fill=\"rgb(202,187,145)\"/><rect x=\"36\" y=\"18\" width=\"6\" height=\"6\" fill=\"rgb(203,188,146)\"/><rect x=\"42\" y=\"18\" width=\"6\" height=\"6\" fill=\"rgb(203,188,146)\"/><rect x=\"48\" y=\"18\" width=\"6\" height=\"6\" fill=\"rgb(202,187,145)\"/><rect x=\"54\" y=\"18\" width=\"6\" height=\"6\" fill=\"rgb(199,185,143)\"/><rect x=\"60\" y=\"18\" width=\"6\" height=\"6\" fill=\"rgb(195,181,140)\"/><rect x=\"66\" y=\"18\" width=\"6\" height=\"6\" fill=\"rgb(192,178,138)\"/><rect x=\"72\" y=\"18\" width=\"6\" height=\"6\" fill=\"rgb(189,175,136)\"/><rect x=\"78\" y=\"18\" width=\"6\" height=\"6\" fill=\"rgb(188,174,135)\"/><rect x=\"0\" y=\"24\" width=\"6\" height=\"6\" fill=\"rgb(193,179,138)\"/><rect x=\"6\" y=\"24\" width=\"6\" height=\"6\" fill=\"rgb(194,180,139)\"/><rect x=\"12\" y=\"24\" width=\"6\" height=\"6\" fill=\"rgb(197,183,141)\"/><rect x=\"18\" y=\"24\" width=\"6\" height=\"6\" fill=\"rgb(200,186,144)\"/><rect x=\"24\" y=\"24\" width=\"6\" height=\"6\" fill=\"rgb(203,188,146)\"/><rect x=\"30\" y=\"24\" width=\"6\" height=\"6\" fill=\"#1f5e3b\"/><rect x=\"36\" y=\"24\" width=\"6\" height=\"6\" fill=\"#1f5e3b\"/><rect x=\"42\" y=\"24\" width=\"6\" height=\"6\" fill=\"#1f5e3b\"/><rect x=\"48\" y=\"24\" width=\"6\" height=\"6\" fill=\"#1f5e3b\"/><rect x=\"54\" y=\"24\" width=\"6\" height=\"6\" fill=\"rgb(203,188,146)\"/><rect x=\"60\" y=\"24\" width=\"6\" height=\"6\" fill=\"rgb(200,186,144)\"/><rect x=\"66\" y=\"24\" width=\"6\" height=\"6\" fill=\"rgb(197,183,141)\"/><rect x=\"72\" y=\"24\" width=\"6\" height=\"6\" fill=\"rgb(194,180,139)\"/><rect x=\"78\" y=\"24\" width=\"6\" height=\"6\" fill=\"rgb(193,179,138)\"/><rect x=\"0\" y=\"30\" width=\"6\" height=\"6\" fill=\"rgb(198,184,142)\"/><rect x=\"6\" y=\"30\" width=\"6\" height=\"6\" fill=\"rgb(200,186,144)\"/><rect x=\"12\" y=\"30\" width=\"6\" height=\"6\" fill=\"rgb(202,187,145)\"/><rect x=\"18\" y=\"30\" width=\"6\" height=\"6\" fill=\"#1f5e3b\"/><rect x=\"24\" y=\"30\" width=\"6\" height=\"6\" fill=\"#1f5e3b\"/><rect x=\"30\" y=\"30\" width=\"6\" height=\"6\" fill=\"#1f5e3b\"/><rect x=\"36\" y=\"30\" width=\"6\" height=\"6\" fill=\"rgb(210,195,151)\"/><rect x=\"42\" y=\"30\" width=\"6\" height=\"6\" fill=\"rgb(210,195,151)\"/><rect x=\"48\" y=\"30\" width=\"6\" height=\"6\" fill=\"#1f5e3b\"/><rect x=\"54\" y=\"30\" width=\"6\" height=\"6\" fill=\"#1f5e3b\"/><rect x=\"60\" y=\"30\" width=\"6\" height=\"6\" fill=\"rgb(204,189,146)\"/><rect x=\"66\" y=\"30\" width=\"6\" height=\"6\" fill=\"rgb(202,187,145)\"/><rect x=\"72\" y=\"30\" width=\"6\" height=\"6\" fill=\"rgb(200,186,144)\"/><rect x=\"78\" y=\"30\" width=\"6\" height=\"6\" fill=\"rgb(198,184,142)\"/><rect x=\"0\" y=\"36\" width=\"6\" height=\"6\" fill=\"rgb(204,189,146)\"/><rect x=\"6\" y=\"36\" width=\"6\" height=\"6\" fill=\"#1f5e3b\"/><rect x=\"12\" y=\"36\" width=\"6\" height=\"6\" fill=\"#1f5e3b\"/><rect x=\"18\" y=\"36\" width=\"6\" height=\"6\" fill=\"#1f5e3b\"/><rect x=\"24\" y=\"36\" width=\"6\" height=\"6\" fill=\"rgb(211,196,151)\"/><rect x=\"30\" y=\"36\" width=\"6\" height=\"6\" fill=\"rgb(213,198,153)\"/><rect x=\"36\" y=\"36\" width=\"6\" height=\"6\" fill=\"rgb(214,199,154)\"/><rect x=\"42\" y=\"36\" width=\"6\" height=\"6\" fill=\"rgb(214,199,154)\"/><rect x=\"48\" y=\"36\" width=\"6\" height=\"6\" fill=\"rgb(213,198,153)\"/><rect x=\"54\" y=\"36\" width=\"6\" height=\"6\" fill=\"rgb(211,196,151)\"/><rect x=\"60\" y=\"36\" width=\"6\" height=\"6\" fill=\"#1f5e3b\"/><rect x=\"66\" y=\"36\" width=\"6\" height=\"6\" fill=\"#1f5e3b\"/><rect x=\"72\" y=\"36\" width=\"6\" height=\"6\" fill=\"#1f5e3b\"/><rect x=\"78\" y=\"36\" width=\"6\" height=\"6\" fill=\"rgb(204,189,146)\"/><rect x=\"0\" y=\"42\" width=\"6\" height=\"6\" fill=\"#1f5e3b\"/><rect x=\"6\" y=\"42\" width=\"6\" height=\"6\" fill=\"rgb(210,195,151)\"/><rect x=\"12\" y=\"42\" width=\"6\" height=\"6\" fill=\"rgb(211,196,151)\"/><rect x=\"18\" y=\"42\" width=\"6\" height=\"6\" fill=\"rgb(213,198,153)\"/><rect x=\"24\" y=\"42\" width=\"6\" height=\"6\" fill=\"rgb(215,199,154)\"/><rect x=\"30\" y=\"42\" width=\"6\" height=\"6\" fill=\"rgb(216,200,155)\"/><rect x=\"36\" y=\"42\" width=\"6\" height=\"6\" fill=\"rgb(217,201,156)\"/><rect x=\"42\" y=\"42\" width=\"6\" height=\"6\" fill=\"rgb(217,201,156)\"/><rect x=\"48\" y=\"42\" width=\"6\" height=\"6\" fill=\"rgb(216,200,155)\"/><rect x=\"54\" y=\"42\" width=\"6\" height=\"6\" fill=\"rgb(215,199,154)\"/><rect x=\"60\" y=\"42\" width=\"6\" height=\"6\" fill=\"rgb(213,198,153)\"/><rect x=\"66\" y=\"42\" width=\"6\" height=\"6\" fill=\"rgb(211,196,151)\"/><rect x=\"72\" y=\"42\" width=\"6\" height=\"6\" fill=\"rgb(210,195,151)\"/><rect x=\"78\" y=\"42\" width=\"6\" height=\"6\" fill=\"#1f5e3b\"/><rect x=\"0\" y=\"48\" width=\"6\" height=\"6\" fill=\"rgb(214,199,154)\"/><rect x=\"6\" y=\"48\" width=\"6\" height=\"6\" fill=\"rgb(215,199,154)\"/><rect x=\"12\" y=\"48\" width=\"6\" height=\"6\" fill=\"rgb(216,200,155)\"/><rect x=\"18\" y=\"48\" width=\"6\" height=\"6\" fill=\"rgb(218,202,156)\"/><rect x=\"24\" y=\"48\" width=\"6\" height=\"6\" fill=\"rgb(219,203,157)\"/><rect x=\"30\" y=\"48\" width=\"6\" height=\"6\" fill=\"rgb(220,204,158)\"/><rect x=\"36\" y=\"48\" width=\"6\" height=\"6\" fill=\"rgb(221,205,159)\"/><rect x=\"42\" y=\"48\" width=\"6\" height=\"6\" fill=\"rgb(221,205,159)\"/><rect x=\"48\" y=\"48\" width=\"6\" height=\"6\" fill=\"rgb(220,204,158)\"/><rect x=\"54\" y=\"48\" width=\"6\" height=\"6\" fill=\"rgb(219,203,157)\"/><rect x=\"60\" y=\"48\" width=\"6\" height=\"6\" fill=\"rgb(218,202,156)\"/><rect x=\"66\" y=\"48\" width=\"6\" height=\"6\" fill=\"rgb(216,200,155)\"/><rect x=\"72\" y=\"48\" width=\"6\" height=\"6\" fill=\"rgb(215,199,154)\"/><rect x=\"78\" y=\"48\" width=\"6\" height=\"6\" fill=\"rgb(214,199,154)\"/><rect x=\"0\" y=\"54\" width=\"6\" height=\"6\" fill=\"rgb(220,204,158)\"/><rect x=\"6\" y=\"54\" width=\"6\" height=\"6\" fill=\"rgb(220,204,158)\"/><rect x=\"12\" y=\"54\" width=\"6\" height=\"6\" fill=\"rgb(221,205,159)\"/><rect x=\"18\" y=\"54\" width=\"6\" height=\"6\" fill=\"rgb(222,206,159)\"/><rect x=\"24\" y=\"54\" width=\"6\" height=\"6\" fill=\"rgb(223,207,160)\"/><rect x=\"30\" y=\"54\" width=\"6\" height=\"6\" fill=\"rgb(224,208,161)\"/><rect x=\"36\" y=\"54\" width=\"6\" height=\"6\" fill=\"rgb(224,208,161)\"/><rect x=\"42\" y=\"54\" width=\"6\" height=\"6\" fill=\"rgb(224,208,161)\"/><rect x=\"48\" y=\"54\" width=\"6\" height=\"6\" fill=\"rgb(224,208,161)\"/><rect x=\"54\" y=\"54\" width=\"6\" height=\"6\" fill=\"rgb(223,207,160)\"/><rect x=\"60\" y=\"54\" width=\"6\" height=\"6\" fill=\"rgb(222,206,159)\"/><rect x=\"66\" y=\"54\" width=\"6\" height=\"6\" fill=\"rgb(221,205,159)\"/><rect x=\"72\" y=\"54\" width=\"6\" height=\"6\" fill=\"rgb(220,204,158)\"/><rect x=\"78\" y=\"54\" width=\"6\" height=\"6\" fill=\"rgb(220,204,158)\"/><rect x=\"0\" y=\"60\" width=\"6\" height=\"6\" fill=\"rgb(225,209,162)\"/><rect x=\"6\" y=\"60\" width=\"6\" height=\"6\" fill=\"rgb(225,209,162)\"/><rect x=\"12\" y=\"60\" width=\"6\" height=\"6\" fill=\"rgb(226,210,162)\"/><rect x=\"18\" y=\"60\" width=\"6\" height=\"6\" fill=\"rgb(227,211,163)\"/><rect x=\"24\" y=\"60\" width=\"6\" height=\"6\" fill=\"rgb(227,211,163)\"/><rect x=\"30\" y=\"60\" width=\"6\" height=\"6\" fill=\"rgb(228,212,164)\"/><rect x=\"36\" y=\"60\" width=\"6\" height=\"6\" fill=\"rgb(228,212,164)\"/><rect x=\"42\" y=\"60\" width=\"6\" height=\"6\" fill=\"rgb(228,212,164)\"/><rect x=\"48\" y=\"60\" width=\"6\" height=\"6\" fill=\"rgb(228,212,164)\"/><rect x=\"54\" y=\"60\" width=\"6\" height=\"6\" fill=\"rgb(227,211,163)\"/><rect x=\"60\" y=\"60\" width=\"6\" height=\"6\" fill=\"rgb(227,211,163)\"/><rect x=\"66\" y=\"60\" width=\"6\" height=\"6\" fill=\"rgb(226,210,162)\"/><rect x=\"72\" y=\"60\" width=\"6\" height=\"6\" fill=\"rgb(225,209,162)\"/><rect x=\"78\" y=\"60\" width=\"6\" height=\"6\" fill=\"rgb(225,209,162)\"/><rect x=\"0\" y=\"66\" width=\"6\" height=\"6\" fill=\"rgb(231,214,166)\"/><rect x=\"6\" y=\"66\" width=\"6\" height=\"6\" fill=\"rgb(231,214,166)\"/><rect x=\"12\" y=\"66\" width=\"6\" height=\"6\" fill=\"rgb(231,214,166)\"/><rect x=\"18\" y=\"66\" width=\"6\" height=\"6\" fill=\"rgb(231,214,166)\"/><rect x=\"24\" y=\"66\" width=\"6\" height=\"6\" fill=\"rgb(231,214,166)\"/><rect x=\"30\" y=\"66\" width=\"6\" height=\"6\" fill=\"rgb(231,214,166)\"/><rect x=\"36\" y=\"66\" width=\"6\" height=\"6\" fill=\"rgb(232,215,167)\"/><rect x=\"42\" y=\"66\" width=\"6\" height=\"6\" fill=\"rgb(232,215,167)\"/><rect x=\"48\" y=\"66\" width=\"6\" height=\"6\" fill=\"rgb(231,214,166)\"/><rect x=\"54\" y=\"66\" width=\"6\" height=\"6\" fill=\"rgb(231,214,166)\"/><rect x=\"60\" y=\"66\" width=\"6\" height=\"6\" fill=\"rgb(231,214,166)\"/><rect x=\"66\" y=\"66\" width=\"6\" height=\"6\" fill=\"rgb(231,214,166)\"/><rect x=\"72\" y=\"66\" width=\"6\" height=\"6\" fill=\"rgb(231,214,166)\"/><rect x=\"78\" y=\"66\" width=\"6\" height=\"6\" fill=\"rgb(231,214,166)\"/><text x=\"2\" y=\"88\" font-size=\"13\" fill=\"currentColor\">Chosen design (green rows, gold prairie strips)</text></svg></div>\n<h2>Long-term success test: **conditional**</h2>\n<ul>\n<li>PASS S1_carbon_positive_all_draws: reversal-adjusted, leakage-net removal &gt; 0 at the final horizon in every draw</li>\n<li>FAIL S2_breakeven_central: cumulative discounted cash vs A turns positive by year 25 (central draw, zero effects)</li>\n<li>PASS S3_establishment_survival: mean establishment survival &gt;= 0.80 in every year and draw (before replanting)</li>\n<li>PASS S4_water_not_worse: surface outflow as a share of water reaching the field not above A by more than 0.5 percentage points in any draw</li>\n<li>PASS S5_integrity: no landscape rule violations; species pass the regional gate</li>\n<li>PASS S6_balances_close: water, carbon and nitrogen balances close in every run</li>\n</ul>\n<p>Worst-case net carbon 0.2 tCO2e, best 0.4; breakeven year (central) not within horizon; minimum establishment survival 1.00. Upfront support that would bring breakeven to year 25 (central): $298 ($7,018 per ha of tree row), the size of a cost-share or pre-purchase agreement that closes the gap.</p>\n<h2>Outcomes at year 3 vs conventional (chosen design)</h2>\n<table>\n<tr><th>Draw</th><th>Effects</th><th>Net carbon tCO2e</th><th>Reversal-adj. tCO2e</th><th>With food/feed substitution</th><th>NPV vs A $</th><th>Outflow change mm</th><th>July alley water mm (A)</th></tr>\n<tr><td>dry</td><td>zero_effect</td><td>0.3</td><td>0.2</td><td>0.3</td><td>-296</td><td>-5.0</td><td>0.0 (0.0)</td></tr>\n<tr><td>dry</td><td>assumed_effects</td><td>0.3</td><td>0.3</td><td>0.3</td><td>-291</td><td>-4.9</td><td>0.0 (0.0)</td></tr>\n<tr><td>central</td><td>zero_effect</td><td>0.3</td><td>0.3</td><td>0.3</td><td>-298</td><td>-20.0</td><td>-0.0 (-0.0)</td></tr>\n<tr><td>central</td><td>assumed_effects</td><td>0.4</td><td>0.4</td><td>0.4</td><td>-291</td><td>-18.7</td><td>-0.0 (-0.0)</td></tr>\n<tr><td>wet</td><td>zero_effect</td><td>0.3</td><td>0.3</td><td>0.3</td><td>-300</td><td>-25.2</td><td>0.0 (0.0)</td></tr>\n<tr><td>wet</td><td>assumed_effects</td><td>0.4</td><td>0.4</td><td>0.4</td><td>-292</td><td>-23.6</td><td>0.0 (0.0)</td></tr>\n</table>\n<p>The substitution column credits tree food/feed against displaced crop output; it is reported, never used as the headline.</p>\n<p>Carbon gain vs A (central, zero effects): woody 0.54 tC per ha of tree row per year (0.05 per field ha); soil 0.01 and biochar 0.00 tC per field ha per year. Benchmarks: COMET-Planner windbreak ~0.7 (dry) to ~1.2 (moist) tC per planted ha per year; Cardinael et al. 2018 temperate hedgerow SOC ~0.45 tC/ha/yr. The model&#x27;s row-zone SOC response is not yet calibrated.</p>\n<p>Leakage-factor sensitivity (central, zero effects; the defensible range spans ~0.2-3 tCO2e/t grain): net carbon 0.4 / 0.3 / 0.2 tCO2e at 0.10 / 0.40 / 1.20 tCO2e per t.</p>\n<p>Verra VMD0054 v1.1 leakage (leakage-only defaults IS 75% x NL 40%, new land assumed forest at 90 tC/ha, counted once): peak displaced output 0.1 t/yr at a regional yield of 1.28 t/ha/yr = 0.01 ha converted, 4.4 tCO2e (central, zero effects; the per-tonne factor charges 0.1). Reversal-adjusted net under VMD0054: -4.1 central, -4.7 worst case; S1 under VMD0054 fails. Cross-commodity netting of the new tree crops (v1.1) is allowed but not computed here.</p>\n<h2>Implementation</h2>\n<ul>\n<li>Row area 0.04 ha, 43 plants, replanting allowance 0 (central draw)</li>\n</ul>\n<table>\n<tr><th>Species</th><th>Share of row</th><th>Plants</th><th>First harvest yr</th><th>Full bearing yr</th></tr>\n<tr><td>American persimmon</td><td>0.23</td><td>3</td><td>5</td><td>10</td></tr>\n<tr><td>Northern pecan</td><td>0.23</td><td>2</td><td>7</td><td>22</td></tr>\n<tr><td>Chokecherry</td><td>0.23</td><td>16</td><td>3</td><td>7</td></tr>\n<tr><td>Silver buffaloberry</td><td>0.30</td><td>21</td><td>\u2014</td><td>\u2014</td></tr>\n</table>\n<ul>\n<li>Year 0, late summer: sow legume cover in the row strips (no tillage of the alleys).</li>\n<li>Year 0, fall: mark rows on the design lines; rip or strip-till row centres only.</li>\n<li>Year 1, spring: plant trees and shrubs into the cover/sod; protect from browse.</li>\n<li>Years 1-3: supplemental water to new plantings in dry months (water is the binding limit here).</li>\n<li>Each season: mow row cover in months [6, 8], blowing clippings to the alleys.</li>\n<li>From year 4: coppice fixers every 4 years; 50% of prunings to on-farm biochar.</li>\n</ul>\n<h2>Monitoring</h2>\n<p>Predictions with envelopes (all draws and effect modes) are in `predictions.csv`; stratified sampling points and the schedule are in `monitoring_plan.json`. Field observations checked with `python3 -m contour.monitor_check` return on_track / watch / off_track per indicator and year.</p><footer class=\"share\"><h2>Check this result or run your own field</h2><p>Made with <a href=\"https://github.com/viridisconservation/contour-alley-designer\">Contour Alley Designer</a> VERSION, open source under Apache-2.0.</p><p>To reproduce it, run the same version on the same site file. manifest.json in this run folder records the model version and a hash of every source file.</p><p>To design your own field from public US data, see <a href=\"https://github.com/viridisconservation/contour-alley-designer#use-your-own-field\">Use your own field</a>. Field measurements that test these predictions are the most useful contribution.</p><p>Cite it with CITATION.cff in the repository. Stewarded by <a href=\"https://viridisconservation.com\">Viridis Conservation</a>.</p></footer></body></html>",
+ "report.md": "# test: landscape design report (simulated)\n\nResearch software output. Terrain, soils, land cover and climate normals are public data; process rates, prices, species performance and shelter effects are labeled assumptions. A \"confirmed (model)\" verdict is a statement about the simulations, not a field guarantee.\n\n## Landscape class\n\n- Family: **silvopasture_contour** (slope hill, smoothed grade 6.9%)\n- Climate: P 425 mm, PET 871 mm, P/PET 0.49 (semiarid); 4 months below 0 \u00b0C; hardiness zone proxy 5\n- Wind: summer from S, winter from S\n- Semi-arid: water is the binding limit; rows must sit where run-on or snow concentrates water, and establishment needs supplemental water or drought-hardy stock.\n\n## Tree crops (after Smith, *Tree Crops*)\n\nEligible: hazel_hyb (marginal aridity: run-on/snow-trap rows only), walnut_black (marginal aridity: run-on/snow-trap rows only; invasive status unknown for northern_rockies_valleys: verify), pecan_northern (marginal aridity: run-on/snow-trap rows only; invasive status unknown for northern_rockies_valleys: verify; at hardiness limit), oak_bur (suitable), honeylocust_thornless (invasive status unknown for northern_rockies_valleys: verify), mulberry_red (invasive status unknown for northern_rockies_valleys: verify; at hardiness limit), persimmon_am (marginal aridity: run-on/snow-trap rows only; invasive status unknown for northern_rockies_valleys: verify; at hardiness limit), apple_hardy (marginal aridity: run-on/snow-trap rows only), saskatoon (suitable), chokecherry (suitable)\n\nRejected: chestnut_hyb: aridity 0.49 below species floor 0.6; mulberry_white: listed invasive elsewhere and unassessed in northern_rockies_valleys: precautionary exclusion; elderberry: aridity 0.49 below species floor 0.6\n\nNitrogen fixers in the row: buffaloberry\n\n## Search\n\n25 candidates (staged: geometry, then tree-crop mix, then strips), 25 admissible, screened 2 years (central climate, assumed effects). Finalists re-run 3 years under dry/central/wet climate x zero/assumed effects and ranked by their worst case.\n\n| Candidate | Layout | Alley m | Native habitat | Row mix | Screen score | Worst-case score |\n|---|---|---|---|---|---|---|\n| X06 | true_contour | 45 | none | nut_feed_permanent | -273 | -284 |\n| X07 | true_contour | 45 | none | feed_silvopasture | -274 | \u2014 |\n| X11 | parallel_contour | 45 | none | nut_feed_permanent | -274 | \u2014 |\n| X12 | parallel_contour | 45 | none | feed_silvopasture | -274 | \u2014 |\n| X05 | true_contour | 45 | none | food_value | -276 | \u2014 |\n| X08 | true_contour | 45 | none | mixed_food_feed | -276 | \u2014 |\n| X02 | parallel_contour | 45 | none | food_value | -277 | \u2014 |\n| X13 | parallel_contour | 45 | none | mixed_food_feed | -277 | \u2014 |\n| X09 | true_contour | 45 | none | coppice_and_fruit | -278 | \u2014 |\n| X10 | true_contour | 45 | none | coppice_biochar | -278 | \u2014 |\n\nScore = NPV vs conventional (2026 USD) + carbon at $50/t on the reversal-adjusted, leakage-net removal (field total).\n\n## Chosen design: X06\n\n- Layout true_contour, alley 45 m (9 machinery passes), tree rows 0.04 ha of 0.42 ha; native habitat: none\n- Pollinator habitat 0.00 ha; 0% of the field within 150 m of it\n- Row mix: persimmon_am 23%, pecan_northern 23%, chokecherry 23%, fixers buffaloberry\n\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 84 94\" width=\"100%\" role=\"img\" aria-label=\"Chosen design (green rows, gold prairie strips)\"><title>Chosen design (green rows, gold prairie strips)</title><rect x=\"0\" y=\"0\" width=\"6\" height=\"6\" fill=\"rgb(172,159,123)\"/><rect x=\"6\" y=\"0\" width=\"6\" height=\"6\" fill=\"rgb(174,161,125)\"/><rect x=\"12\" y=\"0\" width=\"6\" height=\"6\" fill=\"rgb(177,164,127)\"/><rect x=\"18\" y=\"0\" width=\"6\" height=\"6\" fill=\"rgb(182,169,131)\"/><rect x=\"24\" y=\"0\" width=\"6\" height=\"6\" fill=\"rgb(187,173,134)\"/><rect x=\"30\" y=\"0\" width=\"6\" height=\"6\" fill=\"rgb(190,176,136)\"/><rect x=\"36\" y=\"0\" width=\"6\" height=\"6\" fill=\"rgb(192,178,138)\"/><rect x=\"42\" y=\"0\" width=\"6\" height=\"6\" fill=\"rgb(192,178,138)\"/><rect x=\"48\" y=\"0\" width=\"6\" height=\"6\" fill=\"rgb(190,176,136)\"/><rect x=\"54\" y=\"0\" width=\"6\" height=\"6\" fill=\"rgb(187,173,134)\"/><rect x=\"60\" y=\"0\" width=\"6\" height=\"6\" fill=\"rgb(182,169,131)\"/><rect x=\"66\" y=\"0\" width=\"6\" height=\"6\" fill=\"rgb(177,164,127)\"/><rect x=\"72\" y=\"0\" width=\"6\" height=\"6\" fill=\"rgb(174,161,125)\"/><rect x=\"78\" y=\"0\" width=\"6\" height=\"6\" fill=\"rgb(172,159,123)\"/><rect x=\"0\" y=\"6\" width=\"6\" height=\"6\" fill=\"rgb(177,164,127)\"/><rect x=\"6\" y=\"6\" width=\"6\" height=\"6\" fill=\"rgb(179,166,128)\"/><rect x=\"12\" y=\"6\" width=\"6\" height=\"6\" fill=\"rgb(182,169,131)\"/><rect x=\"18\" y=\"6\" width=\"6\" height=\"6\" fill=\"rgb(186,172,133)\"/><rect x=\"24\" y=\"6\" width=\"6\" height=\"6\" fill=\"rgb(191,177,137)\"/><rect x=\"30\" y=\"6\" width=\"6\" height=\"6\" fill=\"rgb(194,180,139)\"/><rect x=\"36\" y=\"6\" width=\"6\" height=\"6\" fill=\"rgb(196,182,141)\"/><rect x=\"42\" y=\"6\" width=\"6\" height=\"6\" fill=\"rgb(196,182,141)\"/><rect x=\"48\" y=\"6\" width=\"6\" height=\"6\" fill=\"rgb(194,180,139)\"/><rect x=\"54\" y=\"6\" width=\"6\" height=\"6\" fill=\"rgb(191,177,137)\"/><rect x=\"60\" y=\"6\" width=\"6\" height=\"6\" fill=\"rgb(186,172,133)\"/><rect x=\"66\" y=\"6\" width=\"6\" height=\"6\" fill=\"rgb(182,169,131)\"/><rect x=\"72\" y=\"6\" width=\"6\" height=\"6\" fill=\"rgb(179,166,128)\"/><rect x=\"78\" y=\"6\" width=\"6\" height=\"6\" fill=\"rgb(177,164,127)\"/><rect x=\"0\" y=\"12\" width=\"6\" height=\"6\" fill=\"rgb(182,169,131)\"/><rect x=\"6\" y=\"12\" width=\"6\" height=\"6\" fill=\"rgb(184,171,132)\"/><rect x=\"12\" y=\"12\" width=\"6\" height=\"6\" fill=\"rgb(187,173,134)\"/><rect x=\"18\" y=\"12\" width=\"6\" height=\"6\" fill=\"rgb(191,177,137)\"/><rect x=\"24\" y=\"12\" width=\"6\" height=\"6\" fill=\"rgb(195,181,140)\"/><rect x=\"30\" y=\"12\" width=\"6\" height=\"6\" fill=\"rgb(198,184,142)\"/><rect x=\"36\" y=\"12\" width=\"6\" height=\"6\" fill=\"rgb(199,185,143)\"/><rect x=\"42\" y=\"12\" width=\"6\" height=\"6\" fill=\"rgb(199,185,143)\"/><rect x=\"48\" y=\"12\" width=\"6\" height=\"6\" fill=\"rgb(198,184,142)\"/><rect x=\"54\" y=\"12\" width=\"6\" height=\"6\" fill=\"rgb(195,181,140)\"/><rect x=\"60\" y=\"12\" width=\"6\" height=\"6\" fill=\"rgb(191,177,137)\"/><rect x=\"66\" y=\"12\" width=\"6\" height=\"6\" fill=\"rgb(187,173,134)\"/><rect x=\"72\" y=\"12\" width=\"6\" height=\"6\" fill=\"rgb(184,171,132)\"/><rect x=\"78\" y=\"12\" width=\"6\" height=\"6\" fill=\"rgb(182,169,131)\"/><rect x=\"0\" y=\"18\" width=\"6\" height=\"6\" fill=\"rgb(188,174,135)\"/><rect x=\"6\" y=\"18\" width=\"6\" height=\"6\" fill=\"rgb(189,175,136)\"/><rect x=\"12\" y=\"18\" width=\"6\" height=\"6\" fill=\"rgb(192,178,138)\"/><rect x=\"18\" y=\"18\" width=\"6\" height=\"6\" fill=\"rgb(195,181,140)\"/><rect x=\"24\" y=\"18\" width=\"6\" height=\"6\" fill=\"rgb(199,185,143)\"/><rect x=\"30\" y=\"18\" width=\"6\" height=\"6\" fill=\"rgb(202,187,145)\"/><rect x=\"36\" y=\"18\" width=\"6\" height=\"6\" fill=\"rgb(203,188,146)\"/><rect x=\"42\" y=\"18\" width=\"6\" height=\"6\" fill=\"rgb(203,188,146)\"/><rect x=\"48\" y=\"18\" width=\"6\" height=\"6\" fill=\"rgb(202,187,145)\"/><rect x=\"54\" y=\"18\" width=\"6\" height=\"6\" fill=\"rgb(199,185,143)\"/><rect x=\"60\" y=\"18\" width=\"6\" height=\"6\" fill=\"rgb(195,181,140)\"/><rect x=\"66\" y=\"18\" width=\"6\" height=\"6\" fill=\"rgb(192,178,138)\"/><rect x=\"72\" y=\"18\" width=\"6\" height=\"6\" fill=\"rgb(189,175,136)\"/><rect x=\"78\" y=\"18\" width=\"6\" height=\"6\" fill=\"rgb(188,174,135)\"/><rect x=\"0\" y=\"24\" width=\"6\" height=\"6\" fill=\"rgb(193,179,138)\"/><rect x=\"6\" y=\"24\" width=\"6\" height=\"6\" fill=\"rgb(194,180,139)\"/><rect x=\"12\" y=\"24\" width=\"6\" height=\"6\" fill=\"rgb(197,183,141)\"/><rect x=\"18\" y=\"24\" width=\"6\" height=\"6\" fill=\"rgb(200,186,144)\"/><rect x=\"24\" y=\"24\" width=\"6\" height=\"6\" fill=\"rgb(203,188,146)\"/><rect x=\"30\" y=\"24\" width=\"6\" height=\"6\" fill=\"#1f5e3b\"/><rect x=\"36\" y=\"24\" width=\"6\" height=\"6\" fill=\"#1f5e3b\"/><rect x=\"42\" y=\"24\" width=\"6\" height=\"6\" fill=\"#1f5e3b\"/><rect x=\"48\" y=\"24\" width=\"6\" height=\"6\" fill=\"#1f5e3b\"/><rect x=\"54\" y=\"24\" width=\"6\" height=\"6\" fill=\"rgb(203,188,146)\"/><rect x=\"60\" y=\"24\" width=\"6\" height=\"6\" fill=\"rgb(200,186,144)\"/><rect x=\"66\" y=\"24\" width=\"6\" height=\"6\" fill=\"rgb(197,183,141)\"/><rect x=\"72\" y=\"24\" width=\"6\" height=\"6\" fill=\"rgb(194,180,139)\"/><rect x=\"78\" y=\"24\" width=\"6\" height=\"6\" fill=\"rgb(193,179,138)\"/><rect x=\"0\" y=\"30\" width=\"6\" height=\"6\" fill=\"rgb(198,184,142)\"/><rect x=\"6\" y=\"30\" width=\"6\" height=\"6\" fill=\"rgb(200,186,144)\"/><rect x=\"12\" y=\"30\" width=\"6\" height=\"6\" fill=\"rgb(202,187,145)\"/><rect x=\"18\" y=\"30\" width=\"6\" height=\"6\" fill=\"#1f5e3b\"/><rect x=\"24\" y=\"30\" width=\"6\" height=\"6\" fill=\"#1f5e3b\"/><rect x=\"30\" y=\"30\" width=\"6\" height=\"6\" fill=\"#1f5e3b\"/><rect x=\"36\" y=\"30\" width=\"6\" height=\"6\" fill=\"rgb(210,195,151)\"/><rect x=\"42\" y=\"30\" width=\"6\" height=\"6\" fill=\"rgb(210,195,151)\"/><rect x=\"48\" y=\"30\" width=\"6\" height=\"6\" fill=\"#1f5e3b\"/><rect x=\"54\" y=\"30\" width=\"6\" height=\"6\" fill=\"#1f5e3b\"/><rect x=\"60\" y=\"30\" width=\"6\" height=\"6\" fill=\"rgb(204,189,146)\"/><rect x=\"66\" y=\"30\" width=\"6\" height=\"6\" fill=\"rgb(202,187,145)\"/><rect x=\"72\" y=\"30\" width=\"6\" height=\"6\" fill=\"rgb(200,186,144)\"/><rect x=\"78\" y=\"30\" width=\"6\" height=\"6\" fill=\"rgb(198,184,142)\"/><rect x=\"0\" y=\"36\" width=\"6\" height=\"6\" fill=\"rgb(204,189,146)\"/><rect x=\"6\" y=\"36\" width=\"6\" height=\"6\" fill=\"#1f5e3b\"/><rect x=\"12\" y=\"36\" width=\"6\" height=\"6\" fill=\"#1f5e3b\"/><rect x=\"18\" y=\"36\" width=\"6\" height=\"6\" fill=\"#1f5e3b\"/><rect x=\"24\" y=\"36\" width=\"6\" height=\"6\" fill=\"rgb(211,196,151)\"/><rect x=\"30\" y=\"36\" width=\"6\" height=\"6\" fill=\"rgb(213,198,153)\"/><rect x=\"36\" y=\"36\" width=\"6\" height=\"6\" fill=\"rgb(214,199,154)\"/><rect x=\"42\" y=\"36\" width=\"6\" height=\"6\" fill=\"rgb(214,199,154)\"/><rect x=\"48\" y=\"36\" width=\"6\" height=\"6\" fill=\"rgb(213,198,153)\"/><rect x=\"54\" y=\"36\" width=\"6\" height=\"6\" fill=\"rgb(211,196,151)\"/><rect x=\"60\" y=\"36\" width=\"6\" height=\"6\" fill=\"#1f5e3b\"/><rect x=\"66\" y=\"36\" width=\"6\" height=\"6\" fill=\"#1f5e3b\"/><rect x=\"72\" y=\"36\" width=\"6\" height=\"6\" fill=\"#1f5e3b\"/><rect x=\"78\" y=\"36\" width=\"6\" height=\"6\" fill=\"rgb(204,189,146)\"/><rect x=\"0\" y=\"42\" width=\"6\" height=\"6\" fill=\"#1f5e3b\"/><rect x=\"6\" y=\"42\" width=\"6\" height=\"6\" fill=\"rgb(210,195,151)\"/><rect x=\"12\" y=\"42\" width=\"6\" height=\"6\" fill=\"rgb(211,196,151)\"/><rect x=\"18\" y=\"42\" width=\"6\" height=\"6\" fill=\"rgb(213,198,153)\"/><rect x=\"24\" y=\"42\" width=\"6\" height=\"6\" fill=\"rgb(215,199,154)\"/><rect x=\"30\" y=\"42\" width=\"6\" height=\"6\" fill=\"rgb(216,200,155)\"/><rect x=\"36\" y=\"42\" width=\"6\" height=\"6\" fill=\"rgb(217,201,156)\"/><rect x=\"42\" y=\"42\" width=\"6\" height=\"6\" fill=\"rgb(217,201,156)\"/><rect x=\"48\" y=\"42\" width=\"6\" height=\"6\" fill=\"rgb(216,200,155)\"/><rect x=\"54\" y=\"42\" width=\"6\" height=\"6\" fill=\"rgb(215,199,154)\"/><rect x=\"60\" y=\"42\" width=\"6\" height=\"6\" fill=\"rgb(213,198,153)\"/><rect x=\"66\" y=\"42\" width=\"6\" height=\"6\" fill=\"rgb(211,196,151)\"/><rect x=\"72\" y=\"42\" width=\"6\" height=\"6\" fill=\"rgb(210,195,151)\"/><rect x=\"78\" y=\"42\" width=\"6\" height=\"6\" fill=\"#1f5e3b\"/><rect x=\"0\" y=\"48\" width=\"6\" height=\"6\" fill=\"rgb(214,199,154)\"/><rect x=\"6\" y=\"48\" width=\"6\" height=\"6\" fill=\"rgb(215,199,154)\"/><rect x=\"12\" y=\"48\" width=\"6\" height=\"6\" fill=\"rgb(216,200,155)\"/><rect x=\"18\" y=\"48\" width=\"6\" height=\"6\" fill=\"rgb(218,202,156)\"/><rect x=\"24\" y=\"48\" width=\"6\" height=\"6\" fill=\"rgb(219,203,157)\"/><rect x=\"30\" y=\"48\" width=\"6\" height=\"6\" fill=\"rgb(220,204,158)\"/><rect x=\"36\" y=\"48\" width=\"6\" height=\"6\" fill=\"rgb(221,205,159)\"/><rect x=\"42\" y=\"48\" width=\"6\" height=\"6\" fill=\"rgb(221,205,159)\"/><rect x=\"48\" y=\"48\" width=\"6\" height=\"6\" fill=\"rgb(220,204,158)\"/><rect x=\"54\" y=\"48\" width=\"6\" height=\"6\" fill=\"rgb(219,203,157)\"/><rect x=\"60\" y=\"48\" width=\"6\" height=\"6\" fill=\"rgb(218,202,156)\"/><rect x=\"66\" y=\"48\" width=\"6\" height=\"6\" fill=\"rgb(216,200,155)\"/><rect x=\"72\" y=\"48\" width=\"6\" height=\"6\" fill=\"rgb(215,199,154)\"/><rect x=\"78\" y=\"48\" width=\"6\" height=\"6\" fill=\"rgb(214,199,154)\"/><rect x=\"0\" y=\"54\" width=\"6\" height=\"6\" fill=\"rgb(220,204,158)\"/><rect x=\"6\" y=\"54\" width=\"6\" height=\"6\" fill=\"rgb(220,204,158)\"/><rect x=\"12\" y=\"54\" width=\"6\" height=\"6\" fill=\"rgb(221,205,159)\"/><rect x=\"18\" y=\"54\" width=\"6\" height=\"6\" fill=\"rgb(222,206,159)\"/><rect x=\"24\" y=\"54\" width=\"6\" height=\"6\" fill=\"rgb(223,207,160)\"/><rect x=\"30\" y=\"54\" width=\"6\" height=\"6\" fill=\"rgb(224,208,161)\"/><rect x=\"36\" y=\"54\" width=\"6\" height=\"6\" fill=\"rgb(224,208,161)\"/><rect x=\"42\" y=\"54\" width=\"6\" height=\"6\" fill=\"rgb(224,208,161)\"/><rect x=\"48\" y=\"54\" width=\"6\" height=\"6\" fill=\"rgb(224,208,161)\"/><rect x=\"54\" y=\"54\" width=\"6\" height=\"6\" fill=\"rgb(223,207,160)\"/><rect x=\"60\" y=\"54\" width=\"6\" height=\"6\" fill=\"rgb(222,206,159)\"/><rect x=\"66\" y=\"54\" width=\"6\" height=\"6\" fill=\"rgb(221,205,159)\"/><rect x=\"72\" y=\"54\" width=\"6\" height=\"6\" fill=\"rgb(220,204,158)\"/><rect x=\"78\" y=\"54\" width=\"6\" height=\"6\" fill=\"rgb(220,204,158)\"/><rect x=\"0\" y=\"60\" width=\"6\" height=\"6\" fill=\"rgb(225,209,162)\"/><rect x=\"6\" y=\"60\" width=\"6\" height=\"6\" fill=\"rgb(225,209,162)\"/><rect x=\"12\" y=\"60\" width=\"6\" height=\"6\" fill=\"rgb(226,210,162)\"/><rect x=\"18\" y=\"60\" width=\"6\" height=\"6\" fill=\"rgb(227,211,163)\"/><rect x=\"24\" y=\"60\" width=\"6\" height=\"6\" fill=\"rgb(227,211,163)\"/><rect x=\"30\" y=\"60\" width=\"6\" height=\"6\" fill=\"rgb(228,212,164)\"/><rect x=\"36\" y=\"60\" width=\"6\" height=\"6\" fill=\"rgb(228,212,164)\"/><rect x=\"42\" y=\"60\" width=\"6\" height=\"6\" fill=\"rgb(228,212,164)\"/><rect x=\"48\" y=\"60\" width=\"6\" height=\"6\" fill=\"rgb(228,212,164)\"/><rect x=\"54\" y=\"60\" width=\"6\" height=\"6\" fill=\"rgb(227,211,163)\"/><rect x=\"60\" y=\"60\" width=\"6\" height=\"6\" fill=\"rgb(227,211,163)\"/><rect x=\"66\" y=\"60\" width=\"6\" height=\"6\" fill=\"rgb(226,210,162)\"/><rect x=\"72\" y=\"60\" width=\"6\" height=\"6\" fill=\"rgb(225,209,162)\"/><rect x=\"78\" y=\"60\" width=\"6\" height=\"6\" fill=\"rgb(225,209,162)\"/><rect x=\"0\" y=\"66\" width=\"6\" height=\"6\" fill=\"rgb(231,214,166)\"/><rect x=\"6\" y=\"66\" width=\"6\" height=\"6\" fill=\"rgb(231,214,166)\"/><rect x=\"12\" y=\"66\" width=\"6\" height=\"6\" fill=\"rgb(231,214,166)\"/><rect x=\"18\" y=\"66\" width=\"6\" height=\"6\" fill=\"rgb(231,214,166)\"/><rect x=\"24\" y=\"66\" width=\"6\" height=\"6\" fill=\"rgb(231,214,166)\"/><rect x=\"30\" y=\"66\" width=\"6\" height=\"6\" fill=\"rgb(231,214,166)\"/><rect x=\"36\" y=\"66\" width=\"6\" height=\"6\" fill=\"rgb(232,215,167)\"/><rect x=\"42\" y=\"66\" width=\"6\" height=\"6\" fill=\"rgb(232,215,167)\"/><rect x=\"48\" y=\"66\" width=\"6\" height=\"6\" fill=\"rgb(231,214,166)\"/><rect x=\"54\" y=\"66\" width=\"6\" height=\"6\" fill=\"rgb(231,214,166)\"/><rect x=\"60\" y=\"66\" width=\"6\" height=\"6\" fill=\"rgb(231,214,166)\"/><rect x=\"66\" y=\"66\" width=\"6\" height=\"6\" fill=\"rgb(231,214,166)\"/><rect x=\"72\" y=\"66\" width=\"6\" height=\"6\" fill=\"rgb(231,214,166)\"/><rect x=\"78\" y=\"66\" width=\"6\" height=\"6\" fill=\"rgb(231,214,166)\"/><text x=\"2\" y=\"88\" font-size=\"13\" fill=\"currentColor\">Chosen design (green rows, gold prairie strips)</text></svg>\n\n## Long-term success test: **conditional**\n\n- PASS S1_carbon_positive_all_draws: reversal-adjusted, leakage-net removal > 0 at the final horizon in every draw\n- FAIL S2_breakeven_central: cumulative discounted cash vs A turns positive by year 25 (central draw, zero effects)\n- PASS S3_establishment_survival: mean establishment survival >= 0.80 in every year and draw (before replanting)\n- PASS S4_water_not_worse: surface outflow as a share of water reaching the field not above A by more than 0.5 percentage points in any draw\n- PASS S5_integrity: no landscape rule violations; species pass the regional gate\n- PASS S6_balances_close: water, carbon and nitrogen balances close in every run\n\nWorst-case net carbon 0.2 tCO2e, best 0.4; breakeven year (central) not within horizon; minimum establishment survival 1.00. Upfront support that would bring breakeven to year 25 (central): $298 ($7,018 per ha of tree row), the size of a cost-share or pre-purchase agreement that closes the gap.\n\n## Outcomes at year 3 vs conventional (chosen design)\n\n| Draw | Effects | Net carbon tCO2e | Reversal-adj. tCO2e | With food/feed substitution | NPV vs A $ | Outflow change mm | July alley water mm (A) |\n|---|---|---|---|---|---|---|---|\n| dry | zero_effect | 0.3 | 0.2 | 0.3 | -296 | -5.0 | 0.0 (0.0) |\n| dry | assumed_effects | 0.3 | 0.3 | 0.3 | -291 | -4.9 | 0.0 (0.0) |\n| central | zero_effect | 0.3 | 0.3 | 0.3 | -298 | -20.0 | -0.0 (-0.0) |\n| central | assumed_effects | 0.4 | 0.4 | 0.4 | -291 | -18.7 | -0.0 (-0.0) |\n| wet | zero_effect | 0.3 | 0.3 | 0.3 | -300 | -25.2 | 0.0 (0.0) |\n| wet | assumed_effects | 0.4 | 0.4 | 0.4 | -292 | -23.6 | 0.0 (0.0) |\n\nThe substitution column credits tree food/feed against displaced crop output; it is reported, never used as the headline.\n\nCarbon gain vs A (central, zero effects): woody 0.54 tC per ha of tree row per year (0.05 per field ha); soil 0.01 and biochar 0.00 tC per field ha per year. Benchmarks: COMET-Planner windbreak ~0.7 (dry) to ~1.2 (moist) tC per planted ha per year; Cardinael et al. 2018 temperate hedgerow SOC ~0.45 tC/ha/yr. The model's row-zone SOC response is not yet calibrated.\n\nLeakage-factor sensitivity (central, zero effects; the defensible range spans ~0.2-3 tCO2e/t grain): net carbon 0.4 / 0.3 / 0.2 tCO2e at 0.10 / 0.40 / 1.20 tCO2e per t.\n\nVerra VMD0054 v1.1 leakage (leakage-only defaults IS 75% x NL 40%, new land assumed forest at 90 tC/ha, counted once): peak displaced output 0.1 t/yr at a regional yield of 1.28 t/ha/yr = 0.01 ha converted, 4.4 tCO2e (central, zero effects; the per-tonne factor charges 0.1). Reversal-adjusted net under VMD0054: -4.1 central, -4.7 worst case; S1 under VMD0054 fails. Cross-commodity netting of the new tree crops (v1.1) is allowed but not computed here.\n\n## Implementation\n\n- Row area 0.04 ha, 43 plants, replanting allowance 0 (central draw)\n\n| Species | Share of row | Plants | First harvest yr | Full bearing yr |\n|---|---|---|---|---|\n| American persimmon | 0.23 | 3 | 5 | 10 |\n| Northern pecan | 0.23 | 2 | 7 | 22 |\n| Chokecherry | 0.23 | 16 | 3 | 7 |\n| Silver buffaloberry | 0.30 | 21 | \u2014 | \u2014 |\n\n- Year 0, late summer: sow legume cover in the row strips (no tillage of the alleys).\n- Year 0, fall: mark rows on the design lines; rip or strip-till row centres only.\n- Year 1, spring: plant trees and shrubs into the cover/sod; protect from browse.\n- Years 1-3: supplemental water to new plantings in dry months (water is the binding limit here).\n- Each season: mow row cover in months [6, 8], blowing clippings to the alleys.\n- From year 4: coppice fixers every 4 years; 50% of prunings to on-farm biochar.\n\n## Monitoring\n\nPredictions with envelopes (all draws and effect modes) are in `predictions.csv`; stratified sampling points and the schedule are in `monitoring_plan.json`. Field observations checked with `python3 -m contour.monitor_check` return on_track / watch / off_track per indicator and year.\n\n\n## Check this result or run your own field\n\nMade with Contour Alley Designer VERSION, open source under Apache-2.0: https://github.com/viridisconservation/contour-alley-designer\nTo reproduce it, run the same version on the same site file. manifest.json in this run folder records the model version and a hash of every source file.\nTo design your own field from public US data, see \"Use your own field\" in the README. Field measurements that test these predictions are the most useful contribution.\nCite it with CITATION.cff in the repository. Stewarded by Viridis Conservation, https://viridisconservation.com.\n",
+ "rules.json": {
+  "contour_vertical_interval_m": [
+   1.0,
+   2.0,
+   3.0
+  ],
+  "cover_sowing": true,
+  "ecological_review_required": false,
+  "fertilizer": "none",
+  "min_alley_machinery_passes": 2,
+  "modes": [
+   "parallel_contour",
+   "true_contour"
+  ],
+  "native_species_only": false,
+  "notes": [
+   "Semi-arid: water is the binding limit; rows must sit where run-on or snow concentrates water, and establishment needs supplemental water or drought-hardy stock."
+  ],
+  "pollinator_understory": true,
+  "snow_trap": true,
+  "strip_fraction": 0.08,
+  "strip_mixes": [
+   "pollinator_strips"
+  ],
+  "strips": true,
+  "tillage_establishment": true,
+  "tree_fraction": [
+   0.06,
+   0.1,
+   0.15
+  ],
+  "tree_fraction_cap": 0.25,
+  "windbreak_H_multiples": [
+   6,
+   10,
+   15
+  ]
+ },
+ "screen.json": [
+  {
+   "alley_m": 15.0,
+   "carbon": 0.40487392140458417,
+   "habitat": "none",
+   "mean_along_row_grade": 0.024949623010285978,
+   "mode": "parallel_contour",
+   "name": "X00",
+   "npv_vs_A": -706.4158839744549,
+   "portfolio": "food_value",
+   "score": -686.1721879042257,
+   "strip_fraction": 0.0,
+   "tree_fraction": 0.25,
+   "tree_fraction_nominal": 0.25,
+   "violations": []
+  },
+  {
+   "alley_m": 30.0,
+   "carbon": 0.2354011046700226,
+   "habitat": "none",
+   "mean_along_row_grade": 0.023541285925677207,
+   "mode": "parallel_contour",
+   "name": "X01",
+   "npv_vs_A": -403.71619343680453,
+   "portfolio": "food_value",
+   "score": -391.9461382033034,
+   "strip_fraction": 0.0,
+   "tree_fraction": 0.14285714285714285,
+   "tree_fraction_nominal": 0.14285714285714285,
+   "violations": []
+  },
+  {
+   "alley_m": 45.0,
+   "carbon": 0.1717008206728948,
+   "habitat": "none",
+   "mean_along_row_grade": 0.027415117572795626,
+   "mode": "parallel_contour",
+   "name": "X02",
+   "npv_vs_A": -285.3801879939973,
+   "portfolio": "food_value",
+   "score": -276.79514696035255,
+   "strip_fraction": 0.0,
+   "tree_fraction": 0.10119047619047619,
+   "tree_fraction_nominal": 0.1,
+   "violations": []
+  },
+  {
+   "alley_m": 15.0,
+   "carbon": 0.4154471380525697,
+   "habitat": "none",
+   "mean_along_row_grade": 7.785604171943527e-18,
+   "mode": "true_contour",
+   "name": "X03",
+   "npv_vs_A": -705.8614199083679,
+   "pollinator_habitat_ha": 0.0,
+   "portfolio": "food_value",
+   "robust_carbon_tCO2e": 0.607023396386735,
+   "robust_score": -701.8140240514285,
+   "score": -685.0890630057394,
+   "strip_fraction": 0.0,
+   "tree_fraction": 0.25,
+   "tree_fraction_nominal": 0.25,
+   "violations": []
+  },
+  {
+   "alley_m": 30.0,
+   "carbon": 0.23407113276889266,
+   "habitat": "none",
+   "mean_along_row_grade": 3.614007241618348e-18,
+   "mode": "true_contour",
+   "name": "X04",
+   "npv_vs_A": -403.6579690687771,
+   "portfolio": "food_value",
+   "score": -391.95441243033247,
+   "strip_fraction": 0.0,
+   "tree_fraction": 0.14285714285714285,
+   "tree_fraction_nominal": 0.14285714285714285,
+   "violations": []
+  },
+  {
+   "alley_m": 45.0,
+   "carbon": 0.1756116947098683,
+   "habitat": "none",
+   "mean_along_row_grade": 3.0612767223120124e-18,
+   "mode": "true_contour",
+   "name": "X05",
+   "npv_vs_A": -285.20414306703316,
+   "portfolio": "food_value",
+   "score": -276.42355833153977,
+   "strip_fraction": 0.0,
+   "tree_fraction": 0.10119047619047619,
+   "tree_fraction_nominal": 0.1,
+   "violations": []
+  },
+  {
+   "alley_m": 45.0,
+   "carbon": 0.1968813257300662,
+   "habitat": "none",
+   "mean_along_row_grade": 3.0612767223120124e-18,
+   "mode": "true_contour",
+   "name": "X06",
+   "npv_vs_A": -283.1030431420173,
+   "pollinator_habitat_ha": 0.0,
+   "portfolio": "nut_feed_permanent",
+   "robust_carbon_tCO2e": 0.24559831570658064,
+   "robust_score": -284.1106359840643,
+   "score": -273.258976855514,
+   "strip_fraction": 0.0,
+   "tree_fraction": 0.10119047619047619,
+   "tree_fraction_nominal": 0.1,
+   "violations": []
+  },
+  {
+   "alley_m": 45.0,
+   "carbon": 0.19390332429989443,
+   "habitat": "none",
+   "mean_along_row_grade": 3.0612767223120124e-18,
+   "mode": "true_contour",
+   "name": "X07",
+   "npv_vs_A": -283.4202435807954,
+   "portfolio": "feed_silvopasture",
+   "score": -273.72507736580064,
+   "strip_fraction": 0.0,
+   "tree_fraction": 0.10119047619047619,
+   "tree_fraction_nominal": 0.1,
+   "violations": []
+  },
+  {
+   "alley_m": 45.0,
+   "carbon": 0.1756116947098683,
+   "habitat": "none",
+   "mean_along_row_grade": 3.0612767223120124e-18,
+   "mode": "true_contour",
+   "name": "X08",
+   "npv_vs_A": -285.20414306703316,
+   "portfolio": "mixed_food_feed",
+   "score": -276.42355833153977,
+   "strip_fraction": 0.0,
+   "tree_fraction": 0.10119047619047619,
+   "tree_fraction_nominal": 0.1,
+   "violations": []
+  },
+  {
+   "alley_m": 45.0,
+   "carbon": 0.1616856966264106,
+   "habitat": "none",
+   "mean_along_row_grade": 3.0612767223120124e-18,
+   "mode": "true_contour",
+   "name": "X09",
+   "npv_vs_A": -286.3624001643983,
+   "portfolio": "coppice_and_fruit",
+   "score": -278.2781153330778,
+   "strip_fraction": 0.0,
+   "tree_fraction": 0.10119047619047619,
+   "tree_fraction_nominal": 0.1,
+   "violations": []
+  },
+  {
+   "alley_m": 45.0,
+   "carbon": 0.1616856966264106,
+   "habitat": "none",
+   "mean_along_row_grade": 3.0612767223120124e-18,
+   "mode": "true_contour",
+   "name": "X10",
+   "npv_vs_A": -286.3624001643983,
+   "portfolio": "coppice_biochar",
+   "score": -278.2781153330778,
+   "strip_fraction": 0.0,
+   "tree_fraction": 0.10119047619047619,
+   "tree_fraction_nominal": 0.1,
+   "violations": []
+  },
+  {
+   "alley_m": 45.0,
+   "carbon": 0.19065422096165374,
+   "habitat": "none",
+   "mean_along_row_grade": 0.027415117572795626,
+   "mode": "parallel_contour",
+   "name": "X11",
+   "npv_vs_A": -283.49358401710583,
+   "portfolio": "nut_feed_permanent",
+   "score": -273.96087296902317,
+   "strip_fraction": 0.0,
+   "tree_fraction": 0.10119047619047619,
+   "tree_fraction_nominal": 0.1,
+   "violations": []
+  },
+  {
+   "alley_m": 45.0,
+   "carbon": 0.18787812476608937,
+   "habitat": "none",
+   "mean_along_row_grade": 0.027415117572795626,
+   "mode": "parallel_contour",
+   "name": "X12",
+   "npv_vs_A": -283.7855423939815,
+   "portfolio": "feed_silvopasture",
+   "score": -274.391636155677,
+   "strip_fraction": 0.0,
+   "tree_fraction": 0.10119047619047619,
+   "tree_fraction_nominal": 0.1,
+   "violations": []
+  },
+  {
+   "alley_m": 45.0,
+   "carbon": 0.1717008206728948,
+   "habitat": "none",
+   "mean_along_row_grade": 0.027415117572795626,
+   "mode": "parallel_contour",
+   "name": "X13",
+   "npv_vs_A": -285.3801879939973,
+   "portfolio": "mixed_food_feed",
+   "score": -276.79514696035255,
+   "strip_fraction": 0.0,
+   "tree_fraction": 0.10119047619047619,
+   "tree_fraction_nominal": 0.1,
+   "violations": []
+  },
+  {
+   "alley_m": 45.0,
+   "carbon": 0.15900996859995892,
+   "habitat": "none",
+   "mean_along_row_grade": 0.027415117572795626,
+   "mode": "parallel_contour",
+   "name": "X14",
+   "npv_vs_A": -286.43910832467293,
+   "portfolio": "coppice_and_fruit",
+   "score": -278.488609894675,
+   "strip_fraction": 0.0,
+   "tree_fraction": 0.10119047619047619,
+   "tree_fraction_nominal": 0.1,
+   "violations": []
+  },
+  {
+   "alley_m": 45.0,
+   "carbon": 0.15900996859995892,
+   "habitat": "none",
+   "mean_along_row_grade": 0.027415117572795626,
+   "mode": "parallel_contour",
+   "name": "X15",
+   "npv_vs_A": -286.43910832467293,
+   "portfolio": "coppice_biochar",
+   "score": -278.488609894675,
+   "strip_fraction": 0.0,
+   "tree_fraction": 0.10119047619047619,
+   "tree_fraction_nominal": 0.1,
+   "violations": []
+  },
+  {
+   "alley_m": 30.0,
+   "carbon": 0.25721438391804274,
+   "habitat": "none",
+   "mean_along_row_grade": 0.023541285925677207,
+   "mode": "parallel_contour",
+   "name": "X16",
+   "npv_vs_A": -401.5330958721282,
+   "portfolio": "nut_feed_permanent",
+   "score": -388.672376676226,
+   "strip_fraction": 0.0,
+   "tree_fraction": 0.14285714285714285,
+   "tree_fraction_nominal": 0.14285714285714285,
+   "violations": []
+  },
+  {
+   "alley_m": 30.0,
+   "carbon": 0.2542323430499732,
+   "habitat": "none",
+   "mean_along_row_grade": 0.023541285925677207,
+   "mode": "parallel_contour",
+   "name": "X17",
+   "npv_vs_A": -401.85641286461595,
+   "portfolio": "feed_silvopasture",
+   "score": -389.1447957121173,
+   "strip_fraction": 0.0,
+   "tree_fraction": 0.14285714285714285,
+   "tree_fraction_nominal": 0.14285714285714285,
+   "violations": []
+  },
+  {
+   "alley_m": 30.0,
+   "carbon": 0.2354011046700226,
+   "habitat": "none",
+   "mean_along_row_grade": 0.023541285925677207,
+   "mode": "parallel_contour",
+   "name": "X18",
+   "npv_vs_A": -403.71619343680453,
+   "portfolio": "mixed_food_feed",
+   "score": -391.9461382033034,
+   "strip_fraction": 0.0,
+   "tree_fraction": 0.14285714285714285,
+   "tree_fraction_nominal": 0.14285714285714285,
+   "violations": []
+  },
+  {
+   "alley_m": 30.0,
+   "carbon": 0.2206406552023717,
+   "habitat": "none",
+   "mean_along_row_grade": 0.023541285925677207,
+   "mode": "parallel_contour",
+   "name": "X19",
+   "npv_vs_A": -404.95039555596304,
+   "portfolio": "coppice_and_fruit",
+   "score": -393.9183627958445,
+   "strip_fraction": 0.0,
+   "tree_fraction": 0.14285714285714285,
+   "tree_fraction_nominal": 0.14285714285714285,
+   "violations": []
+  },
+  {
+   "alley_m": 30.0,
+   "carbon": 0.2206406552023717,
+   "habitat": "none",
+   "mean_along_row_grade": 0.023541285925677207,
+   "mode": "parallel_contour",
+   "name": "X20",
+   "npv_vs_A": -404.95039555596304,
+   "portfolio": "coppice_biochar",
+   "score": -393.9183627958445,
+   "strip_fraction": 0.0,
+   "tree_fraction": 0.14285714285714285,
+   "tree_fraction_nominal": 0.14285714285714285,
+   "violations": []
+  },
+  {
+   "alley_m": 45.0,
+   "carbon": 0.2729566317390589,
+   "habitat": "pollinator_strips",
+   "mean_along_row_grade": 3.0612767223120124e-18,
+   "mode": "true_contour",
+   "name": "X21",
+   "npv_vs_A": -341.34822816324197,
+   "portfolio": "nut_feed_permanent",
+   "score": -327.70039657628905,
+   "strip_fraction": 0.08,
+   "tree_fraction": 0.10119047619047619,
+   "tree_fraction_nominal": 0.1,
+   "violations": []
+  },
+  {
+   "alley_m": 45.0,
+   "carbon": 0.14335678057072773,
+   "habitat": "pollinator_understory",
+   "mean_along_row_grade": 3.0612767223120124e-18,
+   "mode": "true_contour",
+   "name": "X22",
+   "npv_vs_A": -299.00576027710997,
+   "portfolio": "nut_feed_permanent",
+   "score": -291.8379212485736,
+   "strip_fraction": 0.0,
+   "tree_fraction": 0.10119047619047619,
+   "tree_fraction_nominal": 0.1,
+   "violations": []
+  },
+  {
+   "alley_m": 45.0,
+   "carbon": 0.26971335954651143,
+   "habitat": "pollinator_strips",
+   "mean_along_row_grade": 3.0612767223120124e-18,
+   "mode": "true_contour",
+   "name": "X23",
+   "npv_vs_A": -341.6393282716567,
+   "portfolio": "feed_silvopasture",
+   "score": -328.15366029433113,
+   "strip_fraction": 0.08,
+   "tree_fraction": 0.10119047619047619,
+   "tree_fraction_nominal": 0.1,
+   "violations": []
+  },
+  {
+   "alley_m": 45.0,
+   "carbon": 0.14034180864420498,
+   "habitat": "pollinator_understory",
+   "mean_along_row_grade": 3.0612767223120124e-18,
+   "mode": "true_contour",
+   "name": "X24",
+   "npv_vs_A": -299.32547257341935,
+   "portfolio": "feed_silvopasture",
+   "score": -292.3083821412091,
+   "strip_fraction": 0.0,
+   "tree_fraction": 0.10119047619047619,
+   "tree_fraction_nominal": 0.1,
+   "violations": []
+  }
+ ],
+ "success.json": {
+  "criteria": {
+   "S1_carbon_positive_all_draws": true,
+   "S2_breakeven_central": false,
+   "S3_establishment_survival": true,
+   "S4_water_not_worse": true,
+   "S5_integrity": true,
+   "S6_balances_close": true
+  },
+  "definitions": {
+   "S1_carbon_positive_all_draws": "reversal-adjusted, leakage-net removal > 0 at the final horizon in every draw",
+   "S2_breakeven_central": "cumulative discounted cash vs A turns positive by year 25 (central draw, zero effects)",
+   "S3_establishment_survival": "mean establishment survival >= 0.80 in every year and draw (before replanting)",
+   "S4_water_not_worse": "surface outflow as a share of water reaching the field not above A by more than 0.5 percentage points in any draw",
+   "S5_integrity": "no landscape rule violations; species pass the regional gate",
+   "S6_balances_close": "water, carbon and nitrogen balances close in every run"
+  },
+  "detail": {
+   "best_net_tCO2e": 0.3973276718518816,
+   "breakeven_year_central": null,
+   "max_outflow_share_change": -0.005470276747570506,
+   "min_establishment_survival": 1.0,
+   "upfront_support_for_year25_breakeven_usd": 298.25255563320655,
+   "upfront_support_per_row_ha_usd": 7017.707191369565,
+   "worst_net_tCO2e": 0.24559831570658064
+  },
+  "failing": [
+   "S2_breakeven_central"
+  ],
+  "verdict": "conditional"
+ },
+ "suitability.json": {
+  "coppice_crop": {
+   "eligible": [
+    [
+     "willow_sandbar",
+     "marginal aridity: run-on/snow-trap rows only"
+    ],
+    [
+     "hazel_coppice",
+     "marginal aridity: run-on/snow-trap rows only; invasive status unknown for northern_rockies_valleys: verify"
+    ]
+   ],
+   "rejected": [
+    [
+     "willow_heartleaf",
+     "aridity 0.49 below species floor 0.8"
+    ],
+    [
+     "dogwood_redosier",
+     "aridity 0.49 below species floor 0.6"
+    ]
+   ]
+  },
+  "cover_legume": {
+   "eligible": [
+    [
+     "clover_white",
+     "marginal aridity: run-on/snow-trap rows only"
+    ],
+    [
+     "vetch_hairy",
+     "invasive status unknown for northern_rockies_valleys: verify"
+    ],
+    [
+     "prairie_clover",
+     "suitable"
+    ]
+   ],
+   "rejected": []
+  },
+  "fixer_tree": {
+   "eligible": [
+    [
+     "buffaloberry",
+     "suitable"
+    ],
+    [
+     "ceanothus_nj",
+     "invasive status unknown for northern_rockies_valleys: verify"
+    ],
+    [
+     "ceanothus_snowbrush",
+     "suitable"
+    ],
+    [
+     "leadplant",
+     "invasive status unknown for northern_rockies_valleys: verify"
+    ]
+   ],
+   "rejected": [
+    [
+     "alder_speckled",
+     "aridity 0.49 below species floor 0.8"
+    ],
+    [
+     "false_indigo",
+     "listed invasive elsewhere and unassessed in northern_rockies_valleys: precautionary exclusion"
+    ],
+    [
+     "caragana",
+     "invasive-listed in northern_rockies_valleys (listed_some_jurisdictions); needs written override"
+    ],
+    [
+     "locust_black",
+     "invasive-listed in northern_rockies_valleys (listed_some_jurisdictions); needs written override"
+    ]
+   ]
+  },
+  "tree_crop": {
+   "eligible": [
+    [
+     "hazel_hyb",
+     "marginal aridity: run-on/snow-trap rows only"
+    ],
+    [
+     "walnut_black",
+     "marginal aridity: run-on/snow-trap rows only; invasive status unknown for northern_rockies_valleys: verify"
+    ],
+    [
+     "pecan_northern",
+     "marginal aridity: run-on/snow-trap rows only; invasive status unknown for northern_rockies_valleys: verify; at hardiness limit"
+    ],
+    [
+     "oak_bur",
+     "suitable"
+    ],
+    [
+     "honeylocust_thornless",
+     "invasive status unknown for northern_rockies_valleys: verify"
+    ],
+    [
+     "mulberry_red",
+     "invasive status unknown for northern_rockies_valleys: verify; at hardiness limit"
+    ],
+    [
+     "persimmon_am",
+     "marginal aridity: run-on/snow-trap rows only; invasive status unknown for northern_rockies_valleys: verify; at hardiness limit"
+    ],
+    [
+     "apple_hardy",
+     "marginal aridity: run-on/snow-trap rows only"
+    ],
+    [
+     "saskatoon",
+     "suitable"
+    ],
+    [
+     "chokecherry",
+     "suitable"
+    ]
+   ],
+   "rejected": [
+    [
+     "chestnut_hyb",
+     "aridity 0.49 below species floor 0.6"
+    ],
+    [
+     "mulberry_white",
+     "listed invasive elsewhere and unassessed in northern_rockies_valleys: precautionary exclusion"
+    ],
+    [
+     "elderberry",
+     "aridity 0.49 below species floor 0.6"
+    ]
+   ]
+  }
+ },
+ "verification.json": {
+  "LG12_species_gate_pass": true,
+  "LG1_regression_hook": "see tests/test_landscape.py::test_v050_golden",
+  "NG1_integrity_rules_pass": true,
+  "S_all_balances_close": true,
+  "finalists_robustly_ranked": true
+ },
+ "water_july_alley_soil_mm.json": {
+  "A": {
+   "central": -3.555533292831296e-16,
+   "dry": 1.9145179269091576e-16,
+   "wet": 3.00852817085725e-16
+  },
+  "design": {
+   "central/assumed_effects": -1.1411034001445315e-16,
+   "central/zero_effect": -3.4993837604432313e-16,
+   "dry/assumed_effects": 3.803678000481772e-17,
+   "dry/zero_effect": 1.0650298401348966e-16,
+   "wet/assumed_effects": 3.803678000481774e-17,
+   "wet/zero_effect": 7.607356000963529e-18
+  }
+ }
+}

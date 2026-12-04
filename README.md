@@ -66,6 +66,8 @@ python3 -m contour.monitor_check --run runs/hall --observations my_observations.
 
 The pipeline runs field → classify → screen → robust confirmation → success test → implementation plan and monitoring. It writes a report, nursery stock counts and a planting calendar, stratified sampling points, and yearly prediction envelopes (`predictions.csv`). Field observations are checked against those envelopes as on_track, watch or off_track. The specification and invariants are in [docs/LANDSCAPE_SPEC.md](docs/LANDSCAPE_SPEC.md).
 
+To score a layout you choose yourself, add `"layout_override": {"mode": "parallel_contour", "alley_m": 30}` to the site file (`mode` is `parallel_contour`, `true_contour` or `straight`; straight rows also take `bearing_deg`; `row_m` is optional). The designer skips its geometry search, still picks the tree-crop mix and native habitat for that layout, and runs the same 40-year confirmation, so the result compares directly with a searched design. Alley width must still be a whole number of machinery passes.
+
 Four real fields are included, each about 10–13 ha. They use USGS 3DEP lidar, NLCD 2021, USDA SSURGO, NOAA 1991–2020 normals and NOAA hourly wind, with locations anonymized to county. Rendered reports are in `examples/landscapes/`.
 
 | Field | Class | Chosen design | Worst-case net carbon, 40 yr* | Under Verra VMD0054** | Verdict |

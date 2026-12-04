@@ -122,7 +122,8 @@ def build(run, name, created=None):
                     'claim_class': str(manifest.get('claim_class', 'simulated')),
                     'manifest_sha256': manifest_sha},
         'extensions': {'contour': {
-            'design': {k: best[k] for k in ('name', 'mode', 'alley_m', 'strip_fraction', 'habitat', 'fixers') if k in best},
+            'design': {k: best[k] for k in ('name', 'mode', 'alley_m', 'strip_fraction', 'habitat', 'fixers',
+                                           'layout_source') if k in best},
             'bearing_deg': m.get('bearing_deg'), 'row_m': m.get('row_m'),
             'classification': {k: cls[k] for k in ('design_family', 'slope_class', 'land_cover', 'region') if k in cls},
             'verdict': success.get('verdict'), 'failing': success.get('failing', []),
