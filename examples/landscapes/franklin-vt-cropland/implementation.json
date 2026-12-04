@@ -13,6 +13,7 @@
       "coppice_interval_yr": null,
       "first_harvest_year": 5,
       "full_bearing_year": 17,
+      "native_to_region": false,
       "plants": 152,
       "share_of_row": 0.233,
       "species": "chestnut_hyb"
@@ -22,6 +23,7 @@
       "coppice_interval_yr": null,
       "first_harvest_year": 3,
       "full_bearing_year": 7,
+      "native_to_region": true,
       "plants": 756,
       "share_of_row": 0.233,
       "species": "chokecherry"
@@ -31,6 +33,7 @@
       "coppice_interval_yr": null,
       "first_harvest_year": 4,
       "full_bearing_year": 8,
+      "native_to_region": false,
       "plants": 756,
       "share_of_row": 0.233,
       "species": "saskatoon"
@@ -39,6 +42,7 @@
       "common": "Speckled alder",
       "first_harvest_year": null,
       "full_bearing_year": null,
+      "native_to_region": true,
       "plants": 652,
       "share_of_row": 0.3,
       "species": "alder_speckled"

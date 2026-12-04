@@ -63,7 +63,7 @@
       "value": 1195.84
     }
   ],
-  "created": "2026-11-14",
+  "created": "2026-12-03",
   "crs": "EPSG:4326",
   "extensions": {
     "contour": {
@@ -99,11 +99,11 @@
   },
   "generator": {
     "tool": "Contour Alley Designer",
-    "version": "0.6.3"
+    "version": "0.7.0"
   },
   "integrity": {
     "algorithm": "sha256",
-    "content_sha256": "3ce0f735e8291c2ad504b5786b5611a6fa8f231c2841788c09868cf76c83b29f"
+    "content_sha256": "a576861fd28ab9d491052514d051f720d3a0577e87f90e734028d24a595e717b"
   },
   "land_package": "1.0",
   "layers": {},
@@ -116,15 +116,15 @@
   },
   "receipt": {
     "claim_class": "simulated",
-    "manifest_sha256": "0a62c68f1ff69c94a190a70501978f7be5ce1cea6bda395fcb987887869bd2c1",
+    "manifest_sha256": "6686e72dfe2d69e1847258e39254209bdeb3bade4967ad7cec292e3297c25564",
     "model": "contour.designer",
-    "version": "0.6.3"
+    "version": "0.7.0"
   },
   "sources": {
     "contour-alley-designer": {
       "license": "Apache-2.0",
       "notes": "Every figure is simulated. monthly bucket hydrology; no irrigation, groundwater or event hydraulics; illustrative shelter, competition and snow-trap effects (zero-effect runs are the control); species yields, prices, bearing ages, hardiness and invasive statuses are REVIEW REQUIRED; hardiness from a monthly-normal proxy, not the USDA map; wind rose from modal hourly directions, a coarse proxy; no calibration against field measurements.",
-      "title": "Contour Alley Designer 0.6.3",
+      "title": "Contour Alley Designer 0.7.0",
       "url": "https://github.com/viridisconservation/contour-alley-designer"
     },
     "cost-share-schedule": {
