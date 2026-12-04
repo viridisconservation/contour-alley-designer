@@ -13,6 +13,7 @@
       "coppice_interval_yr": null,
       "first_harvest_year": 3,
       "full_bearing_year": 7,
+      "native_to_region": true,
       "plants": 597,
       "share_of_row": 0.233,
       "species": "chokecherry"
@@ -22,6 +23,7 @@
       "coppice_interval_yr": null,
       "first_harvest_year": 4,
       "full_bearing_year": 8,
+      "native_to_region": true,
       "plants": 597,
       "share_of_row": 0.233,
       "species": "saskatoon"
@@ -31,6 +33,7 @@
       "coppice_interval_yr": null,
       "first_harvest_year": 5,
       "full_bearing_year": 10,
+      "native_to_region": false,
       "plants": 120,
       "share_of_row": 0.233,
       "species": "persimmon_am"
@@ -39,6 +42,7 @@
       "common": "Silver buffaloberry",
       "first_harvest_year": null,
       "full_bearing_year": null,
+      "native_to_region": true,
       "plants": 768,
       "share_of_row": 0.3,
       "species": "buffaloberry"
