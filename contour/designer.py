@@ -253,9 +253,15 @@ def base_parameters(site, cls, rule, fixers):
     return validate(merge({'soil': {'soc_decay_yr': k}}, P)), clim, wind
 
 
-def design(site_path, output, log=print):
+def design(site_path, output, log=print, layout_override=None):
+    """layout_override: an owner-set layout to apply to this run, as the site key of the same name would
+    (used by consultation runs to score several layouts on one unchanged site file)."""
     site_path = Path(site_path)
     site = json.loads(site_path.read_text())
+    if layout_override is not None:
+        if 'layout_override' in site:
+            raise ValueError('the site file already sets layout_override; it cannot be given twice')
+        site['layout_override'] = layout_override
     if set(site) - SITE_KEYS or not REQUIRED <= set(site):
         raise ValueError(f'site keys must be within {sorted(SITE_KEYS)} and include {sorted(REQUIRED)}')
     override = parse_layout_override(site)

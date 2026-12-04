@@ -56,6 +56,12 @@ The tree crops follow J. R. Smith's *Tree Crops* (1929): nuts and fruit for peop
 | SN2 | The nursery stock in `implementation.json` (`native_to_region`) and the report's species table carry the flag for the site's region, for every species planted, fixers included. | `test_SN2_*` |
 | SN3 | The flag describes; it does not choose. Suitability, mixes and every model number are unchanged (the native-grassland rule already used `native_regions`). | `test_SN2_stock_and_table_carry_the_flag_and_SN3_nothing_else_moves` |
 | SN4 | A species file without the flag still loads; what it cannot state is reported as "not stated", never as "not native". | `test_SN4_file_without_the_flag_still_loads` |
+| CR1 | Consultation run file (`ViridisConsultationRun-1`): the file names the engine version, and a different installed version is refused. | `test_CR1_version_pin` |
+| CR2 | The site file and every file it names are hashed into `run_record.json`; hashes given in the run file must match or nothing runs. | `test_CR2_*` |
+| CR3 | Every layout in the file is a normal designer run, and each summary figure equals the figure in that run's own files. A layout with no `layout_override` is the designer's own search. | `test_CR3_*` |
+| CR4 | A consultation writes to a new directory only. A failed layout is recorded with its error, the others still run, and the command exits non-zero. | `test_CR4_*` |
+| CR5 | The same run file, inputs and version give the same summary and run files byte for byte on one machine; the Land Package date comes from the run file. | `test_CR5_same_run_file_same_bytes` |
+| CR6 | The run file is strict: unknown keys refused, unique file-safe layout ids, the site named by path. It holds no coordinates and no owner details. | `test_CR6_*` |
 | NG1 | On native grassland: tree cover is capped at 5%; there is no fertilizer, no sown cover and no tillage establishment; ecological review (remnant prairie, grassland birds) is required. A violating design is rejected, not penalized. | `check_design`; `test_native_grassland_integrity` |
 | LO1 | Owner-set layout: the optional site key `layout_override` holds `mode` (`parallel_contour`, `true_contour` or `straight`), `alley_m`, optional `row_m` (default: the site's `row_m`, else 5) and, for straight rows only, `bearing_deg` (row direction, degrees clockwise from north, 0 ≤ b < 180). Any other shape is refused before an output directory exists. | `test_LO1_*` |
 | LO2 | CA1 holds for an owner-set layout: `alley_m` is a whole multiple of `machinery_m`. | `test_LO2_alley_is_machinery_multiple` |
@@ -130,3 +136,13 @@ A layout the search would not have proposed for this landscape (for example stra
 - **Juglone:** walnut allelopathy is flagged but not modeled.
 - **NLCD grassland:** NLCD "grassland/herbaceous" does not establish native status. That needs a field survey.
 - **Tree Crops manuscript:** the owner-referenced manuscript *Advancing Russell Smith's Vision* was not available. The palette follows Smith (1929) in general terms only.
+
+## Consultation runs
+
+A study that compares several layouts on one field is saved as a run file and repeated with one command:
+
+```sh
+python3 -m contour.consultation --run-file configs/consultation-franklin-vt-example.json --output runs/franklin-study --jobs 2
+```
+
+The output directory holds one ordinary designer run per layout, `summary.json` and `summary.md` (one row per layout: tree share, hedge, plants, worst-case net carbon, verdict), and `run_record.json` (the run file, engine version and input hashes). A study for someone else's land keeps their site file and field grid outside this repository; the run file names them by path and the record keeps only their hashes (CR1 to CR6).
