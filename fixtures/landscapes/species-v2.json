@@ -71,14 +71,11 @@
     "tree_crop"
    ],
    "fixation": "none",
-   "native_regions": [
-    "northeast",
-    "central_plains"
-   ],
+   "native_regions": [],
    "native": {
-    "northeast": true,
+    "northeast": false,
     "northern_rockies_valleys": false,
-    "central_plains": true
+    "central_plains": false
    },
    "invasive_status": {
     "northeast": "not_listed",
@@ -109,7 +106,8 @@
     "price_usd_t",
     "yield_t_ha_yr"
    ],
-   "plants_per_ha_row": 1640
+   "plants_per_ha_row": 1640,
+   "native_basis": "Hybrid of American and European hazelnut: not a native taxon, so native is false in every region (corrected in 0.7.0). American hazelnut itself is not yet in this file."
   },
   {
    "id": "walnut_black",

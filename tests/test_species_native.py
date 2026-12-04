@@ -47,6 +47,12 @@ class File(unittest.TestCase):
                          (True, True, False, False))
         self.assertIs(is_native(by['saskatoon'], 'northern_rockies_valleys'), True)
 
+    def test_SN1_no_hybrid_is_called_native(self):
+        for s in load_species_v2(SPECIES)['species']:
+            if s['common'].lower().startswith('hybrid') or s['id'].endswith('_hyb'):
+                self.assertEqual(s['native_regions'], [], s['id'])
+                self.assertFalse(any(s['native'].values()), s['id'])
+
     def test_SN1_broken_flags_do_not_load(self):
         def missing_region(t): del t['species'][0]['native']['northeast']
         def not_bool(t): t['species'][0]['native']['northeast'] = 'yes'
