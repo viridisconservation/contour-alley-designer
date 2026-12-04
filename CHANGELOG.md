@@ -1,0 +1,32 @@
+# Changelog
+
+All notable changes to Contour Alley Designer. Versions follow [semantic versioning](https://semver.org/); while the major version is 0, a minor release can add features and a patch release fixes things.
+
+## 0.7.0 (2026-12-04)
+
+Owner-set layouts, perimeter hedges and repeatable studies. With none of the new keys in a site file, a design run gives the same numbers as 0.6.4, apart from the hazelnut fix below; the report looks different (new map, new species column).
+
+### Added
+- **Owner-set layout** (`layout_override` site key, LO1 to LO8). A site file can pin the layout: mode, alley width, row width and, for straight rows, bearing. The designer skips the geometry search, still chooses the tree-crop mix and native habitat on that layout, and runs the same full 40-year confirmation, so the result compares with any searched design. Bad overrides are refused before any output is written. The override and any exceptions it makes to the landscape rule are recorded in `manifest.json` and `rules.json`. Native-grassland rules and the species gate cannot be overridden. (#17)
+- **Perimeter hedge layout** (`layout_override` mode `perimeter_hedge`, HG1 to HG6, LE7). A permanent belt on the outer field edge at an owner-set width, alone or framing alley rows (`with_alleys`). Hedge cells are tree-row cells, so the same mixes and the same screen and confirm stages score it. Every hedge run checks permanence. The Land Package carries a hedgerow link (width and area, no geometry) and two claims. (#18)
+- **Default hedge widths scale with the land** (`hedge_width_range`, HW1 to HW3). The least, default and widest hedge are the rings that take 5%, 12.5% and 30% of a square of equal area, in 5 m steps from 5 to 200 m. A 10 ha field is offered 5 to 25 m. A hedge with no width takes the default and the run records it; a width outside the range is allowed and listed as an exception. (#19)
+- **Smooth design map in the report** (RD1 to RD6). The map draws what will be planted: tree rows at true width, the hedge as a band inside the field outline, 2 m elevation contours, a scale bar in metres and feet, and a north arrow. One self-contained SVG, standard library only, identical bytes for the same design. (#20)
+- **Native flag by region for every species** (SN1 to SN4). `species-v2.json` states native true or false for each region, checked when the file loads. Nursery stock in `implementation.json` carries `native_to_region`, and the report's species table has a "Native to this region" column. The flag describes and does not choose: suitability, mixes and every model number are unchanged. (#21)
+- **Consultation run file** (`python3 -m contour.consultation`, CR1 to CR6). One JSON file names the site, the layouts to score and the engine version, and reproduces a study end to end: one ordinary designer run per layout plus `summary.json`, `summary.md` and `run_record.json` with input hashes. A different installed engine version is refused. `configs/consultation-franklin-vt-example.json` scores eight layouts on the shipped Franklin County example field. (#22)
+- README section on where the designer fits in the chain of tools, from field alley crops through VergeCommon to DFM. (#16)
+- `CHANGELOG.md`, and a test that every declared version agrees with the package version.
+
+### Fixed
+- Hybrid hazelnut (American x European) is no longer flagged native in the Northeast and Central Plains. A hybrid with European parentage is not a native taxon. This affects native-grassland runs in those two regions only, where it is no longer admitted.
+
+### Notes
+- The shipped example run file is pinned to engine 0.7.0, so it runs only on this release.
+- The four reports under `examples/landscapes/` are the recorded 0.6.3 outputs and still show the older map.
+
+## 0.6.4 (2026-11-22)
+
+- `contour-alley-mcp --help` and `--version`.
+- SPDX license metadata and PyPI install instructions.
+- Release workflow publishes to PyPI and the MCP Registry from a version tag with no stored tokens.
+
+Earlier releases are recorded in the git history and tags.
