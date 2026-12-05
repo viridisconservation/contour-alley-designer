@@ -12,6 +12,7 @@ Routes (all JSON):
     POST /v1/sites                             a site bundle  -> {"site_id": ...}
     POST /v1/preview                           {"site_id", "layout"} -> ContourPreview-1
     POST /v1/jobs                              {"site_id", "name", "layouts", "date"?} -> ContourJobStatus-1
+    GET  /v1/sites/<site_id>/options           ContourEasyOptions-1: up to three ready layouts with previews
     GET  /v1/jobs/<job_id>                     ContourJobStatus-1
     GET  /v1/jobs/<job_id>/receipt             ContourReceipt-1, once the job has finished
     GET  /v1/jobs/<job_id>/layouts/<id>/report the layout's report.html
@@ -51,6 +52,7 @@ from pathlib import Path
 from . import __version__
 from . import consultation
 from .designer import SITE_KEYS, prepare
+from .easy import options as easy_options
 from .landscape import hedge_width_range
 from .preview import preview
 
@@ -182,6 +184,18 @@ class Service:
                 'field_area_ha': area, 'field_cells': len(field.active_cells()), 'cell_m': field.cell_m,
                 'landscape': {k: ctx['cls'][k] for k in ('slope_class', 'aridity_class', 'land_cover', 'design_family') if k in ctx['cls']},
                 'modes': list(ctx['rule'].get('modes', [])), 'hedge_width_range': hedge_width_range(area)}
+
+    def options(self, sid):
+        """Ready layouts for a site (EZ1 to EZ6), computed once and kept beside the site (SV1, SV2)."""
+        site_path = self.site_path(sid)
+        kept = site_path.parent / 'options.json'
+        if kept.is_file():
+            return json.loads(kept.read_text())
+        out = easy_options(site_path)
+        tmp = kept.with_suffix('.tmp-%d' % threading.get_ident())
+        tmp.write_text(_canonical(out))
+        tmp.replace(kept)
+        return out
 
     # ---- preview (SV1) ---------------------------------------------------------------------------------
     def preview(self, body):
@@ -348,6 +362,8 @@ def make_handler(service, token):
             if method == 'POST' and parts == ['jobs']:
                 status, created = service.submit(self._body())
                 return (202 if created else 200), status
+            if method == 'GET' and len(parts) == 3 and parts[0] == 'sites' and parts[2] == 'options':
+                return 200, service.options(parts[1])
             if method == 'GET' and len(parts) == 2 and parts[0] == 'jobs':
                 return 200, service.status(parts[1])
             if method == 'GET' and len(parts) == 3 and parts[0] == 'jobs' and parts[2] == 'receipt':
