@@ -4,7 +4,7 @@
  "date": "2026-12-03",
  "engine": {
   "name": "contour-alley-designer",
-  "version": "0.6.4"
+  "version": "0.7.0"
  },
  "site": "site-franklin-vt-cropland.json",
  "notes": "The shipped public example field. Four alley layouts and four perimeter-hedge layouts, each scored by the same 40-year confirmation.",

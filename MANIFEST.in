@@ -1,4 +1,4 @@
-include LICENSE NOTICE README.md llms.txt AGENTS.md server.json
+include LICENSE NOTICE README.md CHANGELOG.md llms.txt AGENTS.md server.json
 include tools/bundle_mcp_data.py
 recursive-include configs *.json
 recursive-include fixtures *

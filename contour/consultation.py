@@ -7,7 +7,7 @@ designer run, so a consultation is the same calculation a landowner would run, s
 repeated next year or extended to the next field.
 
     {"schema": "ViridisConsultationRun-1", "name": "...", "date": "2026-12-03",
-     "engine": {"name": "contour-alley-designer", "version": "0.6.4"},
+     "engine": {"name": "contour-alley-designer", "version": "0.7.0"},
      "site": "site-franklin-vt-cropland.json",
      "layouts": [{"id": "searched"},
                  {"id": "contour-30", "layout_override": {"mode": "parallel_contour", "alley_m": 30}}]}
