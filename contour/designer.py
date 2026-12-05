@@ -258,9 +258,10 @@ def base_parameters(site, cls, rule, fixers):
     return validate(merge({'soil': {'soc_decay_yr': k}}, P)), clim, wind
 
 
-def design(site_path, output, log=print, layout_override=None):
-    """layout_override: an owner-set layout to apply to this run, as the site key of the same name would
-    (used by consultation runs to score several layouts on one unchanged site file)."""
+def prepare(site_path, layout_override=None):
+    """Everything a run settles before it simulates: the site, the field, the landscape class, the rule as
+    it applies, and the owner-set layout built once. Writes nothing. The designer and the layout preview
+    both start here, so a preview and a scored run of one layout are the same geometry (PV1)."""
     site_path = Path(site_path)
     site = json.loads(site_path.read_text())
     if layout_override is not None:
@@ -272,8 +273,6 @@ def design(site_path, output, log=print, layout_override=None):
     override = parse_layout_override(site)
     base = site_path.parent.parent if site_path.parent.name == 'configs' else site_path.parent
     site['_base'] = base
-    out = Path(output)
-    out.mkdir(parents=True, exist_ok=False)
     field = load_json(base / site['field'])
     site['_field'] = field
     clim = json.loads((base / site['climate_normals']).read_text())
@@ -292,13 +291,9 @@ def design(site_path, output, log=print, layout_override=None):
             override = dict(override, hedge_width_source='owner_set')
     if override:
         # build the owner's layout once, so the rule sees its real tree cover (a hedge has no nominal share)
-        try:
-            pinned, _ = build_layout(field, cls, override['mode'], override['alley_m'], override['row_m'],
-                                     site['machinery_m'], 0.0, 'X', override['bearing_deg'],
-                                     override if override['mode'] == HEDGE_MODE else None)
-        except ValueError:
-            out.rmdir()
-            raise
+        pinned, _ = build_layout(field, cls, override['mode'], override['alley_m'], override['row_m'],
+                                 site['machinery_m'], 0.0, 'X', override['bearing_deg'],
+                                 override if override['mode'] == HEDGE_MODE else None)
         rule = override_rule(rule, override, cls, pinned.metrics['tree_cells'] / pinned.metrics['field_cells'])
         if hedge_range:
             rule['hedge_width_range'] = hedge_range
@@ -306,6 +301,16 @@ def design(site_path, output, log=print, layout_override=None):
                 rule['owner_set_exceptions'].append(
                     f"hedge width {override['hedge_width_m']:g} m is outside the default range for a field this size "
                     f"({hedge_range['min_m']:g} to {hedge_range['max_m']:g} m)")
+    return {'site': site, 'base': base, 'field': field, 'cls': cls, 'rule': rule, 'override': override, 'pinned': pinned}
+
+
+def design(site_path, output, log=print, layout_override=None):
+    """layout_override: an owner-set layout to apply to this run, as the site key of the same name would
+    (used by consultation runs to score several layouts on one unchanged site file)."""
+    ctx = prepare(site_path, layout_override)          # raises before any output directory exists
+    site, base, field, cls, rule, override, pinned = (ctx[k] for k in ('site', 'base', 'field', 'cls', 'rule', 'override', 'pinned'))
+    out = Path(output)
+    out.mkdir(parents=True, exist_ok=False)
     log(f"[{site['name']}] {cls['design_family']} | grade {cls['smoothed_grade']:.3f} | P/PET {cls['aridity_p_over_pet']:.2f} "
         f"| zone~{cls['hardiness_zone_proxy']} | snow months {cls['snow_months']}")
     native_planting = bool(override) and override.get('planting') == 'native'
