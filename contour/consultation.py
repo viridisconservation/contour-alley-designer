@@ -23,6 +23,14 @@ Invariants
        is recorded with its error and the command exits non-zero.
   CR5  Reproducible. The same run file, inputs and version give the same summary.json and the same
        run files, byte for byte, on the same machine: the Land Package date comes from the run file.
+  JR1  A job has an id made from the run file, the input hashes and the engine version. The same job
+       always has the same id; any change to a layout, an input or the engine gives another.
+  JR2  status.json exists from the start and names every layout as queued, running, done or failed,
+       so a caller can show progress. It ends as done or failed.
+  JR3  receipt.json is the one file an app imports: the summary row and the Land Package of every
+       layout that passed, with the hash of each report. It holds no coordinates.
+  JR4  A layout that failed is in the receipt with its error and no package.
+  JR5  status.json and receipt.json are deterministic: no clock, no machine name.
   CR6  The run file is strict: unknown keys are refused, layout ids are unique file-safe names, and the
        site is named by path. It holds no coordinates and no owner details; inputs that belong to a
        client stay where the client's files live and are only hashed.
@@ -159,8 +167,22 @@ def summarize(run_dir):
     }
 
 
+def job_id(spec, hashes):
+    """JR1: the id of a job, from what it will compute."""
+    body = json.dumps({'run_file': {k: v for k, v in spec.items() if k not in ('notes', 'inputs_sha256')},
+                       'inputs_sha256': hashes, 'engine': [ENGINE, __version__]}, sort_keys=True, separators=(',', ':'))
+    return 'job-' + hashlib.sha256(body.encode()).hexdigest()[:24]
+
+
+def _status(out, jid, spec, states, state):
+    done = sum(1 for s in states.values() if s['state'] in ('done', 'failed'))
+    _dump(out / 'status.json', {'schema': 'ContourJobStatus-1', 'job_id': jid, 'state': state, 'done': done, 'total': len(states),
+                                'layouts': [{'id': lay['id'], **states[lay['id']]} for lay in spec['layouts']]})
+
+
 def run(run_file, output, jobs=1, log=print):
-    """Run every layout in the run file and write summary.json, summary.md and run_record.json."""
+    """Run every layout in the run file and write summary.json, summary.md, run_record.json, status.json
+    and receipt.json."""
     spec, site_path = load_run_file(run_file)
     hashes = input_hashes(site_path)
     for key, want in (spec.get('inputs_sha256') or {}).items():
@@ -170,11 +192,30 @@ def run(run_file, output, jobs=1, log=print):
     out.mkdir(parents=True, exist_ok=False)                                   # CR4
     work = [(str(site_path), str(out / lay['id']), lay.get('layout_override'), spec['date']) for lay in spec['layouts']]
     log(f"[{spec['name']}] {len(work)} layout(s), {jobs} at a time")
+    jid = job_id(spec, hashes)
+    states = {lay['id']: {'state': 'queued', 'error': None} for lay in spec['layouts']}
+
+    def finished(i, err):                                                     # JR2: status follows each layout
+        ok = err is None
+        states[spec['layouts'][i]['id']] = {'state': 'done' if ok else 'failed', 'error': err}
+        if i + 1 < len(work) and jobs == 1:
+            states[spec['layouts'][i + 1]['id']]['state'] = 'running'
+        _status(out, jid, spec, states, 'running')
+    errors = []
     if jobs > 1:
+        for lay in spec['layouts']:
+            states[lay['id']]['state'] = 'running'
+        _status(out, jid, spec, states, 'running')
         with ProcessPoolExecutor(max_workers=jobs) as pool:
-            errors = list(pool.map(_one, work))
+            for i, err in enumerate(pool.map(_one, work)):
+                errors.append(err)
+                finished(i, err)
     else:
-        errors = [_one(w) for w in work]
+        states[spec['layouts'][0]['id']]['state'] = 'running'
+        _status(out, jid, spec, states, 'running')
+        for i, w in enumerate(work):
+            errors.append(_one(w))
+            finished(i, errors[-1])
     rows = []
     for lay, err in zip(spec['layouts'], errors):
         row = {'id': lay['id'], 'label': lay.get('label', lay['id']), 'error': err}
@@ -193,6 +234,21 @@ def run(run_file, output, jobs=1, log=print):
         'schema': 'ViridisConsultationRecord-1', 'run_file': spec, 'run_file_sha256': _sha(run_file),
         'engine': {'name': ENGINE, 'version': __version__}, 'python': platform.python_version(),
         'inputs_sha256': hashes, 'summary_sha256': _sha(out / 'summary.json')})
+    failed = any(r['error'] for r in rows)
+    receipt = {'schema': 'ContourReceipt-1', 'job_id': jid, 'state': 'failed' if failed else 'done',
+               'name': spec['name'], 'date': spec['date'], 'engine': {'name': ENGINE, 'version': __version__},
+               'claim_class': 'simulated', 'note': summary['note'],
+               'run_file_sha256': _sha(run_file), 'inputs_sha256': hashes, 'layouts': []}
+    for row in rows:                                                          # JR3, JR4
+        run_dir = out / row['id']
+        pkg = run_dir / 'land_package.json'
+        entry = dict(row, land_package=None, files={})
+        if row['error'] is None and pkg.is_file():
+            entry['land_package'] = json.loads(pkg.read_text())
+            entry['files'] = {n: _sha(run_dir / n) for n in ('land_package.json', 'report.html', 'report.md') if (run_dir / n).is_file()}
+        receipt['layouts'].append(entry)
+    _dump(out / 'receipt.json', receipt)
+    _status(out, jid, spec, states, 'failed' if failed else 'done')
     return summary
 
 

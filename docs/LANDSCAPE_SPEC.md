@@ -72,6 +72,11 @@ The tree crops follow J. R. Smith's *Tree Crops* (1929): nuts and fruit for peop
 | PV3 | Preview geometry is in the field grid's own frame, metres east and north of its south-west corner. It holds no coordinates. | `test_PV3_local_frame_only` |
 | PV4 | The preview refuses what the designer refuses, with the same message, and reports the same exceptions. | `test_PV4_same_refusals_as_the_designer` |
 | PV5 | Deterministic, plain JSON. | `test_PV5_deterministic_plain_json` |
+| JR1 | A consultation job's id is made from its run file, input hashes and engine version: the same job, the same id. | `test_JR1_job_id_follows_what_the_job_computes` |
+| JR2 | `status.json` exists from the start, names every layout as queued, running, done or failed, and ends done or failed. | `test_JR2_status_names_every_layout_and_ends_done` |
+| JR3 | `receipt.json` is the one file to import: each passing layout's summary row and Land Package, with report hashes, and no coordinates. | `test_JR3_receipt_is_the_one_file_to_import` |
+| JR4 | A failed layout is in the receipt with its error and no package. | `test_JR2_status_names_every_layout_and_ends_done` |
+| JR5 | Status and receipt are deterministic: no clock, no machine name. | `test_JR5_status_and_receipt_are_deterministic` |
 | NG1 | On native grassland: tree cover is capped at 5%; there is no fertilizer, no sown cover and no tillage establishment; ecological review (remnant prairie, grassland birds) is required. A violating design is rejected, not penalized. | `check_design`; `test_native_grassland_integrity` |
 | LO1 | Owner-set layout: the optional site key `layout_override` holds `mode` (`parallel_contour`, `true_contour` or `straight`), `alley_m`, optional `row_m` (default: the site's `row_m`, else 5) and, for straight rows only, `bearing_deg` (row direction, degrees clockwise from north, 0 ≤ b < 180). Any other shape is refused before an output directory exists. | `test_LO1_*` |
 | LO2 | CA1 holds for an owner-set layout: `alley_m` is a whole multiple of `machinery_m`. | `test_LO2_alley_is_machinery_multiple` |

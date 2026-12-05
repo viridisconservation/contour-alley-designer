@@ -4,6 +4,7 @@ All notable changes to Contour Alley Designer. Versions follow [semantic version
 
 ## Unreleased
 
+- **Job id, status and receipt for consultation runs** (JR1 to JR5). A job's id comes from its run file, input hashes and engine version. `status.json` names each layout as queued, running, done or failed while the job runs. `receipt.json` is the one file an app imports: each layout's summary row and Land Package, with report hashes.
 - **Layout preview** (`python3 -m contour.preview`, PV1 to PV5). Tree share, hedge area, row and outline geometry and the map for any owner-set layout, in under a second and with no simulation. Built by the designer's own setup, so it matches a scored run of the same layout; geometry is in the field's own frame and holds no coordinates.
 - `docs/APP_ENGINE_CONTRACT.md`: what an app can ask of the engine, what comes back and how long it takes.
 - `designer.prepare()` holds the setup a run and a preview share. A run that fails its setup now leaves no empty output directory.

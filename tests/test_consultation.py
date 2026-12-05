@@ -3,6 +3,7 @@ import json
 import sys
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -142,6 +143,70 @@ class Study(unittest.TestCase):
                 self.assertEqual((a / lay['id'] / n).read_bytes(), (b / lay['id'] / n).read_bytes(), (lay['id'], n))
             pkg = json.loads((a / lay['id'] / 'land_package.json').read_text())
             self.assertEqual(pkg['created'], '2026-12-03')               # dated from the run file, not the clock
+
+    def test_JR1_job_id_follows_what_the_job_computes(self):
+        from contour.consultation import job_id
+        spec, site = load_run_file(self.run_file)
+        hashes = input_hashes(site)
+        jid = job_id(spec, hashes)
+        self.assertRegex(jid, r'^job-[0-9a-f]{24}$')
+        self.assertEqual(json.loads((self.td / 'out' / 'receipt.json').read_text())['job_id'], jid)
+        self.assertEqual(json.loads((self.td / 'again' / 'status.json').read_text())['job_id'], jid)
+        self.assertEqual(job_id(dict(spec, notes='a note changes nothing'), hashes), jid)
+        changed = [dict(spec, layouts=spec['layouts'][:2]), dict(spec, date='2026-12-05'),
+                   dict(spec, layouts=[dict(spec['layouts'][1], layout_override={'mode': 'parallel_contour', 'alley_m': 35})])]
+        for other in changed:
+            self.assertNotEqual(job_id(other, hashes), jid)
+        self.assertNotEqual(job_id(spec, dict(hashes, field='0' * 64)), jid)
+
+    def test_JR2_status_names_every_layout_and_ends_done(self):
+        st = json.loads((self.td / 'out' / 'status.json').read_text())
+        self.assertEqual((st['schema'], st['state'], st['done'], st['total']), ('ContourJobStatus-1', 'done', 3, 3))
+        self.assertEqual([(l['id'], l['state'], l['error']) for l in st['layouts']],
+                         [('searched', 'done', None), ('contour-30', 'done', None), ('hedge-5', 'done', None)])
+        seen = []
+        import contour.consultation as c
+        real = c._status
+        with tempfile.TemporaryDirectory() as td, unittest.mock.patch.object(
+                c, '_status', side_effect=lambda out, jid, spec, states, state: (seen.append((state, [states[l['id']]['state'] for l in spec['layouts']])),
+                                                                                 real(out, jid, spec, states, state))):
+            rf = write_run(td, layouts=[LAYOUTS[1], {'id': 'bad', 'layout_override': {'mode': 'parallel_contour', 'alley_m': 12}}])
+            run(rf, Path(td) / 'out', log=lambda *a: None)
+            self.assertEqual(seen, [('running', ['running', 'queued']), ('running', ['done', 'running']),
+                                    ('running', ['done', 'failed']), ('failed', ['done', 'failed'])])
+            final = json.loads((Path(td) / 'out' / 'status.json').read_text())
+            self.assertEqual((final['state'], final['done']), ('failed', 2))
+            self.assertIn('CA1', final['layouts'][1]['error'])
+            # JR4: the failed layout is in the receipt with its error and no package
+            rc = json.loads((Path(td) / 'out' / 'receipt.json').read_text())
+            good, bad = rc['layouts']
+            self.assertEqual(rc['state'], 'failed')
+            self.assertIsNotNone(good['land_package'])
+            self.assertEqual((bad['land_package'], bad['files']), (None, {}))
+            self.assertIn('CA1', bad['error'])
+
+    def test_JR3_receipt_is_the_one_file_to_import(self):
+        rc = json.loads((self.td / 'out' / 'receipt.json').read_text())
+        self.assertEqual((rc['schema'], rc['state'], rc['claim_class']), ('ContourReceipt-1', 'done', 'simulated'))
+        self.assertEqual(rc['inputs_sha256'], input_hashes(self.td / 'site.json'))
+        rows = {r['id']: r for r in self.summary['layouts']}
+        for lay in rc['layouts']:
+            run_dir = self.td / 'out' / lay['id']
+            self.assertEqual(_land_package.validate(lay['land_package'])[0], [])
+            self.assertEqual(lay['land_package'], json.loads((run_dir / 'land_package.json').read_text()))
+            self.assertEqual({k: v for k, v in lay.items() if k not in ('land_package', 'files')}, rows[lay['id']])
+            self.assertEqual(sorted(lay['files']), ['land_package.json', 'report.html', 'report.md'])
+            import hashlib
+            self.assertEqual(lay['files']['report.html'], hashlib.sha256((run_dir / 'report.html').read_bytes()).hexdigest())
+        text = (self.td / 'out' / 'receipt.json').read_text().lower()
+        for word in ('"coordinates"', '"lat', '"lon', 'latitude'):
+            self.assertNotIn(word, text)
+        hedge = next(l for l in rc['layouts'] if l['id'] == 'hedge-5')
+        self.assertEqual(hedge['land_package']['extensions']['contour']['links'][0]['type'], 'hedgerow')
+
+    def test_JR5_status_and_receipt_are_deterministic(self):
+        for name in ('status.json', 'receipt.json'):
+            self.assertEqual((self.td / 'out' / name).read_bytes(), (self.td / 'again' / name).read_bytes(), name)
 
     def test_summary_is_labelled_as_model_output(self):
         md = (self.td / 'out' / 'summary.md').read_text()
