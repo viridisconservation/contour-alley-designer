@@ -1,0 +1,53 @@
+# Site builder
+
+An app has a field its member drew on a map. The designer needs an elevation grid, climate normals, a wind rose and soil figures. `contour.site_builder` turns the first into the second from public United States data, with the standard library only.
+
+```sh
+python3 -m contour.site_builder --outline outline.json --cover cropland --region northeast \
+    --name "North field" --out runs/north-field
+```
+
+`outline.json` is a list of `[longitude, latitude]` corners. The command writes two files:
+
+- `bundle.json`: a `ContourSiteBundle-1` for the [design service](DESIGN_SERVICE.md). It holds no position.
+- `PRIVATE_site.json`: where the grid sits on the map, and which stations and soil units were used. Keep it with the parcel. Never publish it or send it to the design service.
+
+From Python: `site_builder.build(outline, name=..., land_cover=..., region=..., machinery_m=5.0)` returns `{'bundle', 'private', 'summary'}`. `site_builder.to_lonlat(private['placement'], x, y)` puts a point of a preview's local frame back on the map.
+
+## Where it runs
+
+This is the one piece of the engine that sees where a field is. Run it beside the app's server, which already knows. It keeps nothing and logs nothing. The design service never receives a position (SV3), so the two are separate on purpose.
+
+A build makes about seven requests and can take a few minutes when the public services are slow. Run it as a background step and keep the result with the parcel: a field's site only changes when its outline does.
+
+## Sources
+
+| Part | Source | Method |
+|---|---|---|
+| Elevation | USGS 3DEP | Sampled in one request on a lattice of at most 1,000 points, interpolated to 5 m cells, made relative to the field's lowest point |
+| Climate | NOAA NCEI U.S. Climate Normals 1991-2020, monthly | Nearest station with twelve months of rain and temperature; PET by Hargreaves |
+| Wind | NOAA NCEI hourly normals 1991-2020 | Nearest station with wind; a coarse eight-sector rose |
+| Soil | USDA NRCS SSURGO through Soil Data Access | Twelve points of the field; dominant major component of each map unit; carbon to 30 cm and water capacity to 100 cm |
+
+The field is the cells inside the outline. Land cover is what the owner says it is.
+
+## Invariants
+
+| ID | Rule |
+|---|---|
+| SB1 | Input is checked before any request: 3 to 200 corners inside the contiguous United States, a field of 0.2 to 100 ha, a land cover and region the engine knows. |
+| SB2 | The bundle is position-free: a local-frame grid, relative elevation, and no station id, name, coordinate or county. It passes the design service's own check. |
+| SB3 | Position goes only into `private`. Nothing is written or logged by the library, and an error message never carries a coordinate. |
+| SB4 | Nothing is invented. A source that fails or returns too little raises `SiteBuildError` naming the source. Soil is never defaulted. |
+| SB5 | Every part of the bundle names its source and method. |
+| SB6 | The engine loads the result. |
+| SB7 | Requests go only to the four public services listed in `SOURCES`, through one injectable `fetch`. |
+
+Tests: `tests/test_site_builder.py` (offline).
+
+## Limits
+
+- United States only (contiguous states). Each source above is a United States service.
+- Soil figures are soil-survey map-unit values, not field measurements.
+- Climate and wind come from the nearest stations with a full record, which can be tens of kilometres away.
+- Fields under 0.2 ha or over 100 ha are refused.

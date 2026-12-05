@@ -4,6 +4,7 @@ All notable changes to Contour Alley Designer. Versions follow [semantic version
 
 ## Unreleased
 
+- **Site builder.** `contour.site_builder` turns a field outline drawn on a map into a position-free site bundle from USGS elevation, NOAA normals and USDA soil survey data, standard library only, and returns the grid's placement separately for the app to keep (SB1 to SB7, `docs/SITE_BUILDER.md`).
 - **Easy options.** `contour.easy.options(site)` returns up to three ready layouts with previews (a native hedge, contour tree rows, both) and a layouts list ready for a scored job (EZ1 to EZ6). The design service serves it at `GET /v1/sites/<site_id>/options`.
 - **Design service.** The engine contract over HTTP in one standard-library container (`contour/service.py`, `Dockerfile`, `docs/DESIGN_SERVICE.md`; SV1 to SV9). Sites are sent as a bundle with no position, previews answer in under a second, scored jobs queue under their job id and the receipt is fetched when the job is done.
 - **Job id, status and receipt for consultation runs** (JR1 to JR5). A job's id comes from its run file, input hashes and engine version. `status.json` names each layout as queued, running, done or failed while the job runs. `receipt.json` is the one file an app imports: each layout's summary row and Land Package, with report hashes.
