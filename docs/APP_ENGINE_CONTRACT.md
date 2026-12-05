@@ -16,6 +16,10 @@ Every call below uses the same code a command-line run uses, so an app and a con
 
 Supporting calls: `landscape.hedge_width_range(area_ha)` for the width slider's range and default; `tools/fetch_site.py` to build a site file from public data; `contour.monitor_check` to compare field measurements with a run's predictions.
 
+## From a drawn field
+
+`contour.site_builder` builds the site bundle from an outline the member drew ([SITE_BUILDER.md](SITE_BUILDER.md)). It runs beside the app's server, which keeps the placement it returns.
+
 ## Easy options
 
 `contour.easy.options(site)` (or `python3 -m contour.easy --site ...`) returns up to three ready layouts, each with its preview, so an app can show three cards instead of a settings form: a native hedge, tree rows on the contour, and both. Its `job_layouts` list can be sent as a scored job's layouts as it stands and begins with `designer-choice`, a layout the designer searches for.

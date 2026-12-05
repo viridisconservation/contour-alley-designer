@@ -10,7 +10,7 @@ This file is for two kinds of agent: one helping a person design agroforestry fo
 
 - See a finished result first: the rendered reports in [examples/landscapes](examples/landscapes) (Nebraska cropland, two Montana fields, Vermont cropland).
 - Run a shipped field: `python3 -m contour.designer --site configs/site-hall-ne-cropland.json --output runs/hall`.
-- Run their own field: `pip install -r tools/requirements-fetch.txt`, then `tools/fetch_site.py` with the field's longitude and latitude, land cover, species region and two NOAA station IDs (see the README), then the designer on the `site.json` it writes. The model itself needs no packages; only the fetcher does.
+- Run their own field from a drawn outline, with no packages: `python3 -m contour.site_builder` (see `docs/SITE_BUILDER.md`), then send `bundle.json` to the design service. Or from a point and a land-cover search: `pip install -r tools/requirements-fetch.txt`, then `tools/fetch_site.py` with the field's longitude and latitude, land cover, species region and two NOAA station IDs (see the README), then the designer on the `site.json` it writes. The model itself needs no packages; only the fetcher does.
 - After planting, check measurements against the run's predictions: `python3 -m contour.monitor_check --run <run> --observations obs.csv`.
 - Take a result to another tool: each passing run writes `land_package.json`, an open [Land Package](https://viridisconservation.com/ecosystem/land-package) with the main figures labelled as derived, modelled or estimated and no coordinates. Relay those labels with the numbers.
 
@@ -38,6 +38,7 @@ This file is for two kinds of agent: one helping a person design agroforestry fo
 - `contour/_land_package.py` is the Land Package validator vendored unchanged from [viridisconservation/land-package](https://github.com/viridisconservation/land-package); its hash is pinned in `tests/test_land_package_export.py`. Change the format there. The export's invariants LE1 to LE7 are in `contour/land_package_export.py`; never add coordinates or a map layer to the package.
 - The MCP server lives in `contour/mcp_server.py` (tools) and `contour/_mcp_stdio.py` (protocol, standard library only). Its invariants I1 to I6 are tested in `tests/test_mcp_server.py`; keep every tool read-only except `start_design`, and never add a tool that takes coordinates.
 - The design service (`contour/service.py`, SV1 to SV9, `docs/DESIGN_SERVICE.md`) is the engine over HTTP. It must not compute a figure itself, take or return a position, or gain a dependency.
+- The site builder (`contour/site_builder.py`, SB1 to SB7, `docs/SITE_BUILDER.md`) is the only engine code that sees a field's position. Its bundle must stay position-free, it must never default a soil or climate value, and its tests must stay offline.
 - Species data changes go in `fixtures/landscapes/species-v2.json` with a citation in the species' `source` field. Keep each species' `native` map in step with `native_regions` (SN1); the loader refuses a file where they disagree. The two starter issues labeled "good first issue" are data tasks of this kind.
 - Contributions are Apache-2.0. When bumping the version, update `pyproject.toml`, `contour/__init__.py`, `CITATION.cff` and both versions in `server.json` together.
 
