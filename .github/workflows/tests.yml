@@ -12,3 +12,18 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - run: python -m unittest discover -s tests -v
+  service-image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t contour-design-service .
+      - name: The image refuses to start exposed without a token (SV6)
+        run: |
+          if docker run --rm contour-design-service; then echo "started without a token"; exit 1; fi
+      - name: The image answers and previews the shipped example field
+        run: |
+          TOKEN=$(openssl rand -hex 24)
+          docker run -d --name svc -p 8080:8080 -e CONTOUR_SERVICE_TOKEN="$TOKEN" contour-design-service
+          for i in $(seq 1 20); do curl -fs http://127.0.0.1:8080/healthz && break; sleep 1; done
+          python3 tools/service_smoke.py http://127.0.0.1:8080 "$TOKEN"
+          docker logs svc
