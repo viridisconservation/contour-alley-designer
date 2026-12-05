@@ -22,7 +22,7 @@ Owner-set layouts, perimeter hedges and repeatable studies. With none of the new
 
 ### Notes
 - The shipped example run file is pinned to engine 0.7.0, so it runs only on this release.
-- The four reports under `examples/landscapes/` are the recorded 0.6.3 outputs and still show the older map.
+- The four example runs under `examples/landscapes/` are rerun on 0.7.0: their reports carry the new map and the native column, and their manifests name this release. The chosen design, verdict and worst-case carbon are the same as before for all four.
 
 ## 0.6.4 (2026-11-22)
 

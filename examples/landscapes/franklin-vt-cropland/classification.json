@@ -17,7 +17,7 @@
   "land_cover": "cropland",
   "region": "northeast",
   "slope_class": "rolling",
-  "smoothed_grade": 0.046395292250402294,
+  "smoothed_grade": 0.046395292250402315,
   "snow_climate": true,
   "snow_months": 3,
   "summer_wind_from": "S",
