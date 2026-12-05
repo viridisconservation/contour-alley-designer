@@ -4,6 +4,9 @@ All notable changes to Contour Alley Designer. Versions follow [semantic version
 
 ## Unreleased
 
+- **Layout preview** (`python3 -m contour.preview`, PV1 to PV5). Tree share, hedge area, row and outline geometry and the map for any owner-set layout, in under a second and with no simulation. Built by the designer's own setup, so it matches a scored run of the same layout; geometry is in the field's own frame and holds no coordinates.
+- `docs/APP_ENGINE_CONTRACT.md`: what an app can ask of the engine, what comes back and how long it takes.
+- `designer.prepare()` holds the setup a run and a preview share. A run that fails its setup now leaves no empty output directory.
 - The four example runs under `examples/landscapes/` are rerun on the 0.7.0 code: their reports carry the new map and the native column, and their manifests name 0.7.0. The chosen design, verdict and worst-case carbon are the same as before for all four. This landed on main after `v0.7.0` was tagged, so it ships with the next release. (#26)
 
 ## 0.7.0 (2026-12-04)

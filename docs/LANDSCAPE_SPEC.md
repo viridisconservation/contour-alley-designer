@@ -67,6 +67,11 @@ The tree crops follow J. R. Smith's *Tree Crops* (1929): nuts and fruit for peop
 | NH3 | Where no native tree crop suits the site, the run is refused before any output exists. | `test_NH3_no_native_crop_is_refused_before_output` |
 | NH4 | With alley rows inside the hedge, the native mix applies to every tree row and the run lists that as an exception: the model plants one mix per field. | `test_NH4_*` |
 | NH5 | The default is unchanged: no `planting` key, or `tree_crops`, gives the same run. | `test_NH5_default_is_the_row_mix_and_unchanged` |
+| PV1 | Layout preview (`contour.preview`): built by the designer's own setup, so tree cells, tree share and hedge area equal those of a scored run of the same layout. | `test_PV1_same_geometry_as_a_scored_run` |
+| PV2 | The preview simulates nothing and writes nothing. Its figures are geometry (claim class derived); it carries no carbon, money or verdict. | `test_PV2_*` |
+| PV3 | Preview geometry is in the field grid's own frame, metres east and north of its south-west corner. It holds no coordinates. | `test_PV3_local_frame_only` |
+| PV4 | The preview refuses what the designer refuses, with the same message, and reports the same exceptions. | `test_PV4_same_refusals_as_the_designer` |
+| PV5 | Deterministic, plain JSON. | `test_PV5_deterministic_plain_json` |
 | NG1 | On native grassland: tree cover is capped at 5%; there is no fertilizer, no sown cover and no tillage establishment; ecological review (remnant prairie, grassland birds) is required. A violating design is rejected, not penalized. | `check_design`; `test_native_grassland_integrity` |
 | LO1 | Owner-set layout: the optional site key `layout_override` holds `mode` (`parallel_contour`, `true_contour` or `straight`), `alley_m`, optional `row_m` (default: the site's `row_m`, else 5) and, for straight rows only, `bearing_deg` (row direction, degrees clockwise from north, 0 ≤ b < 180). Any other shape is refused before an output directory exists. | `test_LO1_*` |
 | LO2 | CA1 holds for an owner-set layout: `alley_m` is a whole multiple of `machinery_m`. | `test_LO2_alley_is_machinery_multiple` |

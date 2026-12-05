@@ -1,0 +1,59 @@
+# Engine contract for an app
+
+What an app (web or mobile) can ask of Contour Alley Designer, what comes back, and how long it takes. The engine is Python with no dependencies. It runs on a server or a job worker; the app is a client and never computes a layout figure itself.
+
+Every call below uses the same code a command-line run uses, so an app and a consultation give the same answer for the same inputs.
+
+## The four calls
+
+| Step in the app | Call | Returns | Time (4,000-cell field, one core) |
+|---|---|---|---|
+| Owner picks a layout or moves a width | `contour.preview.preview(site, layout)` or `python3 -m contour.preview` | `ContourPreview-1`: tree share, hedge area, row and outline geometry, an SVG map, any exceptions | under 1 second |
+| Owner asks for the numbers | `python3 -m contour.consultation --run-file ... --output ...` | one designer run per layout, `summary.json`, `run_record.json` | about 17 minutes per layout |
+| App imports the result | read each run's `land_package.json` | figures labelled derived, modelled or estimated; a hedgerow link when there is a hedge | instant |
+| Owner reads the full plan | each run's `report.html` | self-contained report with map, species, calendar, monitoring plan | instant |
+
+Supporting calls: `landscape.hedge_width_range(area_ha)` for the width slider's range and default; `tools/fetch_site.py` to build a site file from public data; `contour.monitor_check` to compare field measurements with a run's predictions.
+
+## Layout
+
+One shape everywhere (`layout_override` in a site file, `layouts[].layout_override` in a run file, the `layout` argument of the preview):
+
+```json
+{"mode": "parallel_contour", "alley_m": 30, "row_m": 5}
+{"mode": "straight", "alley_m": 20, "bearing_deg": 20}
+{"mode": "perimeter_hedge", "hedge_width_m": 10, "planting": "native",
+ "with_alleys": {"mode": "parallel_contour", "alley_m": 30}}
+```
+
+Leave the layout out of a run file entry and the designer searches for one.
+
+## Preview output
+
+- `figures`: `field_area_ha`, `tree_area_ha`, `tree_share`, `hedge_area_ha`, `hedge_share`, `alley_row_area_ha`, `machinery_passes_per_alley`. All geometry, claim class `derived`.
+- `geometry`: in metres east and north of the field grid's south-west corner. `field_outline`, `field_holes`, `rows.centrelines` with `rows.row_m` (draw them that wide, clipped to the outline), `hedge.width_m` (a band that wide inside the outline).
+- `map_svg`: the same map the report carries.
+- `exceptions`: where the layout sits outside what the search would propose. Show them; they are not errors.
+- `hedge_width_range`: least, default and widest hedge for this field.
+
+A refused layout raises `ValueError` with the invariant it breaks (for example CA1: alley width must be a whole number of machinery passes). Show the message.
+
+## Rules for the app
+
+1. **No coordinates go to the engine or come from it.** The site file holds a local elevation grid. The app keeps the field's position and places the preview's lines and the Land Package's hedge link itself.
+2. **Pin the engine version.** A run file names it and a different installed version is refused. Store `run_record.json` with the result.
+3. **A repeat request is the same job.** Key jobs by the hash of the run file and its inputs.
+4. **A failed layout is shown as failed, with its reason.** The others still import.
+5. **Import only a Land Package that validates.** Keep each figure's label (derived, modelled, estimated) beside the number.
+6. **Preview figures are geometry. Model figures come only from a scored run.** Never show carbon, money or a verdict from a preview.
+7. **Say "simulated".** "Confirmed (model)" means every success criterion held in every simulated draw, not that a planting will succeed.
+
+## Sizing a deployment
+
+- Preview is fast enough to call on every change of a control.
+- A scored layout is a queued job. Eight layouts on two cores took 70 minutes; plan a job queue with status, not a request that waits.
+- Jobs are independent and deterministic, so they can run on any number of workers.
+
+## Related engines
+
+The woodland side of an app uses `@viridisconservation/dfm-core` (corridor checks, old-growth spine, wooded-ground clip, crossings from a structure inventory). The two engines meet in the Land Package: this engine writes a hedge as a hedgerow link, and a corridor tool counts it as a connection.
