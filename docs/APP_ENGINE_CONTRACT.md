@@ -9,8 +9,9 @@ Every call below uses the same code a command-line run uses, so an app and a con
 | Step in the app | Call | Returns | Time (4,000-cell field, one core) |
 |---|---|---|---|
 | Owner picks a layout or moves a width | `contour.preview.preview(site, layout)` or `python3 -m contour.preview` | `ContourPreview-1`: tree share, hedge area, row and outline geometry, an SVG map, any exceptions | under 1 second |
-| Owner asks for the numbers | `python3 -m contour.consultation --run-file ... --output ...` | one designer run per layout, `summary.json`, `run_record.json` | about 17 minutes per layout |
-| App imports the result | read each run's `land_package.json` | figures labelled derived, modelled or estimated; a hedgerow link when there is a hedge | instant |
+| Owner asks for the numbers | `python3 -m contour.consultation --run-file ... --output ...` | one designer run per layout, `status.json` while it runs, `receipt.json` at the end | about 17 minutes per layout |
+| App shows progress | read `status.json` | job id, state, and each layout as queued, running, done or failed | instant |
+| App imports the result | read `receipt.json` | one file: each layout's summary row and Land Package, figures labelled derived, modelled or estimated; a hedgerow link when there is a hedge | instant |
 | Owner reads the full plan | each run's `report.html` | self-contained report with map, species, calendar, monitoring plan | instant |
 
 Supporting calls: `landscape.hedge_width_range(area_ha)` for the width slider's range and default; `tools/fetch_site.py` to build a site file from public data; `contour.monitor_check` to compare field measurements with a run's predictions.
@@ -42,7 +43,7 @@ A refused layout raises `ValueError` with the invariant it breaks (for example C
 
 1. **No coordinates go to the engine or come from it.** The site file holds a local elevation grid. The app keeps the field's position and places the preview's lines and the Land Package's hedge link itself.
 2. **Pin the engine version.** A run file names it and a different installed version is refused. Store `run_record.json` with the result.
-3. **A repeat request is the same job.** Key jobs by the hash of the run file and its inputs.
+3. **A repeat request is the same job.** `consultation.job_id(spec, input_hashes)` gives the id before anything runs; `status.json` and `receipt.json` carry it. Look the id up before queueing.
 4. **A failed layout is shown as failed, with its reason.** The others still import.
 5. **Import only a Land Package that validates.** Keep each figure's label (derived, modelled, estimated) beside the number.
 6. **Preview figures are geometry. Model figures come only from a scored run.** Never show carbon, money or a verdict from a preview.
