@@ -1,0 +1,5 @@
+{
+ "schema": "ContourJurisdictionRegister-1",
+ "note": "Local, state and federal rules that bear on a planting plan, each with its source and the person who checked it. Empty until entries are reviewed: an unsourced or unreviewed rule is refused by the loader (JU3).",
+ "entries": []
+}

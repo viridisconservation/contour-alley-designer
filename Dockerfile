@@ -4,6 +4,7 @@ FROM python:3.13-slim
 WORKDIR /app
 COPY contour ./contour
 COPY fixtures/landscapes/species-v2.json ./fixtures/landscapes/species-v2.json
+COPY fixtures/jurisdictions/register.json ./fixtures/jurisdictions/register.json
 RUN useradd --system --uid 10001 contour && mkdir /data && chown contour /data
 USER contour
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PORT=8080

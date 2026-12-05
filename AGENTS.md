@@ -39,6 +39,7 @@ This file is for two kinds of agent: one helping a person design agroforestry fo
 - The MCP server lives in `contour/mcp_server.py` (tools) and `contour/_mcp_stdio.py` (protocol, standard library only). Its invariants I1 to I6 are tested in `tests/test_mcp_server.py`; keep every tool read-only except `start_design`, and never add a tool that takes coordinates.
 - The design service (`contour/service.py`, SV1 to SV9, `docs/DESIGN_SERVICE.md`) is the engine over HTTP. It must not compute a figure itself, take or return a position, or gain a dependency.
 - The site builder (`contour/site_builder.py`, SB1 to SB7, `docs/SITE_BUILDER.md`) is the only engine code that sees a field's position. Its bundle must stay position-free, it must never default a soil or climate value, and its tests must stay offline.
+- Jurisdiction (`contour/jurisdiction.py`, JU1 to JU5): never add a rule to `fixtures/jurisdictions/register.json` without a citation, a checked date and a named human reviewer, and never write that a plan is legal, compliant or approved.
 - Species data changes go in `fixtures/landscapes/species-v2.json` with a citation in the species' `source` field. Keep each species' `native` map in step with `native_regions` (SN1); the loader refuses a file where they disagree. The two starter issues labeled "good first issue" are data tasks of this kind.
 - Contributions are Apache-2.0. When bumping the version, update `pyproject.toml`, `contour/__init__.py`, `CITATION.cff` and both versions in `server.json` together.
 
