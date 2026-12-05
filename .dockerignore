@@ -1,0 +1,5 @@
+*
+!contour
+!fixtures/landscapes/species-v2.json
+contour/_bundled
+**/__pycache__

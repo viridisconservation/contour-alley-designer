@@ -16,6 +16,10 @@ Every call below uses the same code a command-line run uses, so an app and a con
 
 Supporting calls: `landscape.hedge_width_range(area_ha)` for the width slider's range and default; `tools/fetch_site.py` to build a site file from public data; `contour.monitor_check` to compare field measurements with a run's predictions.
 
+## Over HTTP
+
+An app that cannot run Python calls the same four steps through the design service: one container, `python3 -m contour.service`, described in [DESIGN_SERVICE.md](DESIGN_SERVICE.md).
+
 ## Layout
 
 One shape everywhere (`layout_override` in a site file, `layouts[].layout_override` in a run file, the `layout` argument of the preview):
