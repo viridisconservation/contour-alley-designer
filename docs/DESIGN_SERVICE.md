@@ -20,6 +20,7 @@ Every `/v1` call carries `Authorization: Bearer <token>`. Every answer is JSON; 
 |---|---|---|
 | `GET /healthz` | | engine name and version |
 | `POST /v1/sites` | a site bundle | `ContourSite-1`: `site_id`, field area, landscape class, the layout modes the search would use, hedge width range |
+| `GET /v1/sites/<site_id>/options` | | `ContourEasyOptions-1`: up to three ready layouts with previews (EZ1 to EZ6). A few seconds the first time, then kept with the site |
 | `POST /v1/preview` | `{"site_id", "layout"}` | `ContourPreview-1`, in under a second |
 | `POST /v1/jobs` | `{"site_id", "name", "layouts", "date"?, "engine_version"?}` | `ContourJobStatus-1`; 202 for a new job, 200 for one that exists |
 | `GET /v1/jobs/<job_id>` | | `ContourJobStatus-1` |

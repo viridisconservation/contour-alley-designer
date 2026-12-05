@@ -16,6 +16,21 @@ Every call below uses the same code a command-line run uses, so an app and a con
 
 Supporting calls: `landscape.hedge_width_range(area_ha)` for the width slider's range and default; `tools/fetch_site.py` to build a site file from public data; `contour.monitor_check` to compare field measurements with a run's predictions.
 
+## Easy options
+
+`contour.easy.options(site)` (or `python3 -m contour.easy --site ...`) returns up to three ready layouts, each with its preview, so an app can show three cards instead of a settings form: a native hedge, tree rows on the contour, and both. Its `job_layouts` list can be sent as a scored job's layouts as it stands and begins with `designer-choice`, a layout the designer searches for.
+
+| ID | Rule |
+|---|---|
+| EZ1 | Only what the engine accepts. A layout the engine refuses is not offered; it is listed under `skipped` with the engine's reason. |
+| EZ2 | A ready option never plants more of the field than the landscape rule's tree-cover cap. |
+| EZ3 | Defaults come from the engine: hedge width from `hedge_width_range`, alleys as whole machinery passes (CA1), row layout from the landscape rule. Land the rule does not give contour rows gets none. |
+| EZ4 | Fixed order and ids: `hedge`, `rows`, `hedge-and-rows`. Same site, same answer. |
+| EZ5 | Geometry only (PV3). No carbon, money or verdict. |
+| EZ6 | `job_layouts` is a valid layouts list for a consultation run. |
+
+Native grassland is usually offered nothing here: its tree-cover cap is an integrity rule and is not lifted (NG1). Show `designer-choice` alone. A very small field can have the hedge skipped for the same reason, because a 5 m hedge takes more than the cap.
+
 ## Over HTTP
 
 An app that cannot run Python calls the same four steps through the design service: one container, `python3 -m contour.service`, described in [DESIGN_SERVICE.md](DESIGN_SERVICE.md).
