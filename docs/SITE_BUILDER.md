@@ -20,6 +20,30 @@ This is the one piece of the engine that sees where a field is. Run it beside th
 
 A build makes about seven requests and can take a few minutes when the public services are slow. Run it as a background step and keep the result with the parcel: a field's site only changes when its outline does.
 
+## Over HTTP: the site service
+
+`python3 -m contour.site_service` is the builder behind HTTP for an app server that cannot run Python. It is the same container image as the design service with a different command, run as its own process:
+
+```sh
+docker run -p 8081:8081 -e PORT=8081 -e CONTOUR_SERVICE_TOKEN="$TOKEN" contour-design-service \
+    python3 -m contour.site_service --host 0.0.0.0
+```
+
+| Call | Body | Answer |
+|---|---|---|
+| `POST /v1/site-builds` | `{"outline", "name", "land_cover", "region", "machinery_m"?}` | `{"build_id", "state"}`; 202 for a new build, 200 for one already held |
+| `GET /v1/site-builds/<build_id>` | | `state` is `running`, `done` (with `result`: the bundle, the private placement and a summary) or `failed` (with `error.source`) |
+
+| ID | Rule |
+|---|---|
+| SS1 | Same builder: the result is `site_builder.build` unchanged. |
+| SS2 | Nothing is kept. Results live in memory, are dropped an hour after they finish, and nothing is written to disk. Coordinates are never logged; a build id is a hash. |
+| SS3 | The same request is the same build while it is held. A failed build can be started again. |
+| SS4 | No start off loopback without a token; every `/v1` call needs it. |
+| SS5 | Bounded input; every error is JSON; a refused outline is 422 with the builder's reason, before anything is queued. |
+
+The app's server fetches the result, keeps `private` with the parcel, and sends `bundle` to the design service. The four sources are asked at the same time, so a build takes as long as the slowest one.
+
 ## Sources
 
 | Part | Source | Method |

@@ -33,6 +33,7 @@ import math
 import sys
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 CELL_M = 5.0
@@ -336,9 +337,8 @@ def soil(frame, rows, cols, mask, fetch):
 
 # ---- the build ---------------------------------------------------------------------------------------------
 
-def build(outline, *, name, land_cover, region, machinery_m=5.0, fetch=http_fetch):
-    """Build a site from a field outline (SB1 to SB7). Returns {'bundle', 'private', 'summary'}."""
-    ring = check_outline(outline)
+def check_site(*, name, land_cover, region, machinery_m):
+    """The site details a build needs, checked before any request (SB1)."""
     if land_cover not in COVERS:
         raise SiteBuildError('land cover', f'must be one of {", ".join(COVERS)} (SB1)')
     if not isinstance(name, str) or not 0 < len(name.strip()) <= 120:
@@ -347,13 +347,19 @@ def build(outline, *, name, land_cover, region, machinery_m=5.0, fetch=http_fetc
         raise SiteBuildError('region', 'a species region is required (SB1)')
     if not isinstance(machinery_m, (int, float)) or isinstance(machinery_m, bool) or not 1 <= machinery_m <= 40:
         raise SiteBuildError('machinery', 'machinery width must be 1 to 40 m (SB1)')
+
+
+def build(outline, *, name, land_cover, region, machinery_m=5.0, fetch=http_fetch):
+    """Build a site from a field outline (SB1 to SB7). Returns {'bundle', 'private', 'summary'}."""
+    ring = check_outline(outline)
+    check_site(name=name, land_cover=land_cover, region=region, machinery_m=machinery_m)
     frame = local_frame(ring)
     rows, cols, mask = grid_mask(ring, frame)
     lon_c, lat_c = to_lonlat(frame, cols * CELL_M / 2, rows * CELL_M / 2)
-    z, span = elevation(frame, rows, cols, mask, fetch)
-    climate, climate_private = normals(lon_c, lat_c, fetch)
-    wind, wind_private = wind_rose(lon_c, lat_c, fetch)
-    ground, ground_private = soil(frame, rows, cols, mask, fetch)
+    with ThreadPoolExecutor(max_workers=4) as pool:                          # the four sources are independent; ask them together
+        jobs = [pool.submit(elevation, frame, rows, cols, mask, fetch), pool.submit(normals, lon_c, lat_c, fetch),
+                pool.submit(wind_rose, lon_c, lat_c, fetch), pool.submit(soil, frame, rows, cols, mask, fetch)]
+        (z, span), (climate, climate_private), (wind, wind_private), (ground, ground_private) = (j.result() for j in jobs)
     cells = sum(v is not None for v in z)
     bundle = {
         'schema': 'ContourSiteBundle-1',
