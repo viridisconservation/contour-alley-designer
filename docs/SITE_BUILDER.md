@@ -18,7 +18,7 @@ From Python: `site_builder.build(outline, name=..., land_cover=..., region=..., 
 
 This is the one piece of the engine that sees where a field is. Run it beside the app's server, which already knows. It keeps nothing and logs nothing. The design service never receives a position (SV3), so the two are separate on purpose.
 
-A build makes about seven requests and can take a few minutes when the public services are slow. Run it as a background step and keep the result with the parcel: a field's site only changes when its outline does.
+A build makes about eight requests and can take a few minutes when the public services are slow. Run it as a background step and keep the result with the parcel: a field's site only changes when its outline does.
 
 ## Over HTTP: the site service
 
@@ -51,6 +51,7 @@ The app's server fetches the result, keeps `private` with the parcel, and sends 
 | Elevation | USGS 3DEP | Sampled in one request on a lattice of at most 1,000 points, interpolated to 5 m cells, made relative to the field's lowest point |
 | Climate | NOAA NCEI U.S. Climate Normals 1991-2020, monthly | Nearest station with twelve months of rain and temperature; PET by Hargreaves |
 | Wind | NOAA NCEI hourly normals 1991-2020 | Nearest station with wind; a coarse eight-sector rose |
+| Jurisdiction | U.S. Census Bureau geocoder, current geographies | State, county and county subdivision at the centre of the field |
 | Soil | USDA NRCS SSURGO through Soil Data Access | Twelve points of the field; dominant major component of each map unit; carbon to 30 cm and water capacity to 100 cm |
 
 The field is the cells inside the outline. Land cover is what the owner says it is.
@@ -68,6 +69,22 @@ The field is the cells inside the outline. Land cover is what the owner says it 
 | SB7 | Requests go only to the four public services listed in `SOURCES`, through one injectable `fetch`. |
 
 Tests: `tests/test_site_builder.py` (offline).
+
+## Jurisdiction
+
+A plan for land has to be read against the law where the land is. Every build names the field's state, county and town from the U.S. Census Bureau and returns it in `private['jurisdiction']`. `contour.jurisdiction.notice(private['jurisdiction'])` then reports what a reviewed register (`fixtures/jurisdictions/register.json`) holds for that place.
+
+**The register ships empty.** No rule goes in without a citation, the date it was checked and the name of the person who reviewed it. Until entries are reviewed, every notice says that no local rules are on file and that nothing about the plan has been checked against town, county or state rules.
+
+| ID | Rule |
+|---|---|
+| JU1 | Every site build names its jurisdiction (state, county and, where there is one, the town) or fails. |
+| JU2 | A jurisdiction is a coarse position. It is returned only in `private` and never enters a bundle, a preview or a Land Package. |
+| JU3 | A register entry carries its scope, topic, statement, citation (title and URL), the date checked and the reviewer. An entry missing any of these is refused. |
+| JU4 | With no entry for a jurisdiction the notice says so in words. It is never silent. |
+| JU5 | A notice never says a plan is legal, compliant, permitted or approved, and always says it is not legal advice. |
+
+Tests: `tests/test_jurisdiction.py`.
 
 ## Limits
 

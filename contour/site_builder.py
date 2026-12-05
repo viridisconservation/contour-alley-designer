@@ -25,7 +25,9 @@ SB4  Nothing is invented. A source that fails or returns too little raises SiteB
      source. Soil is never defaulted.
 SB5  Every part of the bundle names its source and method.
 SB6  The engine loads the result (``designer.prepare``).
-SB7  Requests go only to the four public services in SOURCES, through one injectable ``fetch``.
+SB7  Requests go only to the public services in SOURCES, through one injectable ``fetch``.
+
+The build also names the field's jurisdiction (JU1, JU2 in contour.jurisdiction).
 """
 import argparse
 import json
@@ -49,6 +51,7 @@ SOURCES = {
     'stations': 'https://www.ncei.noaa.gov/access/services/search/v1/data',
     'climate': 'https://www.ncei.noaa.gov/access/services/data/v1',
     'soil': 'https://sdmdataaccess.sc.egov.usda.gov/Tabular/post.rest',
+    'jurisdiction': 'https://geocoding.geo.census.gov/geocoder/geographies/coordinates',
 }
 A_WGS84, E2_WGS84 = 6378137.0, 0.00669437999014
 
@@ -335,6 +338,29 @@ def soil(frame, rows, cols, mask, fetch):
     return public, private
 
 
+# ---- jurisdiction (JU1, JU2) ------------------------------------------------------------------------------
+
+def jurisdiction(lon, lat, fetch):
+    """The state, county and town a point is in, from the Census Bureau. Fails if it cannot tell (JU1)."""
+    q = urllib.parse.urlencode({'x': f'{lon:.6f}', 'y': f'{lat:.6f}', 'benchmark': 'Public_AR_Current', 'vintage': 'Current_Current',
+                                'layers': 'States,Counties,County Subdivisions', 'format': 'json'})
+    try:
+        geo = json.loads(fetch(f"{SOURCES['jurisdiction']}?{q}"))['result']['geographies']
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise SiteBuildError('jurisdiction', f'the Census geography service did not answer ({type(exc).__name__}) (JU1)')
+
+    def first(layer):
+        rows = geo.get(layer) or []
+        row = rows[0] if rows and isinstance(rows[0], dict) else {}
+        return {'name': str(row['NAME']), 'geoid': str(row['GEOID'])} if row.get('NAME') and row.get('GEOID') else None
+
+    state, county = first('States'), first('Counties')
+    if not state or not county:
+        raise SiteBuildError('jurisdiction', 'could not tell which state and county this field is in (JU1)')
+    return {'country': 'US', 'state': state, 'county': county, 'locality': first('County Subdivisions'),
+            'source': 'U.S. Census Bureau geocoder, current geographies, at the centre of the field'}
+
+
 # ---- the build ---------------------------------------------------------------------------------------------
 
 def check_site(*, name, land_cover, region, machinery_m):
@@ -356,10 +382,11 @@ def build(outline, *, name, land_cover, region, machinery_m=5.0, fetch=http_fetc
     frame = local_frame(ring)
     rows, cols, mask = grid_mask(ring, frame)
     lon_c, lat_c = to_lonlat(frame, cols * CELL_M / 2, rows * CELL_M / 2)
-    with ThreadPoolExecutor(max_workers=4) as pool:                          # the four sources are independent; ask them together
+    with ThreadPoolExecutor(max_workers=5) as pool:                          # the four sources are independent; ask them together
         jobs = [pool.submit(elevation, frame, rows, cols, mask, fetch), pool.submit(normals, lon_c, lat_c, fetch),
-                pool.submit(wind_rose, lon_c, lat_c, fetch), pool.submit(soil, frame, rows, cols, mask, fetch)]
-        (z, span), (climate, climate_private), (wind, wind_private), (ground, ground_private) = (j.result() for j in jobs)
+                pool.submit(wind_rose, lon_c, lat_c, fetch), pool.submit(soil, frame, rows, cols, mask, fetch),
+                pool.submit(jurisdiction, lon_c, lat_c, fetch)]
+        (z, span), (climate, climate_private), (wind, wind_private), (ground, ground_private), place = (j.result() for j in jobs)
     cells = sum(v is not None for v in z)
     bundle = {
         'schema': 'ContourSiteBundle-1',
@@ -378,12 +405,14 @@ def build(outline, *, name, land_cover, region, machinery_m=5.0, fetch=http_fetc
         'private': {'note': 'Private. Keep with the parcel; never send to the design service or publish.',
                     'placement': dict(frame, rows=rows, cols=cols, cell_m=CELL_M,
                                       frame='x metres east and y metres north of (lon0, lat0), the grid\'s south-west corner'),
+                    'jurisdiction': place,                                    # JU2: a coarse position, so private
                     'climate': climate_private, 'wind': wind_private, 'soil': ground_private},
         'summary': {'field_area_ha': round(cells * CELL_M * CELL_M / 1e4, 3), 'field_cells': cells,
                     'relief_m': max(v for v in z if v is not None),
                     'limits': ['Land cover is what the owner chose, not a survey of management history.',
                                'Soil figures are soil-survey map-unit values, not field measurements.',
-                               'Climate and wind are from the nearest stations with a full record, not from the field.']},
+                               'Climate and wind are from the nearest stations with a full record, not from the field.',
+                               'Local, state and federal rules were not checked by the site builder; see contour.jurisdiction.notice.']},
     }
 
 

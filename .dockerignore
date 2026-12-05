@@ -1,5 +1,6 @@
 *
 !contour
 !fixtures/landscapes/species-v2.json
+!fixtures/jurisdictions/register.json
 contour/_bundled
 **/__pycache__

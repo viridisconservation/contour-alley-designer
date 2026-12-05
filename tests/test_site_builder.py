@@ -16,7 +16,7 @@ from contour.service import Service, _position_keys
 # A made-up field: about 200 m by 150 m. The coordinates are arbitrary and name no real farm.
 OUTLINE = [[-95.0000, 41.0000], [-94.9976, 41.0000], [-94.9976, 41.00135], [-95.0000, 41.00135]]
 ARGS = dict(name='Test field', land_cover='cropland', region='northeast', machinery_m=5.0)
-SECRETS = ('-95.0', '-94.99', '41.00', 'USC00TEST', 'USW00TEST', 'Testville', 'Loamy test soil')
+SECRETS = ('-95.0', '-94.99', '41.00', 'USC00TEST', 'USW00TEST', 'Testville', 'Loamy test soil', 'Teststate', 'Test County')
 
 
 class Fake:
@@ -63,6 +63,10 @@ class Fake:
                     ['111', '9002', '15', 'Other', 'Loamy test soil', '0', '30', '9.0', '1.0', '0.3', 'A'],
                     ['222', '9003', '90', 'Testclay', 'Clayey test soil', '0', '40', '2.0', '1.4', '0.15', 'A']]
             return json.dumps({'Table': self.edit.get('horizons', rows)}).encode()
+        if url.startswith(sb.SOURCES['jurisdiction']):
+            geo = {'States': [{'NAME': 'Teststate', 'GEOID': '99'}], 'Counties': [{'NAME': 'Test County', 'GEOID': '99001'}],
+                   'County Subdivisions': [{'NAME': 'Testville town', 'GEOID': '9900112345'}]}
+            return json.dumps({'result': {'geographies': self.edit.get('geographies', lambda g: g)(geo)}}).encode()
         raise AssertionError('request to a host outside SOURCES: ' + url)
 
 
