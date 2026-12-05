@@ -63,7 +63,7 @@
       "value": 1195.84
     }
   ],
-  "created": "2026-12-03",
+  "created": "2026-12-04",
   "crs": "EPSG:4326",
   "extensions": {
     "contour": {
@@ -103,7 +103,7 @@
   },
   "integrity": {
     "algorithm": "sha256",
-    "content_sha256": "a576861fd28ab9d491052514d051f720d3a0577e87f90e734028d24a595e717b"
+    "content_sha256": "a4804984e663216d21a708d0af4fb1c1600a4f531bf318c32050dea51c0b1453"
   },
   "land_package": "1.0",
   "layers": {},
@@ -116,7 +116,7 @@
   },
   "receipt": {
     "claim_class": "simulated",
-    "manifest_sha256": "6686e72dfe2d69e1847258e39254209bdeb3bade4967ad7cec292e3297c25564",
+    "manifest_sha256": "6e35d2c064bbea0cd9b14aaf19103a2304ba25525a65c94dc070165ea6f02298",
     "model": "contour.designer",
     "version": "0.7.0"
   },

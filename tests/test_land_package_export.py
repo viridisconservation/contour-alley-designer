@@ -17,7 +17,7 @@ from contour import land_package_export as export  # noqa: E402
 
 EXAMPLES = ROOT / 'examples' / 'landscapes'
 NAMES = {p.stem[len('site-'):]: json.loads(p.read_text())['name'] for p in sorted((ROOT / 'configs').glob('site-*.json'))}
-CREATED = '2026-12-03'
+CREATED = '2026-12-04'
 # contour/_land_package.py is land_package.py from https://github.com/viridisconservation/land-package,
 # unchanged. Change the format there, then copy the file and update this hash.
 VENDORED_SHA256 = '67cde21ec1dee430b94c01d37a4d8fea5fde739bed89a3b1f10ec328e7e1c6c3'
