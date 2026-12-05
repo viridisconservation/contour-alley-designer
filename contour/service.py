@@ -355,6 +355,8 @@ def make_handler(service, token):
             if not self._authorised():
                 raise Refused(401, 'a valid bearer token is required (SV6)', invariant='SV6')
             parts = path[4:].split('/')
+            if hasattr(service, 'route'):                  # another service on the same handler (contour.site_service)
+                return service.route(method, parts, self._body)
             if method == 'POST' and parts == ['sites']:
                 return 200, service.add_site(self._body())
             if method == 'POST' and parts == ['preview']:
