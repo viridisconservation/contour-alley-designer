@@ -2,6 +2,10 @@
 
 All notable changes to Contour Alley Designer. Versions follow [semantic versioning](https://semver.org/); while the major version is 0, a minor release can add features and a patch release fixes things.
 
+## Unreleased
+
+- The four example runs under `examples/landscapes/` are rerun on the 0.7.0 code: their reports carry the new map and the native column, and their manifests name 0.7.0. The chosen design, verdict and worst-case carbon are the same as before for all four. This landed on main after `v0.7.0` was tagged, so it ships with the next release. (#26)
+
 ## 0.7.0 (2026-12-04)
 
 Owner-set layouts, perimeter hedges and repeatable studies. With none of the new keys in a site file, a design run gives the same numbers as 0.6.4, apart from the hazelnut fix below; the report looks different (new map, new species column).
@@ -22,7 +26,7 @@ Owner-set layouts, perimeter hedges and repeatable studies. With none of the new
 
 ### Notes
 - The shipped example run file is pinned to engine 0.7.0, so it runs only on this release.
-- The four example runs under `examples/landscapes/` are rerun on 0.7.0: their reports carry the new map and the native column, and their manifests name this release. The chosen design, verdict and worst-case carbon are the same as before for all four.
+- The four reports under `examples/landscapes/` in this release are the recorded 0.6.3 outputs and still show the older map.
 
 ## 0.6.4 (2026-11-22)
 
