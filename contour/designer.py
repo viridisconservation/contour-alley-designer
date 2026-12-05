@@ -16,7 +16,7 @@ from pathlib import Path
 
 from . import __version__
 from .accounting import compare, cost_share_estimate, vmd0054_leakage
-from .landscape import (check_design, classify, hedge_width_range, load_species_v2, native_label, matrix_parameters, pick_fixers,
+from .landscape import (check_design, classify, hedge_width_range, is_native, load_species_v2, native_label, matrix_parameters, pick_fixers,
                         portfolio_options, rules, suitability)
 from .monitoring import (implementation, predictions, sampling_plan, schedule, success, write_predictions_csv)
 from .optimize import DRAWS, build as build_layout, run_search
@@ -61,6 +61,7 @@ def n2o_factors(cls):
 
 OVERRIDE_MODES = ('parallel_contour', 'true_contour', 'straight')
 HEDGE_MODE = 'perimeter_hedge'
+HEDGE_PLANTINGS = ('tree_crops', 'native')     # the row mix (fruit, nut, feed, coppice), or native species only
 
 
 def _num(v):
@@ -90,18 +91,22 @@ def parse_layout_override(site):
 def _parse_hedge(site, ov):
     """HG6  perimeter_hedge takes hedge_width_m (positive) and optionally with_alleys, an alley layout in
     the LO1 shape that must itself satisfy CA1. Row keys at the top level are refused."""
-    extra = set(ov) - {'mode', 'hedge_width_m', 'with_alleys'}
+    extra = set(ov) - {'mode', 'hedge_width_m', 'with_alleys', 'planting'}
     if extra:
         raise ValueError(f'layout_override has unknown keys {sorted(extra)} for a perimeter hedge (HG6)')
     width = ov.get('hedge_width_m')       # None: take the default for the field's size (HW3)
     if width is not None and (not _num(width) or width <= 0):
         raise ValueError('layout_override.hedge_width_m must be a positive number (HG6)')
+    planting = ov.get('planting', 'tree_crops')
+    if planting not in HEDGE_PLANTINGS:
+        raise ValueError(f'layout_override.planting must be one of {list(HEDGE_PLANTINGS)} (NH1)')
     inner = None
     if ov.get('with_alleys') is not None:
         if not isinstance(ov['with_alleys'], dict):
             raise ValueError('layout_override.with_alleys must be an object (HG6)')
         inner = _parse_rows(site, ov['with_alleys'])
     return {'mode': HEDGE_MODE, 'hedge_width_m': float(width) if width is not None else None, 'with_alleys': inner,
+            **({'planting': 'native'} if planting == 'native' else {}),      # absent for the default, so older runs read the same
             'alley_m': inner['alley_m'] if inner else None,
             'row_m': inner['row_m'] if inner else float(site.get('row_m', 5.0)),
             'bearing_deg': inner['bearing_deg'] if inner else None}
@@ -303,11 +308,21 @@ def design(site_path, output, log=print, layout_override=None):
                     f"({hedge_range['min_m']:g} to {hedge_range['max_m']:g} m)")
     log(f"[{site['name']}] {cls['design_family']} | grade {cls['smoothed_grade']:.3f} | P/PET {cls['aridity_p_over_pet']:.2f} "
         f"| zone~{cls['hardiness_zone_proxy']} | snow months {cls['snow_months']}")
+    native_planting = bool(override) and override.get('planting') == 'native'
+    if native_planting:
+        cls = dict(cls, native_species_only=True)        # NH2: the species gate admits natives only
+        if override['with_alleys']:
+            rule['owner_set_exceptions'].append('native planting applies to every tree row in this run, hedge and '
+                                                'alley rows alike: the model plants one mix per field (NH4)')
     table = load_species_v2(base / site['species_file'])
     fixers = pick_fixers(table, cls)
     P0, _, _ = base_parameters(site, cls, rule, fixers)
     crop_share = 1 - P0['fixer']['share']
     portfolios = portfolio_options(table, cls, crop_share)
+    if not portfolios and native_planting:
+        out.rmdir()
+        raise ValueError(f"no tree crop native to {cls['region']} suits this site, so a native hedge cannot be planted "
+                         'from the species file (NH3); use planting tree_crops or widen the species table')
     if not portfolios:
         raise ValueError('no suitable tree crops for this landscape; widen the species table')
     heights = {s['id']: s['height_m'] for s in table['species']}
@@ -359,6 +374,10 @@ def design(site_path, output, log=print, layout_override=None):
         jul[f'{draw}/{em}'] = r['monthly_alley_soil_water_mm'].get(7)
     julA = {draw: res['baseline'][draw][1]['monthly_alley_soil_water_mm'].get(7) for draw in DRAWS}
     hedge_checks = hedge_verification(d, Pc, field) if d.hedge else {}
+    if native_planting:
+        by_id = {s['id']: s for s in table['species']}
+        hedge_checks['NH2_every_planted_species_native'] = all(
+            is_native(by_id[sid], cls['region']) is True for sid in [sp['id'] for sp in pf] + list(fixers))
     checks = {
         **hedge_checks,
         'LG1_regression_hook': 'see tests/test_landscape.py::test_v050_golden',
@@ -381,6 +400,8 @@ def design(site_path, output, log=print, layout_override=None):
     dump(out / 'parameters_best_central_zero_effect.json', export(Pc))
     dump(out / 'water_july_alley_soil_mm.json', {'design': jul, 'A': julA})
     best_out = {'layout_source': 'owner_set'} if override else {}     # LO6; absent on a searched run (LO7)
+    if d.hedge:
+        best_out['hedge_planting'] = 'native' if native_planting else 'tree_crops'
     dump(out / 'best_design.json', {**best_out, 'name': best['name'], 'mode': best['mode'], 'alley_m': best['alley_m'],
                                     'strip_fraction': best['strip_fraction'], 'habitat': best['habitat'],
                                     'pollinator_habitat_ha': rc[T]['pollinator_habitat_ha'],
@@ -445,7 +466,8 @@ def write_report(out, site, cls, rule, suit, res, best, d, pf, fixers, verdict, 
             how = (f"permanent perimeter hedge {override['hedge_width_m']:g} m wide on the outer field edge"
                    + (' (the default width for a field this size)' if override.get('hedge_width_source') == 'default_for_field_area' else '')
                    + f" (default range for this field {rule['hedge_width_range']['min_m']:g} to {rule['hedge_width_range']['max_m']:g} m)"
-                   + (', with ' + rows_text(override['with_alleys']) + ' inside it' if override['with_alleys'] else ''))
+                   + (', with ' + rows_text(override['with_alleys']) + ' inside it' if override['with_alleys'] else '')
+                   + ('; planted with species native to this region only' if override.get('planting') == 'native' else ''))
         else:
             how = rows_text(override)
         L.append(f"**Layout set by the owner** (`layout_override` in the site file): {how}. "

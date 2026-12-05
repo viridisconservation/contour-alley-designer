@@ -62,6 +62,11 @@ The tree crops follow J. R. Smith's *Tree Crops* (1929): nuts and fruit for peop
 | CR4 | A consultation writes to a new directory only. A failed layout is recorded with its error, the others still run, and the command exits non-zero. | `test_CR4_*` |
 | CR5 | The same run file, inputs and version give the same summary and run files byte for byte on one machine; the Land Package date comes from the run file. | `test_CR5_same_run_file_same_bytes` |
 | CR6 | The run file is strict: unknown keys refused, unique file-safe layout ids, the site named by path. It holds no coordinates and no owner details. | `test_CR6_*` |
+| NH1 | A perimeter hedge takes `planting`: `tree_crops` (default: the fruit, nut, feed and coppice row mix) or `native`. The key belongs to the hedge only. | `test_NH1_planting_values_and_scope` |
+| NH2 | A native hedge plants only species the species file states as native to the site's region: tree crops, coppice and fixers alike. | `test_NH2_*`; run check `NH2_every_planted_species_native` |
+| NH3 | Where no native tree crop suits the site, the run is refused before any output exists. | `test_NH3_no_native_crop_is_refused_before_output` |
+| NH4 | With alley rows inside the hedge, the native mix applies to every tree row and the run lists that as an exception: the model plants one mix per field. | `test_NH4_*` |
+| NH5 | The default is unchanged: no `planting` key, or `tree_crops`, gives the same run. | `test_NH5_default_is_the_row_mix_and_unchanged` |
 | NG1 | On native grassland: tree cover is capped at 5%; there is no fertilizer, no sown cover and no tillage establishment; ecological review (remnant prairie, grassland birds) is required. A violating design is rejected, not penalized. | `check_design`; `test_native_grassland_integrity` |
 | LO1 | Owner-set layout: the optional site key `layout_override` holds `mode` (`parallel_contour`, `true_contour` or `straight`), `alley_m`, optional `row_m` (default: the site's `row_m`, else 5) and, for straight rows only, `bearing_deg` (row direction, degrees clockwise from north, 0 ≤ b < 180). Any other shape is refused before an output directory exists. | `test_LO1_*` |
 | LO2 | CA1 holds for an owner-set layout: `alley_m` is a whole multiple of `machinery_m`. | `test_LO2_alley_is_machinery_multiple` |
@@ -120,6 +125,8 @@ The designer then skips stage 1(a), builds that one geometry, and carries it thr
 "layout_override": {"mode": "perimeter_hedge", "hedge_width_m": 10,
                     "with_alleys": {"mode": "parallel_contour", "alley_m": 30}}
 ```
+
+A hedge is planted one of two ways. By default it takes the row mix (`planting: tree_crops`). With `"planting": "native"` the species gate admits only species native to the region, so the hedge is a native hedge in fact (NH1 to NH5). The model plants one mix per field, so a native hedge that frames alley rows makes those rows native too, and the run says so.
 
 The hedge is what joins one field to the next hedge, woodlot or corridor, so a passing run exports it in the Land Package as a hedgerow link (width and area, no geometry; LE7).
 
