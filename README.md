@@ -1,5 +1,7 @@
 # Contour Alley Designer
 
+[![PyPI](https://img.shields.io/pypi/v/contour-alley-designer)](https://pypi.org/project/contour-alley-designer/) [![Contour Alley Designer MCP server on Glama](https://glama.ai/mcp/servers/viridisconservation/contour-alley-designer/badges/score.svg)](https://glama.ai/mcp/servers/viridisconservation/contour-alley-designer)
+
 An open, reproducible field-scale model for designing **agroforestry on every working landscape**:
 - **Hills:** contour alley cropping, where tree rows act as rain fences.
 - **Plains:** shelterbelt alley cropping, with rows across the dominant wind that double as snow fences.
@@ -13,6 +15,14 @@ For each field the designer classifies the landscape, searches the admissible de
 From [Viridis Conservation](https://viridisconservation.com). Apache-2.0.
 
 > **Status: research software (v0.7.0).** Terrain, soils and land cover can be real; process rates, prices and shelter effects are labeled assumptions. Nothing here is a calibrated forecast for a real farm or a verified carbon removal.
+
+**Try it in one minute.** From your AI agent, with nothing to install but [uv](https://docs.astral.sh/uv/):
+
+```json
+{"mcpServers": {"contour-alley": {"command": "uvx", "args": ["--from", "contour-alley-designer", "contour-alley-mcp"]}}}
+```
+
+Then ask: *"List the Contour Alley sites and show me the finished design for one of them."* Or `pip install contour-alley-designer` and run `contour-alley-mcp --help`. Details: [Use it from an AI agent](#use-it-from-an-ai-agent-mcp). To run the model itself from a checkout, see [Quick start](#quick-start).
 
 ## Why
 
