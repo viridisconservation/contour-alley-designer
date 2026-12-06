@@ -281,6 +281,8 @@ class Service:
         """Run one job as the command line does (SV1, SV5). Returns an error string or None."""
         env = dict(os.environ, PYTHONPATH=os.pathsep.join(filter(None, [str(Path(__file__).resolve().parent.parent),
                                                                         os.environ.get('PYTHONPATH')])))
+        # PX2: share the processors between the layouts of a job and the simulations inside each layout
+        env.setdefault('CONTOUR_SIM_WORKERS', str(max(1, (os.cpu_count() or 1) // max(1, self.jobs))))
         proc = subprocess.run([sys.executable, '-m', 'contour.consultation', '--run-file', str(job_dir / 'run.json'),
                                '--output', str(job_dir / 'out'), '--jobs', str(self.jobs)],
                               env=env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
