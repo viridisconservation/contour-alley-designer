@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.10", "3.11", "3.12", "3.13"]
+        python-version: ["3.10", "3.11", "3.12", "3.13", "pypy3.10"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -29,6 +29,6 @@ jobs:
           docker logs svc
       - name: The same image runs the site service
         run: |
-          docker run -d --name site -p 8081:8081 -e PORT=8081 -e CONTOUR_SERVICE_TOKEN="$(openssl rand -hex 24)" contour-design-service python3 -m contour.site_service --host 0.0.0.0
+          docker run -d --name site -p 8081:8081 -e PORT=8081 -e CONTOUR_SERVICE_TOKEN="$(openssl rand -hex 24)" contour-design-service pypy3 -m contour.site_service --host 0.0.0.0
           for i in $(seq 1 20); do curl -fs http://127.0.0.1:8081/healthz && break; sleep 1; done
           curl -fs http://127.0.0.1:8081/healthz

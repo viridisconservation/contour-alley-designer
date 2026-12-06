@@ -60,6 +60,37 @@ A site file with its input files inline, so nothing names a path:
 
 Tests: `tests/test_service.py`.
 
+## Speed
+
+A scored job is many 40-year simulations of the same field: a baseline in three climate draws, then
+every finalist in three draws and two effect modes. None of them depends on another, so the search
+runs them at the same time (`contour/optimize.py`):
+
+| | Rule |
+|---|---|
+| PX1 | The result is the same with any number of workers: every output file is byte for byte what the serial search writes, on the same machine and interpreter. |
+| PX2 | One worker unless `CONTOUR_SIM_WORKERS` says otherwise, capped at 32. The service sets it to the processor count divided by `--jobs`, unless the operator has set it. |
+| PX3 | With one worker no process pool is created, so the serial path is the code that ran before. |
+| PX4 | An error inside a simulation reaches the caller with any number of workers. |
+
+The image runs PyPy, which runs the simulation loop about three times faster than CPython.
+Results agree with CPython to rounding (the same verdict; figures within one part in a million on
+the field measured below), which is the difference already seen between Python builds. Byte
+identity holds within one interpreter, so pin the image for a deployment. CPython 3.10 to 3.13
+stays supported and tested.
+
+Measured on a two-processor machine, one owner-set hedge layout on a 10.7 ha field of 4,084 cells:
+
+| Interpreter | Workers | Time |
+|---|---|---|
+| CPython 3.13 | 1 | about 11 minutes |
+| CPython 3.13 | 2 | 5 min 37 s |
+| PyPy 3.10 | 1 | 3 min 50 s |
+| PyPy 3.10 | 2 | 2 min 33 s |
+
+More processors shorten it further, up to the number of simulations in a stage (24 in the
+confirmation of four finalists).
+
 ## Hosting
 
 - **One caller.** The service has one token and no accounts. Put it behind the app's own server, which holds the token, knows who the member is and decides what they may run. Do not call it from a phone or a browser directly.

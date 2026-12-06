@@ -26,7 +26,7 @@ A build makes about eight requests and can take a few minutes when the public se
 
 ```sh
 docker run -p 8081:8081 -e PORT=8081 -e CONTOUR_SERVICE_TOKEN="$TOKEN" contour-design-service \
-    python3 -m contour.site_service --host 0.0.0.0
+    pypy3 -m contour.site_service --host 0.0.0.0
 ```
 
 | Call | Body | Answer |
