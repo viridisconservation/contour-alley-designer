@@ -81,3 +81,12 @@ A refused layout raises `ValueError` with the invariant it breaks (for example C
 ## Related engines
 
 The woodland side of an app uses `@viridisconservation/dfm-core` (corridor checks, old-growth spine, wooded-ground clip, crossings from a structure inventory). The two engines meet in the Land Package: this engine writes a hedge as a hedgerow link, and a corridor tool counts it as a connection.
+
+## Yards (YD1 to YD5)
+
+A house lot is sent with `land_cover: "yard"`.
+
+- The site builder, preview and easy options accept it like any other land.
+- Easy options return at most one layout, `hedge`: a native hedge on the edge of the lot at the narrowest width the engine draws (5 m). `sketch_only` is `true` and `job_layouts` is empty.
+- A yard may plant up to one half of the lot. A lot too small for a 5 m hedge within that limit gets no option, with the reason under `skipped`.
+- A yard is never scored. `POST /v1/jobs` for a yard site answers 422 with the reason, and the designer refuses the same run. The model has no baseline for a lawn, and a house lot is a few dozen 5 m cells. An app should show a yard its sketch and plant list and must not show carbon, money or a verdict for it.

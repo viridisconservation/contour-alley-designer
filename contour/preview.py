@@ -25,7 +25,7 @@ import json
 
 from . import __version__
 from .designer import HEDGE_MODE, base_parameters, prepare
-from .landscape import check_design, load_species_v2, pick_fixers
+from .landscape import check_design, is_scored, load_species_v2, pick_fixers
 from .render import _rows_spec, design_map, outline_loops, row_segments, _signed_area
 
 SCHEMA = 'ContourPreview-1'
@@ -96,7 +96,9 @@ def preview(site_path, layout):
     return {
         'schema': SCHEMA, 'engine': {'name': 'contour-alley-designer', 'version': __version__},
         'claim_class': 'derived',
-        'note': 'Geometry only. Nothing here is a model result: carbon, money and the verdict come from a scored run of this layout.',
+        'note': ('Geometry only. Nothing here is a model result: carbon, money and the verdict come from a scored run of this layout.'
+                 if is_scored(ctx['cls']['land_cover']) else
+                 'Geometry only. Nothing here is a model result, and a yard is not given a scored run (YD4).'),
         'layout': {k: v for k, v in override.items()},
         'exceptions': exceptions,
         'hedge_width_range': rule.get('hedge_width_range'),

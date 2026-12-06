@@ -44,7 +44,7 @@ MIN_HA, MAX_HA = 0.2, 100.0
 MAX_SAMPLES = 1000                      # elevation points per request the service returns
 SOIL_POINTS = 12
 SECTORS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW']
-COVERS = ('cropland', 'hay_pasture', 'native_grassland')
+COVERS = ('cropland', 'hay_pasture', 'native_grassland', 'yard')
 CONUS = (-125.0, 24.0, -66.5, 49.5)     # west, south, east, north
 SOURCES = {
     'elevation': 'https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/getSamples',

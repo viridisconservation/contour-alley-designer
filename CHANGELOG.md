@@ -4,6 +4,8 @@ All notable changes to Contour Alley Designer. Versions follow [semantic version
 
 ## Unreleased
 
+- **Yard land type (YD1 to YD5).** `land_cover: "yard"` is accepted by the site builder, the designer's checks, the preview and easy options. A yard is offered one ready layout, a native hedge at the narrowest width, with tree cover allowed up to one half of the lot. A yard is a planting sketch and is never scored: the designer and the service refuse a scored run with a plain reason and write nothing, because the model has no baseline for a lawn and a house lot is too small for its 5 m grid. Easy options gain a `sketch_only` field. Other land types are unchanged.
+
 - **Faster scored jobs.** Simulations that do not depend on one another run at the same time when `CONTOUR_SIM_WORKERS` is above 1 (PX1 to PX4); output is byte for byte the same with any number of workers. The service image now runs PyPy, about three times faster than CPython with the same results to rounding. One hedge layout on a 10.7 ha field: about 11 minutes before, 2 min 33 s on two processors now. CPython stays supported; PyPy 3.10 joins the test matrix.
 - **Site builder.** `contour.site_builder` turns a field outline drawn on a map into a position-free site bundle from USGS elevation, NOAA normals and USDA soil survey data, standard library only, and returns the grid's placement separately for the app to keep (SB1 to SB7, `docs/SITE_BUILDER.md`).
 - **Jurisdiction.** Every site build names the field's state, county and town (private to the app), and `contour.jurisdiction.notice` reports the reviewed local rules on file for it. The register ships empty and refuses an unsourced or unreviewed rule; with none on file the notice says so (JU1 to JU5).

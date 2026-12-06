@@ -16,7 +16,7 @@ from pathlib import Path
 
 from . import __version__
 from .accounting import compare, cost_share_estimate, vmd0054_leakage
-from .landscape import (check_design, classify, hedge_width_range, is_native, load_species_v2, native_label, matrix_parameters, pick_fixers,
+from .landscape import (YARD_NOT_SCORED, check_design, is_scored, classify, hedge_width_range, is_native, load_species_v2, native_label, matrix_parameters, pick_fixers,
                         portfolio_options, rules, suitability)
 from .monitoring import (implementation, predictions, sampling_plan, schedule, success, write_predictions_csv)
 from .optimize import DRAWS, build as build_layout, run_search
@@ -309,6 +309,8 @@ def design(site_path, output, log=print, layout_override=None):
     (used by consultation runs to score several layouts on one unchanged site file)."""
     ctx = prepare(site_path, layout_override)          # raises before any output directory exists
     site, base, field, cls, rule, override, pinned = (ctx[k] for k in ('site', 'base', 'field', 'cls', 'rule', 'override', 'pinned'))
+    if not is_scored(cls['land_cover']):               # YD4: before any output directory exists
+        raise ValueError(YARD_NOT_SCORED)
     out = Path(output)
     out.mkdir(parents=True, exist_ok=False)
     log(f"[{site['name']}] {cls['design_family']} | grade {cls['smoothed_grade']:.3f} | P/PET {cls['aridity_p_over_pet']:.2f} "

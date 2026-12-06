@@ -18,6 +18,9 @@ EZ4  Fixed order and ids: ``hedge``, ``rows``, ``hedge-and-rows``. Same site, sa
 EZ5  Geometry only (PV3). No carbon, money or verdict; the answer says how to get them.
 EZ6  ``job_layouts`` can be sent as a scored job's layouts as it stands, with ``designer-choice``
      (no layout: the designer searches) first.
+YD3  A yard is offered one layout, a native hedge on the edge of the lot at the narrowest width the
+     engine draws, when it fits under the yard limit. Tree rows are for fields and are not offered.
+YD4  A yard is a sketch: ``sketch_only`` is true, ``job_layouts`` is empty and the note says why.
 """
 import argparse
 import json
@@ -26,7 +29,7 @@ import sys
 
 from . import __version__
 from .designer import prepare
-from .landscape import hedge_width_range
+from .landscape import hedge_width_range, is_scored
 from .preview import preview
 
 SCHEMA = 'ContourEasyOptions-1'
@@ -37,6 +40,9 @@ TITLES = {
     'rows': ('Tree rows across the field', 'Rows of fruit, nut and coppice trees on the contour, with alleys wide enough for your machinery between them.'),
     'hedge-and-rows': ('Hedge and tree rows', 'A native-width hedge on the edge and tree rows across the middle.'),
 }
+YARD_TITLE = ('A native hedge around your yard', 'A permanent hedge of native trees and shrubs along the edge of your lot. The middle stays open.')
+YARD_NOTE = ('A planting sketch for a yard: where a native hedge would go and how much of the lot it takes. '
+             'Yards are not given carbon, money or a verdict.')
 
 
 def _alleys(machinery_m, min_passes):
@@ -56,6 +62,7 @@ def options(site_path):
     area = len(field.active_cells()) * field.cell_ha
     cap = rule['tree_fraction_cap']
     width = hedge_width_range(area)
+    scored = is_scored(ctx['cls']['land_cover'])
     ready, skipped = [], []
 
     def attempt(layout):
@@ -69,18 +76,20 @@ def options(site_path):
         return p, None
 
     def offer(key, layout, p):
-        title, summary = TITLES[key]
+        title, summary = TITLES[key] if scored else YARD_TITLE
         ready.append({'id': key, 'title': title, 'summary': summary, 'layout': layout, 'preview': p})
 
     def skip(key, reason):
         skipped.append({'id': key, 'reason': reason})
 
-    hedge = {'mode': 'perimeter_hedge', 'hedge_width_m': width['default_m'], 'planting': 'native'}
+    hedge = {'mode': 'perimeter_hedge', 'hedge_width_m': width['default_m'] if scored else width['min_m'], 'planting': 'native'}   # YD3
     p, why = attempt(hedge)
     offer('hedge', hedge, p) if p else skip('hedge', why)
 
     rows = None
-    if 'parallel_contour' not in rule['modes']:
+    if not scored:                                                                   # YD3
+        skip('rows', 'tree rows are for fields; a yard is offered a hedge')
+    elif 'parallel_contour' not in rule['modes']:
         skip('rows', 'this land is not suited to contour rows; ask the designer to choose a layout')
     else:
         target, best, why = rule['tree_fraction'][len(rule['tree_fraction']) // 2], None, None
@@ -99,7 +108,9 @@ def options(site_path):
         else:
             skip('rows', why or 'no alley width fits this field')
 
-    if rows is None:
+    if not scored:
+        skip('hedge-and-rows', 'tree rows are for fields; a yard is offered a hedge')
+    elif rows is None:
         skip('hedge-and-rows', 'needs tree rows, which are not offered for this land')
     else:
         why = None
@@ -114,11 +125,13 @@ def options(site_path):
 
     return {
         'schema': SCHEMA, 'engine': {'name': ENGINE, 'version': __version__}, 'claim_class': 'derived',
-        'note': 'Ready layouts and their geometry only. Carbon, money and the verdict come from a scored run of the layouts in job_layouts.',
+        'note': 'Ready layouts and their geometry only. Carbon, money and the verdict come from a scored run of the layouts in job_layouts.'
+                if scored else YARD_NOTE,
+        'sketch_only': not scored,                                                                      # YD4
         'field_area_ha': area, 'tree_cover_limit': cap, 'hedge_width_range': width,
         'options': ready, 'skipped': skipped,
-        'job_layouts': [{'id': 'designer-choice', 'label': "The designer's own choice"}] +                 # EZ6
-                       [{'id': o['id'], 'label': o['title'], 'layout_override': o['layout']} for o in ready],
+        'job_layouts': ([{'id': 'designer-choice', 'label': "The designer's own choice"}] +                # EZ6
+                        [{'id': o['id'], 'label': o['title'], 'layout_override': o['layout']} for o in ready]) if scored else [],
     }
 
 

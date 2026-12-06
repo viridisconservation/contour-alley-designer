@@ -23,7 +23,18 @@ HILL_GRADE = 0.05
 PLAIN_GRADE = 0.02
 SMOOTH_M = 25.0                  # terrain smoothing window for the classifier
 HARDINESS_OFFSET_C = -22.0       # extreme-minimum proxy = coldest monthly mean + offset
-COVERS = ('cropland', 'hay_pasture', 'native_grassland')
+COVERS = ('cropland', 'hay_pasture', 'native_grassland', 'yard')
+# YD4: a yard gets a planting sketch, never a scored run. The model has no lawn baseline, and at
+# 5 m cells a house lot is a few dozen cells, too coarse for a 40-year carbon and money result.
+UNSCORED_COVERS = ('yard',)
+YARD_NOT_SCORED = ('a yard gets a planting sketch, not a scored plan: the model has no baseline for a lawn '
+                   'and a house lot is too small for its 5 m grid (YD4)')
+YARD_TREE_CAP = 0.5
+
+
+def is_scored(land_cover):
+    """Whether land of this cover can be given a scored run (YD4)."""
+    return land_cover not in UNSCORED_COVERS
 SECTOR_BEARING = {'N': 90, 'S': 90, 'NE': 135, 'SW': 135, 'E': 0, 'W': 0, 'SE': 45, 'NW': 45}
 # row bearing (degrees clockwise from north) that runs perpendicular to wind FROM each sector
 
@@ -72,7 +83,7 @@ def classify(field, climate, land_cover, region):
     ws, ww = climate['wind_summer'], climate['wind_winter']
     geom = {'hill': 'contour', 'rolling': 'contour_or_windbreak', 'plain': 'windbreak'}[slope_class]
     family = {'cropland': 'alley_cropping', 'hay_pasture': 'silvopasture',
-              'native_grassland': 'savanna_restoration'}[land_cover] + '_' + geom
+              'native_grassland': 'savanna_restoration', 'yard': 'yard_planting'}[land_cover] + '_' + geom
     return {
         'smoothed_grade': grade, 'slope_class': slope_class, 'land_cover': land_cover, 'region': region,
         'annual_precip_mm': P, 'annual_pet_mm': PET, 'aridity_p_over_pet': aridity,
@@ -95,7 +106,8 @@ def rules(cls):
     r = {
         'modes': modes,
         'tree_fraction': [0.06, 0.10, 0.15] if lc != 'native_grassland' else [0.02, 0.04],
-        'tree_fraction_cap': 0.25 if lc != 'native_grassland' else 0.05,
+        # YD2: a yard grows no crop, so its limit only keeps the middle of the lot open
+        'tree_fraction_cap': YARD_TREE_CAP if lc == 'yard' else (0.25 if lc != 'native_grassland' else 0.05),
         # contour: vertical interval between rows (m) sets alley width; windbreak: H multiples
         'contour_vertical_interval_m': [1.0, 2.0, 3.0],
         'windbreak_H_multiples': [6, 10, 15],
@@ -107,7 +119,7 @@ def rules(cls):
         'pollinator_understory': lc != 'native_grassland',
         'cover_sowing': lc != 'native_grassland',
         'fertilizer': 'demand' if lc == 'cropland' else 'none',
-        'native_species_only': lc == 'native_grassland',
+        'native_species_only': lc in ('native_grassland', 'yard'),
         'tillage_establishment': lc != 'native_grassland',
         'snow_trap': cls['snow_climate'],
         'ecological_review_required': lc == 'native_grassland',
@@ -297,8 +309,8 @@ def matrix_parameters(land_cover):
     """Matrix presets (analyst assumptions; REVIEW REQUIRED). Cropland keeps the v0.5 crop."""
     if land_cover == 'cropland':
         return {'matrix': {'type': 'annual_crop', 'fertilizer': 'demand'}}
-    if land_cover == 'hay_pasture':
-        # grass-legume hay: stubble and roots retained, legume N, no purchased N
+    if land_cover in ('hay_pasture', 'yard'):
+        # grass-legume hay. A yard borrows these values only so its site loads; it is never simulated (YD4): stubble and roots retained, legume N, no purchased N
         return {'matrix': {'type': 'hay', 'fertilizer': 'none', 'legume_ndfa': 0.3},
                 'crop': {'npp_tC_ha_yr': 3.0, 'residue_frac': 0.15, 'root_frac': 0.35, 'product_t_per_tC': 1.1,
                          'n_kg_per_tC': 25.0, 'kc': 0.85, 'price_usd_t': 150.0, 'op_cost_usd_ha_yr': 250.0,
