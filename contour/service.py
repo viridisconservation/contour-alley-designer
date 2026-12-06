@@ -53,7 +53,7 @@ from . import __version__
 from . import consultation
 from .designer import SITE_KEYS, prepare
 from .easy import options as easy_options
-from .landscape import hedge_width_range
+from .landscape import YARD_NOT_SCORED, hedge_width_range, is_scored
 from .preview import preview
 
 ENGINE = consultation.ENGINE
@@ -225,6 +225,8 @@ class Service:
                 (scratch / 'run.json').write_text(_canonical(spec))
                 try:
                     checked, _ = consultation.load_run_file(scratch / 'run.json')      # the engine's own check
+                    if not is_scored(prepare(site_path)['cls']['land_cover']):         # YD4
+                        raise ValueError(YARD_NOT_SCORED)
                     for lay in layouts:                                                # a layout that cannot be built is refused now
                         if lay.get('layout_override') is not None:
                             prepare(site_path, lay['layout_override'])
