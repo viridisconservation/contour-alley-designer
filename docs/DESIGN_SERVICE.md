@@ -57,6 +57,7 @@ A site file with its input files inline, so nothing names a path:
 | SV7 | Input is bounded: body size (8 MB), field cells (40,000) and layouts per job (8). Every error is JSON with a message; a layout the engine refuses comes back as 422 with the invariant it breaks. |
 | SV8 | A job found unfinished when the service starts is queued again under the same id. |
 | SV9 | A receipt is served only for a finished job. |
+| SV10 | A job that has not started reports `ahead` (jobs before it, the running one included) and `layouts_ahead` (layouts those jobs still have to work out). Counts only; a job that has started carries neither. |
 
 Tests: `tests/test_service.py`.
 
