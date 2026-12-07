@@ -32,6 +32,9 @@ SV6  Off the loopback address the service will not start without a token, and ev
 SV7  Input is bounded: body size, field cells and layouts per job. Every error is JSON with a message.
 SV8  A job found unfinished when the service starts is queued again under the same id.
 SV9  A receipt is served only for a finished job; before that the answer is 409 with the status.
+SV10 A job that has not started says where it stands: `ahead` is the number of jobs before it, the
+     running one included, and `layouts_ahead` the layouts those jobs still have to work out. Both are
+     counts and name no other job. A job that has started, finished or failed carries neither.
 """
 import argparse
 import datetime
@@ -120,6 +123,7 @@ class Service:
         self.lock = threading.Lock()
         self.queue = queue.Queue()
         self.pending = set()                                                    # queued or running job ids
+        self.order = []                                                         # the same ids, in the order they run (SV10)
         for d in sorted(self.jobs_dir.iterdir()):                               # SV8
             if JOB_ID.match(d.name) and (d / 'run.json').is_file() and not (d / 'out' / 'receipt.json').is_file():
                 shutil.rmtree(d / 'out', ignore_errors=True)
@@ -248,6 +252,7 @@ class Service:
 
     def _enqueue(self, jid):
         self.pending.add(jid)
+        self.order.append(jid)
         self.queue.put(jid)
 
     def _job_dir(self, jid):
@@ -262,10 +267,28 @@ class Service:
         except (OSError, ValueError):                                                  # not started, or mid-write
             spec = json.loads((d / 'run.json').read_text())
             crashed = (d / 'failed.txt').is_file()
-            return {'schema': 'ContourJobStatus-1', 'job_id': jid, 'state': 'failed' if crashed else 'queued',
-                    'done': 0, 'total': len(spec['layouts']),
-                    'layouts': [{'id': lay['id'], 'state': 'failed' if crashed else 'queued',
-                                 'error': (d / 'failed.txt').read_text() if crashed else None} for lay in spec['layouts']]}
+            out = {'schema': 'ContourJobStatus-1', 'job_id': jid, 'state': 'failed' if crashed else 'queued',
+                   'done': 0, 'total': len(spec['layouts']),
+                   'layouts': [{'id': lay['id'], 'state': 'failed' if crashed else 'queued',
+                                'error': (d / 'failed.txt').read_text() if crashed else None} for lay in spec['layouts']]}
+            order = list(self.order)
+            if not crashed and jid in order:                                           # SV10
+                before = order[:order.index(jid)]
+                out['ahead'] = len(before)
+                out['layouts_ahead'] = sum(self._layouts_left(other) for other in before)
+            return out
+
+    def _layouts_left(self, jid):
+        """Layouts a queued or running job still has to work out (SV10)."""
+        d = self.jobs_dir / jid
+        try:
+            status = json.loads((d / 'out' / 'status.json').read_text())
+            return max(0, int(status['total']) - int(status['done']))
+        except (OSError, ValueError, KeyError, TypeError):
+            try:
+                return len(json.loads((d / 'run.json').read_text())['layouts'])
+            except (OSError, ValueError, KeyError, TypeError):
+                return 1
 
     def receipt(self, jid):
         d = self._job_dir(jid)
@@ -305,6 +328,8 @@ class Service:
             if err:
                 (d / 'failed.txt').write_text(err)
             self.pending.discard(jid)
+            if jid in self.order:
+                self.order.remove(jid)
 
     def close(self):
         self.queue.put(None)

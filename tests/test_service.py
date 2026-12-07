@@ -230,6 +230,54 @@ class Queue(Live):
         self.assertEqual(self.call('GET', f"/v1/jobs/{one['job_id']}/receipt")[0], 409)
 
 
+class Place(Live):
+    """SV10: a waiting job says how many are before it."""
+    limits = {'queued_jobs': 4}
+    gate = threading.Event()
+
+    @staticmethod
+    def runner(job_dir):
+        Place.gate.wait(30)
+        return 'stopped by the test'
+
+    def test_SV10_a_waiting_job_reports_its_place(self):
+        Place.gate.clear()
+        sid = self.site()
+        req = lambda n, ids: {'site_id': sid, 'name': n, 'date': '2026-12-04',
+                              'layouts': [{'id': i, 'layout_override': HEDGE} for i in ids]}
+        jobs = [self.call('POST', '/v1/jobs', req(n, ids))[1] for n, ids in (('one', 'ab'), ('two', 'a'), ('three', 'abc'))]
+        got = [self.call('GET', f"/v1/jobs/{j['job_id']}")[1] for j in jobs]
+        self.assertEqual([(g['state'], g['ahead'], g['layouts_ahead']) for g in got],
+                         [('queued', 0, 0), ('queued', 1, 2), ('queued', 2, 3)])
+        self.assertEqual(jobs[2]['ahead'], 2)                                      # the answer to the submit carries it too
+        for g in got:                                                              # counts only: no other job is named
+            others = [j['job_id'] for j in jobs if j['job_id'] != g['job_id']]
+            self.assertFalse(any(o in json.dumps(g) for o in others))
+        Place.gate.set()
+        for j in jobs:
+            done = self.wait(j['job_id'], 10)
+            self.assertEqual(done['state'], 'failed')
+            self.assertNotIn('ahead', done)
+            self.assertNotIn('layouts_ahead', done)
+        self.assertEqual(self.service.order, [])
+
+    def test_SV10_layouts_left_reads_progress(self):
+        Place.gate.clear()
+        sid = self.site()
+        status, one = self.call('POST', '/v1/jobs', {'site_id': sid, 'name': 'one', 'date': '2026-12-04',
+                                                     'layouts': [{'id': i, 'layout_override': HEDGE} for i in 'abc']})
+        out = Path(self.td.name) / 'jobs' / one['job_id'] / 'out'
+        self.assertEqual(self.service._layouts_left(one['job_id']), 3)
+        out.mkdir(exist_ok=True)
+        (out / 'status.json').write_text(json.dumps({'total': 3, 'done': 2}))
+        self.assertEqual(self.service._layouts_left(one['job_id']), 1)
+        (out / 'status.json').write_text('{half')
+        self.assertEqual(self.service._layouts_left(one['job_id']), 3)
+        (out / 'status.json').unlink()
+        Place.gate.set()
+        self.wait(one['job_id'], 10)
+
+
 class Restart(unittest.TestCase):
     def test_SV8_unfinished_job_is_queued_again_under_the_same_id(self):
         with tempfile.TemporaryDirectory() as td:
