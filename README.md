@@ -2,7 +2,7 @@
 
 [![PyPI](https://img.shields.io/pypi/v/contour-alley-designer)](https://pypi.org/project/contour-alley-designer/) [![Contour Alley Designer MCP server on Glama](https://glama.ai/mcp/servers/viridisconservation/contour-alley-designer/badges/score.svg)](https://glama.ai/mcp/servers/viridisconservation/contour-alley-designer)
 
-**Part of [Viridis Conservation](https://viridisconservation.com).** Read the research findings at [viridisconservation.com/research](https://viridisconservation.com/research).
+**Part of [Viridis Conservation](https://viridisconservation.com).** Read the research findings at [viridisconservation.com/findings](https://viridisconservation.com/findings).
 
 An open, reproducible field-scale model for designing **agroforestry on every working landscape**:
 - **Hills:** contour alley cropping, where tree rows act as rain fences.
