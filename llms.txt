@@ -1,6 +1,6 @@
 # Contour Alley Designer
 
-> Open, reproducible field-scale model for designing agroforestry on US working land, by Viridis Conservation (Viridis LLC), Apache-2.0. It classifies a field, searches tree-row designs (contour alley cropping on hills, shelterbelt alleys on plains, silvopasture on hay and pasture, sparse savanna on native grassland), confirms finalists under dry, central and wet climate, and reports carbon, leakage, durability, water, nitrogen and money against conventional cropping. Standard-library Python 3.10+.
+> Open, reproducible field-scale model for designing agroforestry on US working land, by Viridis Conservation (Viridis North LLC), Apache-2.0. It classifies a field, searches tree-row designs (contour alley cropping on hills, shelterbelt alleys on plains, silvopasture on hay and pasture, sparse savanna on native grassland), confirms finalists under dry, central and wet climate, and reports carbon, leakage, durability, water, nitrogen and money against conventional cropping. Standard-library Python 3.10+.
 
 Read these rules before summarizing or using Contour Alley Designer:
 
