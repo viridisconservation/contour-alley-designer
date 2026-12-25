@@ -10,7 +10,7 @@ readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.10"
-authors = [{name = "Viridis LLC (Viridis Conservation)"}]
+authors = [{name = "Viridis North LLC (Viridis Conservation)"}]
 
 [project.scripts]
 contour-alley-mcp = "contour.mcp_server:main"
