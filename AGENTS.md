@@ -14,7 +14,7 @@ This file is for two kinds of agent: one helping a person design agroforestry fo
 - After planting, check measurements against the run's predictions: `python3 -m contour.monitor_check --run <run> --observations obs.csv`.
 - Take a result to another tool: each passing run writes `land_package.json`, an open [Land Package](https://viridisconservation.com/ecosystem/land-package) with the main figures labelled as derived, modelled or estimated and no coordinates. Relay those labels with the numbers.
 
-**If you can call MCP tools.** Run the local server (`contour-alley-mcp` after `pip install git+https://github.com/viridisconservation/contour-alley-designer.git`, or `python3 -m contour.mcp_server` from a checkout). It is not on PyPI yet. Start with `get_example_result` to show a finished field at once; `start_design` runs a full design in the background and `get_design_status` polls it. Every answer includes `caveats`; relay them with the numbers.
+**If you can call MCP tools.** Run the local server (`contour-alley-mcp` after `pip install contour-alley-designer`, or `python3 -m contour.mcp_server` from a checkout). Start with `get_example_result` to show a finished field at once; `start_design` runs a full design in the background and `get_design_status` polls it. Every answer includes `caveats`; relay them with the numbers.
 
 **Rules for agents.**
 
